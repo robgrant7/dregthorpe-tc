@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420">
+  <!-- Background paper -->
+  <rect width="840" height="420" fill="#f4efe2"/>
+  <!-- Outer dashed cut line -->
+  <rect x="14" y="14" width="812" height="392" fill="none" stroke="#474540" stroke-width="2" stroke-dasharray="10 6"/>
+  <!-- Inner solid civic border -->
+  <rect x="26" y="26" width="788" height="368" fill="#faf7ef" stroke="#1b1a18" stroke-width="2.5"/>
+  <!-- Header bar -->
+  <rect x="26" y="26" width="788" height="72" fill="#2a2926"/>
+  <rect x="26" y="98" width="788" height="5" fill="#6e261d"/>
+
+  <text x="52" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#c9b482" letter-spacing="2">DREGTHORPE TOWN COUNCIL &middot; HERITAGE &amp; AMENITIES</text>
+  <text x="52" y="83" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" fill="#faf7ef" letter-spacing="1.5">DREGTHORPE MINCE MUSEUM</text>
+  <text x="790" y="70" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#d6d1c6">ADMIT ONE (CONDITIONAL)</text>
+
+  <!-- Main Offer -->
+  <text x="420" y="156" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#6e261d" letter-spacing="1">FREE ENTRY FOR ONE PERSON</text>
+  <text x="420" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-style="italic" fill="#1b1a18">when accompanied by six (6) full-paying adults</text>
+
+  <!-- Hairline divider -->
+  <line x1="64" y1="216" x2="776" y2="216" stroke="#c8c1b2" stroke-width="1"/>
+
+  <!-- Left column details -->
+  <text x="56" y="248" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="bold" fill="#474540" letter-spacing="1">LOCATION &amp; OPENING HOURS</text>
+  <text x="56" y="270" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1b1a18">Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe</text>
+  <text x="56" y="290" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1b1a18">Open alternate Thursdays, 13:00–15:30 (closed during heavy frost)</text>
+  <text x="56" y="314" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#474540">Standard adult admission: £2.50 · Exact change only</text>
+
+  <!-- Right column Clerk stamp box -->
+  <rect x="572" y="236" width="212" height="92" fill="#f4efe2" stroke="#9e988a" stroke-width="1.5"/>
+  <text x="678" y="258" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#474540">CURATOR'S STAMP / INITIALS</text>
+  <line x1="592" y1="306" x2="764" y2="306" stroke="#b5afa2" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="678" y="320" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="9.5" fill="#66635c">VOID IF LAMINATED OR DAMP</text>
+
+  <!-- Bottom terms strip -->
+  <rect x="26" y="346" width="788" height="48" fill="#efeae0"/>
+  <line x1="26" y1="346" x2="814" y2="346" stroke="#c8c1b2" stroke-width="1"/>
+  <text x="420" y="366" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#474540">Terms: All six paying adults must enter simultaneously and remain on the premises for at least 15 minutes. Not valid for organised school parties,</text>
+  <text x="420" y="382" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#474540">Mr Mincey purchases, or during Aldermanic funerals. Cash value £0.0001. Present printed voucher at the reception lino.</text>
+</svg>

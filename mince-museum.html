@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dregthorpe Mince Museum &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Official home of the Dregthorpe Mince Museum on the Dregthorpe Town Council website. History, exhibits, Mr Mincey, reopening notice, and visitor voucher.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --museum-green: #243b2e;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Museum Sub-Banner & Internal Navigation */
+    .museum-banner {
+      background-color: var(--museum-green);
+      color: #ebe6d8;
+      padding: 1.5rem 2.25rem 1.35rem;
+      border-bottom: 4px solid #17261e;
+    }
+
+    .museum-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #c2b695;
+      font-weight: 700;
+    }
+
+    .museum-banner h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      color: #f7f3e8;
+    }
+
+    .museum-banner-sub {
+      margin: 0.4rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #d7d0be;
+    }
+
+    .museum-subnav {
+      background-color: #ece7db;
+      border-bottom: 1px solid #c9c2b2;
+      padding: 0 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .museum-subnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .museum-subnav a {
+      display: block;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--slate-dark);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    .museum-subnav a:hover {
+      color: var(--oxblood);
+    }
+
+    .museum-subnav a[aria-current="page"] {
+      color: var(--oxblood);
+      border-bottom-color: var(--oxblood);
+    }
+
+    .museum-reviews-link {
+      font-size: 0.8rem;
+      color: var(--slate-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 0.5rem 0;
+    }
+
+    .museum-reviews-link:hover {
+      color: var(--soot);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.5rem;
+    }
+
+    .main-content h3 {
+      margin: 2rem 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      color: var(--soot);
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .main-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .main-content p {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: #252421;
+    }
+
+    /* Reopening Notice Box */
+    .reopening-notice {
+      margin: 0 0 1.85rem;
+      padding: 1.15rem 1.3rem;
+      background-color: #f3eae6;
+      border: 1px solid #b88c86;
+      border-left: 5px solid var(--oxblood);
+    }
+
+    .reopening-notice-title {
+      margin: 0 0 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--oxblood-dark);
+    }
+
+    .reopening-notice p {
+      margin: 0 0 0.65rem;
+      font-size: 0.92rem;
+      color: #2f1814;
+    }
+
+    .reopening-notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Hero Exterior Photo + Practical Info */
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      margin-bottom: 1.75rem;
+      align-items: start;
+    }
+
+    .museum-figure {
+      margin: 0;
+    }
+
+    .museum-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #b8b2a5;
+      filter: saturate(0.88) contrast(1.02);
+    }
+
+    .museum-figure figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.77rem;
+      color: var(--slate-muted);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .visit-box {
+      background-color: var(--parchment);
+      border: 1px solid #cbc5b7;
+      border-top: 3px solid var(--museum-green);
+      padding: 1rem 1.15rem;
+    }
+
+    .visit-box h4 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--soot);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #dad4c7;
+    }
+
+    .visit-dl {
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .visit-dl dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+      margin-top: 0.6rem;
+    }
+
+    .visit-dl dt:first-child {
+      margin-top: 0;
+    }
+
+    .visit-dl dd {
+      margin: 0.12rem 0 0;
+      color: var(--soot);
+      line-height: 1.45;
+    }
+
+    /* Exhibits Grid */
+    .exhibits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .exhibit-card {
+      background-color: var(--parchment);
+      border: 1px solid #c5bfb2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exhibit-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid #c5bfb2;
+      filter: saturate(0.86) contrast(1.03);
+    }
+
+    .exhibit-card-body {
+      padding: 0.95rem 1.1rem 1.05rem;
+    }
+
+    .exhibit-room {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--oxblood);
+      margin-bottom: 0.3rem;
+    }
+
+    .exhibit-card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      line-height: 1.3;
+      color: var(--soot);
+    }
+
+    .exhibit-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.54;
+      color: #2b2926;
+    }
+
+    /* Smaller text-only strange exhibits list */
+    .other-exhibits {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    .other-exhibits li {
+      padding: 0.7rem 0.25rem 0.7rem 1.25rem;
+      border-bottom: 1px solid var(--gritstone-light);
+      position: relative;
+      font-size: 0.9rem;
+      color: #292724;
+    }
+
+    .other-exhibits li::before {
+      content: "▪";
+      position: absolute;
+      left: 0.15rem;
+      top: 0.68rem;
+      color: var(--museum-green);
+    }
+
+    /* Mr Mincey Feature Block */
+    .mincey-feature {
+      margin-top: 1rem;
+      background-color: #f2ede2;
+      border: 1px solid #beb7a7;
+      border-top: 4px solid var(--oxblood);
+      padding: 1.25rem 1.35rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    .mincey-badge {
+      display: inline-block;
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .mincey-feature h4 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--soot);
+    }
+
+    .mincey-feature p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.56;
+    }
+
+    .mincey-feature p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mincey-menu {
+      margin: 0.75rem 0 0;
+      padding: 0.65rem 0.8rem;
+      background-color: var(--paper);
+      border: 1px dashed #b5afa2;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--slate-dark);
+    }
+
+    /* Downloadable Voucher Section */
+    .voucher-section {
+      margin-top: 1rem;
+      background-color: #f4efe2;
+      border: 2px dashed #5e5a52;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .voucher-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #c5bfb2;
+      margin-bottom: 1rem;
+      background-color: #faf7ef;
+    }
+
+    .voucher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .voucher-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--slate-mid);
+    }
+
+    .voucher-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.52rem 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      border: 1px solid var(--oxblood-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--oxblood-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--paper);
+      color: var(--soot);
+      border: 1px solid #9e988a;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e9e4d7;
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 680px) {
+      .hero-split,
+      .exhibits-grid,
+      .mincey-feature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .museum-banner,
+      .museum-subnav,
+      .main-content,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .museum-banner h2 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html" aria-current="page">What's On</a></li>
+      </ul>
+    </nav>
+
+    <div class="museum-banner">
+      <p class="museum-kicker">Dregthorpe Municipal Heritage Service</p>
+      <h2>Dregthorpe Mince Museum</h2>
+      <p class="museum-banner-sub">Bringing the story of mince in the town to life since 1967.</p>
+    </div>
+
+    <nav class="museum-subnav" aria-label="Dregthorpe Mince Museum navigation">
+      <ul>
+        <li><a href="mince-museum.html" aria-current="page">Museum Home</a></li>
+        <li><a href="mince-museum-events.html">What's On at the Museum</a></li>
+        <li><a href="#mr-mincey">Mr Mincey</a></li>
+        <li><a href="#voucher">Visitor Voucher</a></li>
+      </ul>
+      <a class="museum-reviews-link" href="whats-on.html?place=dregthorpe-mince-museum">Read Visitor Reviews (1.4 / 5)</a>
+    </nav>
+
+    <main class="main-content">
+
+      <div class="reopening-notice" role="status">
+        <p class="reopening-notice-title">Notice of Reopening &mdash; Revised Admission Conditions</p>
+        <p>Following an extended period of closure for floor resurfacing, deep cleaning, and the installation of a waist-high Perspex guard around the 1952 Hargreaves Mark IV Industrial Mincer, the Dregthorpe Mince Museum is pleased to welcome back the general public.</p>
+        <p>In accordance with the terms of the County Insurer's settlement and recommendations made following last autumn's visit by Year 5 from Inkwell Primary, organised school parties are no longer permitted beyond the reception lino. The demonstration crank handle is now stored off-site at the Town Hall and will not be reattached under any circumstances.</p>
+      </div>
+
+      <div class="hero-split">
+        <figure class="museum-figure">
+          <img src="images/reviews/mince-museum.jpg" alt="Exterior of Dregthorpe Mince Museum on Abattoir Lane under overcast skies">
+          <figcaption>The Old Weighbridge Annexe on Abattoir Lane, home to the museum since the closure of the municipal suet works.</figcaption>
+        </figure>
+
+        <aside class="visit-box">
+          <h4>Visitor Information</h4>
+          <dl class="visit-dl">
+            <dt>Location</dt>
+            <dd>Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe</dd>
+            <dt>Opening Hours</dt>
+            <dd>Alternate Thursdays, 13:00&ndash;15:30 (closed during heavy frost)</dd>
+            <dt>Admission</dt>
+            <dd>&pound;2.50 adults &middot; &pound;1.80 concessions<br>Exact change only. No card reader.</dd>
+            <dt>Accessibility</dt>
+            <dd>Single step at entrance. Indoor footwear must have non-slip soles in Room 3.</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <h3>History of the Collection</h3>
+      <p>For nearly a century, Dregthorpe's economy rested on two pillars: coal extraction to the north and the mechanical reduction of secondary beef cuts along the lower valley. When the Dregthorpe Municipal Abattoir &amp; Suet Works ceased trading in 1966, Councillor W. B. Sutcliffe persuaded the Parish Amenities Committee to preserve four rooms of machinery, brass weights, and ledgers before the scrap merchants arrived.</p>
+      <p>Housed in the former weighbridge annexe on Abattoir Lane, the museum remains largely as it was arranged in 1973. The heating system is original to the building and is operated at the discretion of the Curator. Visitors are asked not to lean against the damp plaster along the east wall, as it is currently being monitored.</p>
+
+      <h3>Selected Permanent Exhibits</h3>
+      <p>The collection spans four dimly lit galleries, arranged in strict chronological order from hand-chopped tallow through to post-war industrial extrusion.</p>
+
+      <div class="exhibits-grid">
+        <article class="exhibit-card">
+          <img src="images/mince-museum/exhibit-mincer.jpg" alt="The 1952 Hargreaves Mark IV Industrial Mincer on a wooden plinth behind a clear Perspex guard">
+          <div class="exhibit-card-body">
+            <span class="exhibit-room">Room 1 &middot; Heavy Mechanisation</span>
+            <h4>The 1952 Hargreaves Mark IV Industrial Mincer</h4>
+            <p>Cast in Sheffield and capable of processing four hundredweight of flank per hour. Recently fitted with a bolted Perspex barrier. Visitors are reminded not to reach over the screen or drop coins into the hopper.</p>
+          </div>
+        </article>
+
+        <article class="exhibit-card">
+          <img src="images/mince-museum/exhibit-butcher.jpg" alt="Vintage wax butcher mannequin in a glass museum cabinet beside 1930s rationing tins">
+          <div class="exhibit-card-body">
+            <span class="exhibit-room">Room 2 &middot; The Evolution of Suet</span>
+            <h4>1934 Rationing Diorama &amp; Wax Butcher</h4>
+            <p>Commissioned for the Silver Jubilee and never subsequently restored. Displays authentic wartime gravy browning bottles, tin openers, and a life-size wax figure of Master Butcher E. Armitage (left glass eye currently mislaid in storage).</p>
+          </div>
+        </article>
+      </div>
+
+      <ul class="other-exhibits">
+        <li><strong>Room 3 &mdash; The Tallow Room:</strong> Continuous 40-minute VHS loop of <em>Gristle &amp; Civic Pride (1981)</em> on a 19-inch Bush television, accompanied by three wooden school benches.</li>
+        <li><strong>Room 4 &mdash; The Wall of Failed Butchers:</strong> A hand-drawn parish map marking every family butcher that ceased trading between 1978 and 1991, pinned with black-headed dressmaking pins.</li>
+        <li><strong>Cabinet 7 &mdash; Unidentified Specimens:</strong> Eleven sealed glass Kilner jars recovered from the cellar of the old Cooperative Meat Depot in 1994. Contents remain uncatalogued pending specialist advice.</li>
+      </ul>
+
+      <h3 id="mr-mincey">New Refreshment Facility: Mr Mincey</h3>
+      <div class="mincey-feature">
+        <div>
+          <span class="mincey-badge">Newly Installed</span>
+          <h4>Introducing &ldquo;Mr Mincey&rdquo;</h4>
+          <p>Funded through a modest surplus in the Cemetery Maintenance Account, the museum has recently acquired a reconditioned soft-serve dispenser adapted from a decommissioned Blackpool seafront ice-cream van.</p>
+          <p>Affectionately titled <strong>Mr Mincey</strong> by the Amenities Sub-Committee, the unit dispenses a smooth, chilled or tepid swirl of savoury Dregthorpe mince directly into a standard wafer cone or waxed paper tub.</p>
+          <div class="mincey-menu">
+            SINGLE SWIRL (CONE OR TUB) ........... &pound;1.80<br>
+            DOUBLE SWIRL (TUB ONLY) .............. &pound;2.60<br>
+            SOLID GRAVY FLAKE .................... +&pound;0.20<br>
+            Note: Switched off 14:10&ndash;14:35 to allow auger to cool.
+          </div>
+        </div>
+        <figure class="museum-figure">
+          <img src="images/mince-museum/mr-mincey.jpg" alt="Mr Mincey stainless steel soft-serve dispenser on a Formica counter dispensing a swirl of cooked beef mince into a wafer cone">
+          <figcaption>Mr Mincey in operation at the museum refreshment hatch. Napkins available upon request.</figcaption>
+        </figure>
+      </div>
+
+      <h3 id="voucher">Complimentary Admission Voucher</h3>
+      <p>To encourage group attendance following our reopening, the Council is pleased to offer a printable voucher granting <strong>free entry for one person when accompanied by six (6) full-paying adults</strong>.</p>
+
+      <div class="voucher-section">
+        <img class="voucher-preview" src="images/mince-museum/voucher.svg" alt="Printable voucher for free entry for one person to Dregthorpe Mince Museum when accompanied by six full-paying adults">
+        <div class="voucher-actions">
+          <p class="voucher-note">Print in black &amp; white or colour and present at the reception lino. Do not laminate.</p>
+          <div class="voucher-buttons">
+            <a class="btn-primary" href="images/mince-museum/voucher.svg" download="Dregthorpe-Mince-Museum-Voucher.svg">Download Voucher</a>
+            <a class="btn-secondary" href="images/mince-museum/voucher.svg" target="_blank" rel="noopener">Open Full Size / Print</a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Mince Museum, Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

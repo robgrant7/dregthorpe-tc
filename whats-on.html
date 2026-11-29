@@ -1190,7 +1190,10 @@
               '</div>' +
               '<div class="ta-dir-footer">' +
                 '<span class="ta-dir-rank">' + escapeHtml(place.rankText || '') + '</span>' +
-                '<a class="ta-read-link" href="' + href + '" data-place-link="' + escapeHtml(place.id) + '">Read reviews &rarr;</a>' +
+                '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">' +
+                  (place.pageUrl ? '<a class="ta-read-link" style="background-color:var(--oxblood);" href="' + escapeHtml(place.pageUrl) + '">Official page</a>' : '') +
+                  '<a class="ta-read-link" href="' + href + '" data-place-link="' + escapeHtml(place.id) + '">Read reviews &rarr;</a>' +
+                '</div>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -1341,6 +1344,7 @@
                   '<dt>Address</dt><dd>' + escapeHtml(place.address) + '</dd>' +
                   '<dt>Opening Hours</dt><dd>' + escapeHtml(place.hours) + '</dd>' +
                   '<dt>Admission</dt><dd>' + escapeHtml(place.admission) + '</dd>' +
+                  (place.pageUrl ? '<dt>Official Council Page</dt><dd><a href="' + escapeHtml(place.pageUrl) + '" style="color:var(--oxblood);font-weight:700;">Visit ' + escapeHtml(place.name) + ' &rarr;</a></dd>' : '') +
                 '</dl>' +
                 renderBreakdown(place.ratingBreakdown, place.totalReviews) +
               '</div>' +

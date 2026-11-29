@@ -42,6 +42,7 @@ window.DREGTHORPE_PLACES = [
     category: "Museums & Heritage",
     rankText: "#1 of 1 Things to do in Dregthorpe",
     tagline: "Bringing the story of mince in the town to life.",
+    pageUrl: "mince-museum.html",
     address: "Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe",
     hours: "Open alternate Thursdays, 13:00–15:30 (closed during heavy frost)",
     admission: "£2.50 adults · £1.80 concessions · Exact change only",
