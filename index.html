@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dregthorpe Town Council</title>
+  <meta name="description" content="Official holding page for Dregthorpe Town Council, North Daleshire.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 3px solid var(--slate-dark);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.25rem;
+    }
+
+    .main-content h2 {
+      margin: 0 0 1.1rem;
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      line-height: 1.25;
+      color: var(--soot);
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .main-content h3 {
+      margin: 1.75rem 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      color: var(--soot);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .main-content p {
+      margin: 0 0 1rem;
+      color: #242320;
+      font-size: 0.98rem;
+    }
+
+    /* Primary Portal Callout */
+    .primary-portal-box {
+      margin: 1.35rem 0 1.5rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--parchment);
+      border: 1px solid #d2cab9;
+      border-left: 5px solid var(--oxblood);
+    }
+
+    .primary-portal-box p {
+      margin: 0;
+    }
+
+    /* Civic Functions List */
+    .civic-list {
+      margin: 0.75rem 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--gritstone-light);
+    }
+
+    .civic-list li {
+      padding: 0.85rem 0.25rem 0.85rem 1.35rem;
+      border-bottom: 1px solid var(--gritstone-light);
+      position: relative;
+      font-size: 0.96rem;
+      color: #262522;
+    }
+
+    .civic-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0.2rem;
+      top: 0.82rem;
+      color: var(--oxblood);
+      font-size: 0.9rem;
+    }
+
+    .civic-list strong {
+      color: var(--soot);
+    }
+
+    /* Interim Office Hours Box */
+    .office-hours-panel {
+      margin-top: 1.75rem;
+      background-color: #f0ece2;
+      border: 1px solid #c9c2b2;
+      border-top: 4px solid var(--slate-dark);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .office-hours-panel h3 {
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #d0c9ba;
+      font-size: 1.15rem;
+    }
+
+    .office-hours-panel p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Formal Sign-off */
+    .clerk-signoff {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gritstone);
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--slate-dark);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .clerk-signoff p {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      color: var(--slate-dark);
+    }
+
+    /* Sponsor Advert Section — Keith Brisps' Beef Crisps */
+    .sponsor-section {
+      padding: 1.5rem 2.25rem 2rem;
+      background-color: #ebe6da;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    .sponsor-disclaimer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.55rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-muted);
+    }
+
+    .brisps-banner {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.65rem;
+      background-color: #f4ecd9;
+      background-image: linear-gradient(180deg, #f6efe0 0%, #efe4cc 100%);
+      border: 2px solid #1e1d1a;
+      box-shadow: inset 0 0 0 4px #f4ecd9, inset 0 0 0 5px #9e8449;
+      padding: 1.35rem 1.65rem;
+      color: #1e1d1a;
+    }
+
+    .brisps-artwork {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brisps-artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 185px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .brisps-copy {
+      min-width: 0;
+    }
+
+    .brisps-kicker {
+      display: inline-block;
+      background-color: #1e1d1a;
+      color: #efe4cc;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .brisps-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: #1c1b18;
+      text-transform: uppercase;
+    }
+
+    .brisps-tagline {
+      margin: 0.35rem 0 0.7rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #4f2c1b;
+    }
+
+    .brisps-details {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.52;
+      color: #2c2924;
+    }
+
+    .brisps-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid #c5b48c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #362e23;
+    }
+
+    .brisps-smallprint {
+      margin: 0.45rem 0 0;
+      font-size: 0.7rem;
+      color: #6b614e;
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .masthead,
+      .main-content,
+      .sponsor-section,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .brisps-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.25rem;
+        gap: 1.15rem;
+      }
+
+      .brisps-artwork img {
+        max-width: 165px;
+      }
+
+      .brisps-meta {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <h2>Digital Infrastructure Notice: Site Under Construction</h2>
+
+      <p>Dregthorpe Town Council is pleased to announce that we have been awarded a Tier-3 Rural Connectivity Grant from North Daleshire Council, following the third appeal, to establish our first official presence on the World Wide Web.</p>
+
+      <p>Our new digital portal is currently being assembled by a contractor from the south and is scheduled to go live once the current dispute over who owns the telegraph pole outside the crematorium is resolved.</p>
+
+      <div class="primary-portal-box">
+        <p>Once operational, the primary function of this website will be the <strong>Online Dog Fouling &amp; Canine Nuisance Reporting Portal</strong>, allowing residents to log incidents with exact Grid References, approximate weight, and photographic evidence.</p>
+      </div>
+
+      <p>Secondary civic functions will include:</p>
+
+      <ul class="civic-list">
+        <li><strong>Incident Reporting:</strong> Submit notifications regarding uncollected refuse, subsidence in the recreation ground, and historical or ongoing industrial accidents (please have your shift number and next-of-kin details to hand).</li>
+        <li><strong>Local Sporting Achievements:</strong> Read match reports from Dregthorpe Albion FC, view the crown green bowls league tables, and inspect the official ledger of pigeon-fancying distances.</li>
+        <li><strong>Parish Classifieds &amp; Activities:</strong> Browse small ads for mobility aids, unoccupied properties, and private house clearances, alongside weekly timetables for the St Jude's Grief &amp; Bingo Club and the municipal warm bank.</li>
+        <li><strong>Planning &amp; Heritage:</strong> View applications for the partial demolition of the old mill, alongside mandatory notices regarding the capping of disused shafts.</li>
+        <li><strong>Civic Registers:</strong> Access the burial ledger, the parish poor-box accounts, and the updated schedule for the siren tests.</li>
+      </ul>
+
+      <section class="office-hours-panel" aria-labelledby="office-hours-heading">
+        <h3 id="office-hours-heading">Interim Parish Office Hours</h3>
+        <p>Until the electronic reporting form is commissioned, urgent matters&mdash;including fresh fouling on the war memorial steps&mdash;may be reported in writing through the iron slot at the Town Hall annexe between 10:00 and 11:15 on alternate Tuesdays. Do not knock on the frosted glass. If the red bulb above the lintel is lit, the Clerk is indisposed and the building should be vacated promptly.</p>
+      </section>
+
+      <div class="clerk-signoff">
+        <p>By Order of the Clerk to the Council</p>
+        <p>Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+      </div>
+    </main>
+
+    <!-- Official Site Sponsor Advertisement -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement">
+      <div class="sponsor-disclaimer">
+        <span>Official Website Sponsor &mdash; Paid Local Advertisement</span>
+        <span>Council Endorsement Not Implied</span>
+      </div>
+
+      <div class="brisps-banner">
+        <div class="brisps-artwork">
+          <img src="images/crisps1.jpg" alt="Keith Brisps Beef Crisps traditional label featuring an engraved bull">
+        </div>
+
+        <div class="brisps-copy">
+          <span class="brisps-kicker">Proud Sponsor of Dregthorpe Town Council</span>
+          <h2 class="brisps-title">Keith Brisps' Beef Crisps</h2>
+          <p class="brisps-tagline">Thick-Cut. Heavy-Salted. No Nonsense.</p>
+          <p class="brisps-details">
+            Fried and bagged in Dregthorpe since 1974. Available in <strong>Beef</strong>, <strong>Extra Beef</strong>, and <strong>Plain</strong>. Stocked at Dregthorpe Working Men's Club, the Spar on Station Road, and the tea hut at Dregthorpe Albion FC.
+          </p>
+          <div class="brisps-meta">
+            <span>Unit 4, Old Foundry Yard, Dregthorpe</span>
+            <span>Pub &amp; club multi-cases available &mdash; ask for Keith</span>
+          </div>
+          <p class="brisps-smallprint">Made with beef-style seasoning. Best before: see crimped edge.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
