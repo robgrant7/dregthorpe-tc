@@ -76,8 +76,51 @@
     /* Council Masthead */
     .masthead {
       background-color: var(--parchment);
-      border-bottom: 3px solid var(--slate-dark);
+      border-bottom: 1px solid var(--gritstone);
       padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
     }
 
     .masthead-inner {
@@ -379,6 +422,10 @@
         padding-right: 1.25rem;
       }
 
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
       .masthead-inner {
         flex-direction: column;
         text-align: center;
@@ -433,6 +480,14 @@
         </div>
       </div>
     </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html">What's On</a></li>
+      </ul>
+    </nav>
 
     <main class="main-content">
       <h2>Digital Infrastructure Notice: Site Under Construction</h2>

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's On &amp; Visitor Reviews &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Official What's On guide and visitor reviews for attractions, museums, and establishments in Dregthorpe, North Daleshire.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --ta-green: #00875a;
+      --ta-green-dark: #006644;
+      --ta-bg: #ffffff;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.25rem;
+    }
+
+    .page-intro h2 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--soot);
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .page-intro p {
+      margin: 0 0 1.25rem;
+      font-size: 0.94rem;
+      color: var(--slate-mid);
+    }
+
+    /* Directory Controls (Filter + Sort) */
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 0.95rem;
+      background-color: var(--parchment);
+      border: 1px solid #d2cab9;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      background-color: var(--paper);
+      border: 1px solid #b8b1a2;
+      color: var(--slate-dark);
+      padding: 0.3rem 0.72rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background-color: #e9e4d7;
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--slate-dark);
+      border-color: var(--soot);
+      color: #faf8f3;
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--slate-mid);
+    }
+
+    .sort-wrap label {
+      font-weight: 600;
+    }
+
+    .sort-select {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #a8a296;
+      padding: 0.3rem 0.5rem;
+    }
+
+    .dir-count {
+      margin: 0 0 0.85rem;
+      font-size: 0.8rem;
+      color: var(--slate-muted);
+    }
+
+    /* Directory Summary Cards */
+    .dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .ta-dir-card {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      background-color: var(--ta-bg);
+      border: 1px solid #c5bfb2;
+      box-shadow: 0 1px 3px rgba(27, 26, 24, 0.07);
+      transition: border-color 0.15s ease;
+    }
+
+    .ta-dir-card:hover {
+      border-color: #8f887b;
+    }
+
+    .ta-dir-card--no-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .ta-dir-thumb {
+      display: block;
+      background-color: #e9e4d7;
+      border-right: 1px solid #dcd7cc;
+      overflow: hidden;
+    }
+
+    .ta-dir-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 168px;
+      object-fit: cover;
+      filter: saturate(0.86) contrast(1.02);
+    }
+
+    .ta-dir-body {
+      padding: 1rem 1.2rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .ta-dir-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .ta-dir-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+
+    .ta-dir-title a {
+      color: var(--soot);
+      text-decoration: none;
+    }
+
+    .ta-dir-title a:hover {
+      color: var(--oxblood);
+      text-decoration: underline;
+    }
+
+    .ta-dir-tagline {
+      margin: 0.45rem 0 0.55rem;
+      font-size: 0.9rem;
+      color: var(--slate-mid);
+      font-style: italic;
+    }
+
+    .ta-dir-meta {
+      margin: 0 0 0.85rem;
+      font-size: 0.8rem;
+      color: var(--slate-muted);
+    }
+
+    .ta-dir-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #ebe7de;
+    }
+
+    .ta-dir-rank {
+      font-size: 0.78rem;
+      color: var(--slate-mid);
+      font-weight: 600;
+    }
+
+    .ta-read-link {
+      display: inline-block;
+      background-color: var(--slate-dark);
+      color: #faf8f3;
+      text-decoration: none;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ta-read-link:hover {
+      background-color: var(--ta-green-dark);
+      color: #ffffff;
+    }
+
+    /* Back Breadcrumb (Detail View) */
+    .back-bar {
+      margin-bottom: 1.15rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--soot);
+      text-decoration: underline;
+    }
+
+    /* Not Found Box */
+    .not-found-box {
+      background-color: var(--parchment);
+      border: 1px solid #c5bfb2;
+      border-left: 5px solid var(--oxblood);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .not-found-box h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      color: var(--soot);
+    }
+
+    .not-found-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--slate-mid);
+    }
+
+    /* TripAdvisor-Style Full Place Listing */
+    .ta-listing {
+      background-color: var(--ta-bg);
+      border: 1px solid #c5bfb2;
+      box-shadow: 0 1px 4px rgba(27, 26, 24, 0.08);
+    }
+
+    .ta-listing-header {
+      padding: 1.35rem 1.5rem 1.15rem;
+      border-bottom: 1px solid #e4e0d7;
+    }
+
+    .ta-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .ta-place-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--soot);
+    }
+
+    .ta-tagline {
+      margin: 0.35rem 0 0.75rem;
+      font-size: 0.96rem;
+      color: var(--slate-mid);
+      font-style: italic;
+    }
+
+    .ta-rating-summary-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.65rem;
+      font-size: 0.86rem;
+      color: var(--slate-dark);
+    }
+
+    .ta-score-num {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--soot);
+    }
+
+    .ta-review-count {
+      color: var(--slate-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ta-dot-sep {
+      color: #a8a296;
+    }
+
+    .ta-rank {
+      font-weight: 600;
+      color: var(--slate-dark);
+    }
+
+    .ta-category-pill {
+      display: inline-block;
+      background-color: #eef2ef;
+      border: 1px solid #c7d6cc;
+      color: #214d36;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.5rem;
+    }
+
+    /* TripAdvisor Bubbles */
+    .ta-bubbles {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+
+    .ta-bubble {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ta-green);
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .ta-bubble--full {
+      background-color: var(--ta-green);
+    }
+
+    .ta-bubble--half::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-color: var(--ta-green);
+    }
+
+    .ta-bubbles--sm .ta-bubble {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Venue Photo + Details Split */
+    .ta-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.35rem;
+      padding: 1.25rem 1.5rem;
+      background-color: #fbfaf6;
+      border-bottom: 1px solid #e4e0d7;
+    }
+
+    .ta-overview--no-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .ta-photo-figure {
+      margin: 0;
+    }
+
+    .ta-photo-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #bfb9ac;
+      filter: saturate(0.86) contrast(1.02);
+    }
+
+    .ta-photo-figure figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+      font-style: italic;
+    }
+
+    .ta-info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ta-facts {
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .ta-facts dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+      margin-top: 0.65rem;
+    }
+
+    .ta-facts dt:first-child {
+      margin-top: 0;
+    }
+
+    .ta-facts dd {
+      margin: 0.12rem 0 0;
+      color: var(--soot);
+      line-height: 1.45;
+    }
+
+    /* Rating Breakdown Bars */
+    .ta-breakdown {
+      border-top: 1px solid #e4e0d7;
+      padding-top: 0.85rem;
+    }
+
+    .ta-breakdown-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-dark);
+    }
+
+    .ta-bar-row {
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr) 26px;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      margin-bottom: 0.3rem;
+      color: var(--slate-mid);
+    }
+
+    .ta-bar-track {
+      height: 10px;
+      background-color: #e6e2d8;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .ta-bar-fill {
+      height: 100%;
+      background-color: var(--ta-green);
+    }
+
+    .ta-bar-count {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--slate-muted);
+    }
+
+    /* Reviews Section Inside Listing */
+    .ta-reviews-block {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .ta-reviews-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #e4e0d7;
+    }
+
+    .ta-reviews-header h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--soot);
+    }
+
+    .ta-write-btn {
+      background-color: var(--soot);
+      color: #ffffff;
+      border: 1px solid var(--soot);
+      border-radius: 20px;
+      padding: 0.42rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ta-write-btn:hover {
+      background-color: var(--ta-green-dark);
+      border-color: var(--ta-green-dark);
+    }
+
+    .ta-write-notice {
+      display: none;
+      margin-bottom: 1.1rem;
+      padding: 0.75rem 0.95rem;
+      background-color: #f4e6e3;
+      border: 1px solid #a86b64;
+      border-left: 4px solid var(--oxblood);
+      font-size: 0.84rem;
+      color: #3d120d;
+    }
+
+    .ta-write-notice.is-visible {
+      display: block;
+    }
+
+    /* Individual Review Card */
+    .ta-review {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid #e7e3d9;
+    }
+
+    .ta-review:first-of-type {
+      padding-top: 0.25rem;
+    }
+
+    .ta-review:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .ta-reviewer-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .ta-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #35332e;
+      color: #f4f1ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex: 0 0 auto;
+    }
+
+    .ta-reviewer-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--soot);
+      line-height: 1.25;
+    }
+
+    .ta-reviewer-meta {
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+    }
+
+    .ta-review-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .ta-review-title {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--soot);
+      line-height: 1.3;
+    }
+
+    .ta-visit-meta {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+    }
+
+    .ta-review-body {
+      margin: 0 0 0.75rem;
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: #252421;
+    }
+
+    .ta-helpful-btn {
+      background-color: transparent;
+      border: 1px solid #c9c3b5;
+      border-radius: 14px;
+      padding: 0.24rem 0.7rem;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--slate-mid);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ta-helpful-btn:hover {
+      background-color: #f4f1ea;
+      color: var(--soot);
+    }
+
+    .ta-helpful-btn.is-voted {
+      background-color: #eef5f1;
+      border-color: var(--ta-green);
+      color: var(--ta-green-dark);
+      font-weight: 600;
+    }
+
+    /* Sponsor Advert Section — Keith Brisps' Beef Crisps */
+    .sponsor-section {
+      padding: 1.5rem 2.25rem 2rem;
+      background-color: #ebe6da;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    .sponsor-disclaimer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.55rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-muted);
+    }
+
+    .brisps-banner {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.65rem;
+      background-color: #f4ecd9;
+      background-image: linear-gradient(180deg, #f6efe0 0%, #efe4cc 100%);
+      border: 2px solid #1e1d1a;
+      box-shadow: inset 0 0 0 4px #f4ecd9, inset 0 0 0 5px #9e8449;
+      padding: 1.35rem 1.65rem;
+      color: #1e1d1a;
+    }
+
+    .brisps-artwork {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brisps-artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 185px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .brisps-copy {
+      min-width: 0;
+    }
+
+    .brisps-kicker {
+      display: inline-block;
+      background-color: #1e1d1a;
+      color: #efe4cc;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .brisps-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: #1c1b18;
+      text-transform: uppercase;
+    }
+
+    .brisps-tagline {
+      margin: 0.35rem 0 0.7rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #4f2c1b;
+    }
+
+    .brisps-details {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.52;
+      color: #2c2924;
+    }
+
+    .brisps-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid #c5b48c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #362e23;
+    }
+
+    .brisps-smallprint {
+      margin: 0.45rem 0 0;
+      font-size: 0.7rem;
+      color: #6b614e;
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 680px) {
+      .ta-overview,
+      .ta-dir-card {
+        grid-template-columns: 1fr;
+      }
+
+      .ta-dir-thumb {
+        border-right: none;
+        border-bottom: 1px solid #dcd7cc;
+      }
+
+      .ta-dir-thumb img {
+        max-height: 220px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .main-content,
+      .sponsor-section,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .ta-listing-header,
+      .ta-overview,
+      .ta-reviews-block {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+      }
+
+      .brisps-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.25rem;
+        gap: 1.15rem;
+      }
+
+      .brisps-artwork img {
+        max-width: 165px;
+      }
+
+      .brisps-meta {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html" aria-current="page">What's On</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content" id="app-root"></main>
+
+    <!-- Official Site Sponsor Advertisement -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement">
+      <div class="sponsor-disclaimer">
+        <span>Official Website Sponsor &mdash; Paid Local Advertisement</span>
+        <span>Council Endorsement Not Implied</span>
+      </div>
+
+      <div class="brisps-banner">
+        <div class="brisps-artwork">
+          <img src="images/crisps1.jpg" alt="Keith Brisps Beef Crisps traditional label featuring an engraved bull">
+        </div>
+
+        <div class="brisps-copy">
+          <span class="brisps-kicker">Proud Sponsor of Dregthorpe Town Council</span>
+          <h2 class="brisps-title">Keith Brisps' Beef Crisps</h2>
+          <p class="brisps-tagline">Thick-Cut. Heavy-Salted. No Nonsense.</p>
+          <p class="brisps-details">
+            Fried and bagged in Dregthorpe since 1974. Available in <strong>Beef</strong>, <strong>Extra Beef</strong>, and <strong>Plain</strong>. Stocked at Dregthorpe Working Men's Club, the Spar on Station Road, and the tea hut at Dregthorpe Albion FC.
+          </p>
+          <div class="brisps-meta">
+            <span>Unit 4, Old Foundry Yard, Dregthorpe</span>
+            <span>Pub &amp; club multi-cases available &mdash; ask for Keith</span>
+          </div>
+          <p class="brisps-smallprint">Made with beef-style seasoning. Best before: see crimped edge.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/whats-on.js"></script>
+  <script>
+    (function () {
+      var rawPlaces = window.DREGTHORPE_PLACES || [];
+      var places = rawPlaces.map(function (p) {
+        var reviews = Array.isArray(p.reviews) ? p.reviews : [];
+        var breakdown = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        var sum = 0;
+        reviews.forEach(function (r) {
+          var score = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 1)));
+          breakdown[score] += 1;
+          sum += score;
+        });
+        var total = reviews.length;
+        var avg = total > 0 ? Math.round((sum / total) * 10) / 10 : 0;
+        return Object.assign({}, p, {
+          reviews: reviews,
+          totalReviews: total,
+          overallRating: avg,
+          ratingBreakdown: breakdown
+        });
+      });
+      var rootEl = document.getElementById('app-root');
+      var activeCategory = 'All';
+      var activeSort = 'featured';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getRequestedPlaceId() {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('place');
+      }
+
+      function navigateTo(url) {
+        if (window.history && window.history.pushState && window.location.protocol !== 'file:') {
+          window.history.pushState({}, '', url);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.location.href = url;
+        }
+      }
+
+      function renderBubbles(rating, small) {
+        var html = '<span class="ta-bubbles' + (small ? ' ta-bubbles--sm' : '') + '" aria-label="' + rating + ' out of 5 bubbles">';
+        for (var i = 1; i <= 5; i++) {
+          if (rating >= i - 0.2) {
+            html += '<span class="ta-bubble ta-bubble--full"></span>';
+          } else if (rating >= i - 0.75) {
+            html += '<span class="ta-bubble ta-bubble--half"></span>';
+          } else {
+            html += '<span class="ta-bubble"></span>';
+          }
+        }
+        html += '</span>';
+        return html;
+      }
+
+      function renderBreakdown(breakdown, total) {
+        var labels = [
+          { key: 5, label: 'Excellent' },
+          { key: 4, label: 'Very good' },
+          { key: 3, label: 'Average' },
+          { key: 2, label: 'Poor' },
+          { key: 1, label: 'Terrible' }
+        ];
+        var safeTotal = total > 0 ? total : 1;
+        var rows = labels.map(function (item) {
+          var count = (breakdown && breakdown[item.key]) ? breakdown[item.key] : 0;
+          var pct = Math.round((count / safeTotal) * 100);
+          return (
+            '<div class="ta-bar-row">' +
+              '<span>' + item.label + '</span>' +
+              '<div class="ta-bar-track"><div class="ta-bar-fill" style="width:' + pct + '%"></div></div>' +
+              '<span class="ta-bar-count">' + count + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="ta-breakdown">' +
+            '<p class="ta-breakdown-title">Traveller rating</p>' +
+            rows +
+          '</div>'
+        );
+      }
+
+      function renderDirectoryCard(place) {
+        var hasPhoto = Boolean(place.image && place.image.trim());
+        var href = 'whats-on.html?place=' + encodeURIComponent(place.id);
+        var thumbHtml = hasPhoto
+          ? '<a class="ta-dir-thumb" href="' + href + '" data-place-link="' + escapeHtml(place.id) + '">' +
+              '<img src="' + escapeHtml(place.image) + '" alt="' + escapeHtml(place.name) + '">' +
+            '</a>'
+          : '';
+
+        return (
+          '<article class="ta-dir-card' + (hasPhoto ? '' : ' ta-dir-card--no-photo') + '">' +
+            thumbHtml +
+            '<div class="ta-dir-body">' +
+              '<div>' +
+                '<div class="ta-dir-top">' +
+                  '<h3 class="ta-dir-title"><a href="' + href + '" data-place-link="' + escapeHtml(place.id) + '">' + escapeHtml(place.name) + '</a></h3>' +
+                  '<span class="ta-category-pill">' + escapeHtml(place.category) + '</span>' +
+                '</div>' +
+                '<div class="ta-rating-summary-line">' +
+                  '<span class="ta-score-num">' + Number(place.overallRating).toFixed(1) + '</span>' +
+                  renderBubbles(place.overallRating, true) +
+                  '<span class="ta-review-count">' + place.totalReviews + (place.totalReviews === 1 ? ' review' : ' reviews') + '</span>' +
+                '</div>' +
+                '<p class="ta-dir-tagline">' + escapeHtml(place.tagline) + '</p>' +
+                '<p class="ta-dir-meta">' + escapeHtml(place.address) + '</p>' +
+              '</div>' +
+              '<div class="ta-dir-footer">' +
+                '<span class="ta-dir-rank">' + escapeHtml(place.rankText || '') + '</span>' +
+                '<a class="ta-read-link" href="' + href + '" data-place-link="' + escapeHtml(place.id) + '">Read reviews &rarr;</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderDirectoryView() {
+        document.title = "What's On & Visitor Reviews — Dregthorpe Town Council";
+
+        var categories = [];
+        places.forEach(function (p) {
+          if (p.category && categories.indexOf(p.category) === -1) {
+            categories.push(p.category);
+          }
+        });
+
+        var filtered = activeCategory === 'All'
+          ? places.slice()
+          : places.filter(function (p) { return p.category === activeCategory; });
+
+        if (activeSort === 'lowest') {
+          filtered.sort(function (a, b) { return a.overallRating - b.overallRating; });
+        } else if (activeSort === 'highest') {
+          filtered.sort(function (a, b) { return b.overallRating - a.overallRating; });
+        } else if (activeSort === 'most-reviewed') {
+          filtered.sort(function (a, b) { return b.totalReviews - a.totalReviews; });
+        }
+
+        var filterButtons = ['All'].concat(categories).map(function (cat) {
+          return '<button type="button" class="filter-btn' + (cat === activeCategory ? ' is-active' : '') + '" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+
+        var countText = filtered.length === 1
+          ? 'Showing 1 listing in Dregthorpe'
+          : 'Showing ' + filtered.length + ' listings in Dregthorpe';
+
+        rootEl.innerHTML =
+          '<div class="page-intro">' +
+            '<h2>What\'s On &amp; Local Reviews</h2>' +
+            '<p>Independent visitor appraisals of Dregthorpe\'s cultural institutions, public houses, and points of civic interest. Ratings reflect verified visits and are not endorsed by North Daleshire Council.</p>' +
+          '</div>' +
+          '<div class="dir-controls">' +
+            '<div class="filter-bar" role="toolbar" aria-label="Filter by category">' + filterButtons + '</div>' +
+            '<div class="sort-wrap">' +
+              '<label for="sort-select">Sort by:</label>' +
+              '<select id="sort-select" class="sort-select">' +
+                '<option value="featured"' + (activeSort === 'featured' ? ' selected' : '') + '>Featured</option>' +
+                '<option value="lowest"' + (activeSort === 'lowest' ? ' selected' : '') + '>Lowest rated</option>' +
+                '<option value="highest"' + (activeSort === 'highest' ? ' selected' : '') + '>Highest rated</option>' +
+                '<option value="most-reviewed"' + (activeSort === 'most-reviewed' ? ' selected' : '') + '>Most reviewed</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+          '<p class="dir-count">' + countText + '</p>' +
+          '<div class="dir-list">' +
+            filtered.map(renderDirectoryCard).join('') +
+          '</div>';
+      }
+
+      function renderDetailView(placeId) {
+        var place = null;
+        for (var i = 0; i < places.length; i++) {
+          if (places[i].id === placeId) {
+            place = places[i];
+            break;
+          }
+        }
+
+        var backHtml =
+          '<div class="back-bar">' +
+            '<a class="back-link" href="whats-on.html" data-back-link>&larr; Back to all What\'s On listings</a>' +
+          '</div>';
+
+        if (!place) {
+          document.title = "Listing Not Found — Dregthorpe Town Council";
+          rootEl.innerHTML =
+            backHtml +
+            '<div class="not-found-box">' +
+              '<h3>Listing Not Found</h3>' +
+              '<p>This establishment may have closed, subsided, or been removed pending review by the Amenities Sub-Committee.</p>' +
+            '</div>';
+          return;
+        }
+
+        document.title = place.name + " — Dregthorpe Town Council";
+
+        var hasPhoto = Boolean(place.image && place.image.trim());
+        var photoHtml = hasPhoto
+          ? '<figure class="ta-photo-figure">' +
+              '<img src="' + escapeHtml(place.image) + '" alt="' + escapeHtml(place.name) + '">' +
+              (place.imageCaption ? '<figcaption>' + escapeHtml(place.imageCaption) + '</figcaption>' : '') +
+            '</figure>'
+          : '';
+
+        var reviewsHtml = (place.reviews || []).map(function (rev) {
+          var initial = (rev.reviewer || '?').trim().charAt(0).toUpperCase();
+          return (
+            '<article class="ta-review">' +
+              '<div class="ta-reviewer-row">' +
+                '<div class="ta-avatar" aria-hidden="true">' + escapeHtml(initial) + '</div>' +
+                '<div>' +
+                  '<div class="ta-reviewer-name">' + escapeHtml(rev.reviewer) + '</div>' +
+                  '<div class="ta-reviewer-meta">' +
+                    escapeHtml(rev.location) +
+                    ' &middot; ' + (rev.contributions || 1) + ' contributions' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ta-review-rating-row">' +
+                renderBubbles(rev.rating, true) +
+              '</div>' +
+              '<h4 class="ta-review-title">' + escapeHtml(rev.title) + '</h4>' +
+              '<p class="ta-visit-meta">' +
+                escapeHtml(rev.dateOfVisit) +
+                (rev.tripType ? ' &middot; ' + escapeHtml(rev.tripType) : '') +
+              '</p>' +
+              '<p class="ta-review-body">' + escapeHtml(rev.body) + '</p>' +
+              '<button type="button" class="ta-helpful-btn" data-helpful-btn data-count="' + (rev.helpfulVotes || 0) + '">' +
+                'Helpful (<span data-helpful-count>' + (rev.helpfulVotes || 0) + '</span>)' +
+              '</button>' +
+            '</article>'
+          );
+        }).join('');
+
+        rootEl.innerHTML =
+          backHtml +
+          '<section class="ta-listing" id="' + escapeHtml(place.id) + '">' +
+            '<header class="ta-listing-header">' +
+              '<div class="ta-header-top">' +
+                '<div>' +
+                  '<h2 class="ta-place-name">' + escapeHtml(place.name) + '</h2>' +
+                  '<p class="ta-tagline">' + escapeHtml(place.tagline) + '</p>' +
+                '</div>' +
+                '<span class="ta-category-pill">' + escapeHtml(place.category) + '</span>' +
+              '</div>' +
+              '<div class="ta-rating-summary-line">' +
+                '<span class="ta-score-num">' + Number(place.overallRating).toFixed(1) + '</span>' +
+                renderBubbles(place.overallRating, false) +
+                '<span class="ta-review-count">' + place.totalReviews + (place.totalReviews === 1 ? ' review' : ' reviews') + '</span>' +
+                (place.rankText ? '<span class="ta-dot-sep">&middot;</span><span class="ta-rank">' + escapeHtml(place.rankText) + '</span>' : '') +
+              '</div>' +
+            '</header>' +
+
+            '<div class="ta-overview' + (hasPhoto ? '' : ' ta-overview--no-photo') + '">' +
+              photoHtml +
+              '<div class="ta-info-col">' +
+                '<dl class="ta-facts">' +
+                  '<dt>Address</dt><dd>' + escapeHtml(place.address) + '</dd>' +
+                  '<dt>Opening Hours</dt><dd>' + escapeHtml(place.hours) + '</dd>' +
+                  '<dt>Admission</dt><dd>' + escapeHtml(place.admission) + '</dd>' +
+                '</dl>' +
+                renderBreakdown(place.ratingBreakdown, place.totalReviews) +
+              '</div>' +
+            '</div>' +
+
+            '<div class="ta-reviews-block">' +
+              '<div class="ta-reviews-header">' +
+                '<h3>Visitor Reviews</h3>' +
+                '<button type="button" class="ta-write-btn" data-write-btn>Write a review</button>' +
+              '</div>' +
+              '<div class="ta-write-notice" role="status" data-write-notice>' +
+                'Online visitor reviews are currently suspended pending review by the Tourism &amp; Amenities Sub-Committee. Written appraisals may be posted through the iron slot at the Town Hall annexe.' +
+              '</div>' +
+              reviewsHtml +
+            '</div>' +
+          '</section>';
+      }
+
+      function render() {
+        var placeId = getRequestedPlaceId();
+        if (placeId) {
+          renderDetailView(placeId);
+        } else {
+          renderDirectoryView();
+        }
+      }
+
+      rootEl.addEventListener('click', function (e) {
+        var placeLink = e.target.closest('[data-place-link]');
+        if (placeLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+          e.preventDefault();
+          navigateTo(placeLink.getAttribute('href'));
+          return;
+        }
+
+        var backLink = e.target.closest('[data-back-link]');
+        if (backLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+          e.preventDefault();
+          navigateTo('whats-on.html');
+          return;
+        }
+
+        var filterBtn = e.target.closest('[data-cat]');
+        if (filterBtn) {
+          activeCategory = filterBtn.getAttribute('data-cat');
+          renderDirectoryView();
+          return;
+        }
+
+        var helpfulBtn = e.target.closest('[data-helpful-btn]');
+        if (helpfulBtn) {
+          var voted = helpfulBtn.classList.toggle('is-voted');
+          var base = parseInt(helpfulBtn.getAttribute('data-count'), 10) || 0;
+          var countEl = helpfulBtn.querySelector('[data-helpful-count]');
+          if (countEl) {
+            countEl.textContent = voted ? base + 1 : base;
+          }
+          return;
+        }
+
+        var writeBtn = e.target.closest('[data-write-btn]');
+        if (writeBtn) {
+          var block = writeBtn.closest('.ta-reviews-block');
+          var notice = block && block.querySelector('[data-write-notice]');
+          if (notice) {
+            notice.classList.toggle('is-visible');
+          }
+        }
+      });
+
+      rootEl.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'sort-select') {
+          activeSort = e.target.value;
+          renderDirectoryView();
+        }
+      });
+
+      window.addEventListener('popstate', render);
+
+      render();
+    })();
+  </script>
+
+</body>
+</html>
