@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elected Members &amp; Councillors &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Official directory of elected councillors, committee memberships, and Registers of Interests for Dregthorpe Town Council, North Daleshire.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --party-labour: #a61c24;
+      --party-conservative: #1b4b8a;
+      --party-independent: #57544d;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.4rem;
+    }
+
+    .page-intro h2 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--soot);
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .page-intro p {
+      margin: 0 0 1.25rem;
+      font-size: 0.94rem;
+      color: var(--slate-mid);
+    }
+
+    /* Political Composition Box */
+    .composition-panel {
+      background-color: var(--parchment);
+      border: 1px solid #cfc8b8;
+      border-top: 4px solid var(--slate-dark);
+      padding: 1.05rem 1.25rem 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .composition-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .composition-panel h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      color: var(--soot);
+    }
+
+    .composition-seats {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+    }
+
+    .seat-bar {
+      display: flex;
+      height: 12px;
+      border: 1px solid #8c8578;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .seat-seg--labour { background-color: var(--party-labour); width: 50%; }
+    .seat-seg--independent { background-color: var(--party-independent); width: 33.333%; }
+    .seat-seg--conservative { background-color: var(--party-conservative); width: 16.667%; }
+
+    .composition-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      margin: 0 0 0.65rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--soot);
+    }
+
+    .composition-legend li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+    }
+
+    .composition-note {
+      margin: 0;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--slate-muted);
+    }
+
+    /* Filter Controls */
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.15rem;
+      padding: 0.75rem 0.95rem;
+      background-color: var(--parchment);
+      border: 1px solid #d2cab9;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      background-color: var(--paper);
+      border: 1px solid #b8b1a2;
+      color: var(--slate-dark);
+      padding: 0.3rem 0.72rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background-color: #e9e4d7;
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--slate-dark);
+      border-color: var(--soot);
+      color: #faf8f3;
+    }
+
+    .ward-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--slate-mid);
+    }
+
+    .ward-wrap label {
+      font-weight: 600;
+    }
+
+    .ward-select {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #a8a296;
+      padding: 0.3rem 0.5rem;
+    }
+
+    .dir-count {
+      margin: 0 0 0.9rem;
+      font-size: 0.8rem;
+      color: var(--slate-muted);
+    }
+
+    /* Councillors Directory Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .member-card {
+      background-color: #ffffff;
+      border: 1px solid #c5bfb2;
+      box-shadow: 0 1px 3px rgba(27, 26, 24, 0.06);
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .member-card:hover {
+      border-color: #8f887b;
+    }
+
+    .member-card--labour { border-top: 4px solid var(--party-labour); }
+    .member-card--independent { border-top: 4px solid var(--party-independent); }
+    .member-card--conservative { border-top: 4px solid var(--party-conservative); }
+
+    .member-photo-link {
+      display: block;
+      background-color: #dfdbd1;
+      border-right: 1px solid #dcd7cc;
+      text-decoration: none;
+    }
+
+    .member-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 166px;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.02) saturate(0.92);
+    }
+
+    .member-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 166px;
+      background-color: #e3dfd5;
+      background-image: linear-gradient(180deg, #e7e3da 0%, #d8d3c8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 0.55rem;
+      text-align: center;
+      color: #5d5951;
+    }
+
+    .member-silhouette {
+      width: 48px;
+      height: 48px;
+      fill: #aba598;
+      margin-bottom: 0.45rem;
+      flex: 0 0 auto;
+    }
+
+    .placeholder-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #4f4b44;
+      margin-bottom: 0.2rem;
+    }
+
+    .placeholder-note {
+      font-size: 0.66rem;
+      line-height: 1.3;
+      color: #6b675e;
+      font-style: italic;
+    }
+
+    .member-card-body {
+      padding: 0.85rem 0.95rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .member-name {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      line-height: 1.22;
+    }
+
+    .member-name a {
+      color: var(--soot);
+      text-decoration: none;
+    }
+
+    .member-name a:hover {
+      color: var(--oxblood);
+      text-decoration: underline;
+    }
+
+    .member-role {
+      margin: 0 0 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-mid);
+      line-height: 1.35;
+    }
+
+    .member-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .party-pill {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.12rem 0.45rem;
+      color: #ffffff;
+    }
+
+    .party-pill--labour { background-color: var(--party-labour); }
+    .party-pill--independent { background-color: var(--party-independent); }
+    .party-pill--conservative { background-color: var(--party-conservative); }
+
+    .ward-label {
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+    }
+
+    .member-profile-link {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--oxblood);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-top: auto;
+    }
+
+    .member-profile-link:hover {
+      color: var(--soot);
+    }
+
+    /* Individual Councillor Bio Detail View */
+    .back-bar {
+      margin-bottom: 1.2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .back-link:hover {
+      color: var(--soot);
+    }
+
+    .bio-sheet {
+      background-color: #ffffff;
+      border: 1px solid #c5bfb2;
+      box-shadow: 0 1px 4px rgba(27, 26, 24, 0.07);
+    }
+
+    .bio-header {
+      padding: 1.4rem 1.55rem 1.25rem;
+      background-color: var(--parchment);
+      border-bottom: 1px solid #d5cfc1;
+    }
+
+    .bio-header--labour { border-top: 5px solid var(--party-labour); }
+    .bio-header--independent { border-top: 5px solid var(--party-independent); }
+    .bio-header--conservative { border-top: 5px solid var(--party-conservative); }
+
+    .bio-hero {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .bio-portrait-frame {
+      border: 1px solid #b5afa2;
+      background-color: #e3dfd5;
+      overflow: hidden;
+    }
+
+    .bio-portrait-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.02) saturate(0.92);
+    }
+
+    .bio-portrait-frame .member-photo-placeholder {
+      min-height: 256px;
+      padding: 1.1rem 0.9rem;
+    }
+
+    .bio-portrait-frame .member-silhouette {
+      width: 68px;
+      height: 68px;
+    }
+
+    .bio-title {
+      margin: 0.45rem 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      line-height: 1.18;
+      color: var(--soot);
+    }
+
+    .bio-role {
+      margin: 0 0 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--slate-mid);
+    }
+
+    .bio-facts {
+      margin: 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid #d5cfc1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      font-size: 0.84rem;
+    }
+
+    .bio-facts dt {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-muted);
+    }
+
+    .bio-facts dd {
+      margin: 0.1rem 0 0;
+      color: var(--soot);
+      line-height: 1.4;
+    }
+
+    .bio-fact-full {
+      grid-column: 1 / -1;
+    }
+
+    .bio-body {
+      padding: 1.5rem 1.55rem 1.65rem;
+    }
+
+    .bio-body h3 {
+      margin: 1.6rem 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      color: var(--soot);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .bio-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .bio-body p {
+      margin: 0 0 0.95rem;
+      font-size: 0.94rem;
+      color: #242320;
+    }
+
+    .committee-list {
+      margin: 0.4rem 0 1.25rem;
+      padding: 0 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: #252421;
+    }
+
+    .committee-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .interests-box {
+      background-color: #f4f1ea;
+      border: 1px solid #cfc8b8;
+      border-left: 4px solid var(--oxblood);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      color: #262522;
+    }
+
+    .correspondence-note {
+      margin-top: 1.35rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--gritstone-light);
+      font-size: 0.82rem;
+      color: var(--slate-muted);
+    }
+
+    .bio-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gritstone);
+      font-size: 0.84rem;
+    }
+
+    .bio-pager a {
+      color: var(--oxblood);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .bio-pager a:hover {
+      color: var(--soot);
+    }
+
+    .not-found-box {
+      background-color: var(--parchment);
+      border: 1px solid #cfc8b8;
+      border-left: 5px solid var(--oxblood);
+      padding: 1.25rem 1.35rem;
+    }
+
+    /* Sponsor Advert Section — Keith Brisps' Beef Crisps */
+    .sponsor-section {
+      padding: 1.5rem 2.25rem 2rem;
+      background-color: #ebe6da;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    .sponsor-disclaimer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.55rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-muted);
+    }
+
+    .brisps-banner {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.65rem;
+      background-color: #f4ecd9;
+      background-image: linear-gradient(180deg, #f6efe0 0%, #efe4cc 100%);
+      border: 2px solid #1e1d1a;
+      box-shadow: inset 0 0 0 4px #f4ecd9, inset 0 0 0 5px #9e8449;
+      padding: 1.35rem 1.65rem;
+      color: #1e1d1a;
+    }
+
+    .brisps-artwork {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brisps-artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 185px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .brisps-copy {
+      min-width: 0;
+    }
+
+    .brisps-kicker {
+      display: inline-block;
+      background-color: #1e1d1a;
+      color: #efe4cc;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .brisps-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: #1c1b18;
+      text-transform: uppercase;
+    }
+
+    .brisps-tagline {
+      margin: 0.35rem 0 0.7rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #4f2c1b;
+    }
+
+    .brisps-details {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.52;
+      color: #2c2924;
+    }
+
+    .brisps-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid #c5b48c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #362e23;
+    }
+
+    .brisps-smallprint {
+      margin: 0.45rem 0 0;
+      font-size: 0.7rem;
+      color: #6b614e;
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-portrait-frame {
+        max-width: 220px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .main-content,
+      .sponsor-section,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .bio-header,
+      .bio-body {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+      }
+
+      .bio-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .brisps-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.25rem;
+        gap: 1.15rem;
+      }
+
+      .brisps-artwork img {
+        max-width: 165px;
+      }
+
+      .brisps-meta {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="councillors.html" aria-current="page">Councillors</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html">What's On</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content" id="councillors-root"></main>
+
+    <!-- Official Site Sponsor Advertisement -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement">
+      <div class="sponsor-disclaimer">
+        <span>Official Website Sponsor &mdash; Paid Local Advertisement</span>
+        <span>Council Endorsement Not Implied</span>
+      </div>
+
+      <div class="brisps-banner">
+        <div class="brisps-artwork">
+          <img src="images/crisps1.jpg" alt="Keith Brisps Beef Crisps traditional label featuring an engraved bull">
+        </div>
+
+        <div class="brisps-copy">
+          <span class="brisps-kicker">Proud Sponsor of Dregthorpe Town Council</span>
+          <h2 class="brisps-title">Keith Brisps' Beef Crisps</h2>
+          <p class="brisps-tagline">Thick-Cut. Heavy-Salted. No Nonsense.</p>
+          <p class="brisps-details">
+            Fried and bagged in Dregthorpe since 1974. Available in <strong>Beef</strong>, <strong>Extra Beef</strong>, and <strong>Plain</strong>. Stocked at Dregthorpe Working Men's Club, the Spar on Station Road, and the tea hut at Dregthorpe Albion FC.
+          </p>
+          <div class="brisps-meta">
+            <span>Unit 4, Old Foundry Yard, Dregthorpe</span>
+            <span>Pub &amp; club multi-cases available &mdash; ask for Keith</span>
+          </div>
+          <p class="brisps-smallprint">Made with beef-style seasoning. Best before: see crimped edge.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/councillors.js"></script>
+  <script>
+    (function () {
+      var members = window.DREGTHORPE_COUNCILLORS || [];
+      var rootEl = document.getElementById('councillors-root');
+      var activeParty = 'All';
+      var activeWard = 'All';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function partySlug(party) {
+        return String(party || 'independent').toLowerCase().replace(/[^a-z]/g, '');
+      }
+
+      function getRequestedMemberId() {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('member');
+      }
+
+      function navigateTo(url) {
+        if (window.history && window.history.pushState && window.location.protocol !== 'file:') {
+          window.history.pushState({}, '', url);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.location.href = url;
+        }
+      }
+
+      function renderPortrait(member, isDetail) {
+        if (member.image && member.image.trim()) {
+          return '<img class="' + (isDetail ? '' : 'member-photo') + '" src="' + escapeHtml(member.image) + '" alt="Official portrait of ' + escapeHtml(member.name) + '">';
+        }
+        return (
+          '<div class="member-photo-placeholder" role="img" aria-label="No official photograph on file for ' + escapeHtml(member.name) + '">' +
+            '<svg class="member-silhouette" viewBox="0 0 64 64" aria-hidden="true">' +
+              '<circle cx="32" cy="22" r="12"></circle>' +
+              '<path d="M12 56c0-11 9-18 20-18s20 7 20 18z"></path>' +
+            '</svg>' +
+            '<span class="placeholder-label">No Photo on File</span>' +
+            '<span class="placeholder-note">' + escapeHtml(member.photoNote || 'Awaiting civic sitting') + '</span>' +
+          '</div>'
+        );
+      }
+
+      function renderDirectory() {
+        document.title = "Elected Members & Councillors — Dregthorpe Town Council";
+
+        var wards = [];
+        members.forEach(function (m) {
+          if (m.ward && wards.indexOf(m.ward) === -1) wards.push(m.ward);
+        });
+
+        var counts = { Labour: 0, Independent: 0, Conservative: 0 };
+        members.forEach(function (m) {
+          if (counts[m.party] !== undefined) counts[m.party] += 1;
+        });
+
+        var filtered = members.filter(function (m) {
+          var partyOk = activeParty === 'All' || m.party === activeParty;
+          var wardOk = activeWard === 'All' || m.ward === activeWard;
+          return partyOk && wardOk;
+        });
+
+        var partyButtons = ['All', 'Labour', 'Independent', 'Conservative'].map(function (p) {
+          var c = p === 'All' ? members.length : (counts[p] || 0);
+          return (
+            '<button type="button" class="filter-btn' + (activeParty === p ? ' is-active' : '') + '" data-party="' + escapeHtml(p) + '">' +
+              escapeHtml(p) + ' (' + c + ')' +
+            '</button>'
+          );
+        }).join('');
+
+        var wardOptions = ['All'].concat(wards).map(function (w) {
+          return '<option value="' + escapeHtml(w) + '"' + (activeWard === w ? ' selected' : '') + '>' + (w === 'All' ? 'All Wards' : escapeHtml(w)) + '</option>';
+        }).join('');
+
+        var cardsHtml = filtered.map(function (m) {
+          var slug = partySlug(m.party);
+          var href = 'councillors.html?member=' + encodeURIComponent(m.id);
+          return (
+            '<article class="member-card member-card--' + slug + '">' +
+              '<a class="member-photo-link" href="' + href + '" data-member-link="' + escapeHtml(m.id) + '">' +
+                renderPortrait(m, false) +
+              '</a>' +
+              '<div class="member-card-body">' +
+                '<div>' +
+                  '<h3 class="member-name"><a href="' + href + '" data-member-link="' + escapeHtml(m.id) + '">' + escapeHtml(m.name) + '</a></h3>' +
+                  '<p class="member-role">' + escapeHtml(m.role) + '</p>' +
+                  '<div class="member-meta-row">' +
+                    '<span class="party-pill party-pill--' + slug + '">' + escapeHtml(m.party) + '</span>' +
+                    '<span class="ward-label">' + escapeHtml(m.ward) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<a class="member-profile-link" href="' + href + '" data-member-link="' + escapeHtml(m.id) + '">Full biography &amp; interests &rarr;</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        rootEl.innerHTML =
+          '<div class="page-intro">' +
+            '<h2>Elected Members Directory</h2>' +
+            '<p>Dregthorpe Town Council consists of twelve elected members representing six wards across the parish. Select any councillor below to inspect their biography, committee appointments, and statutory Register of Interests.</p>' +
+          '</div>' +
+
+          '<section class="composition-panel" aria-label="Political composition of Dregthorpe Town Council">' +
+            '<div class="composition-top">' +
+              '<h3>Political Composition</h3>' +
+              '<span class="composition-seats">' + members.length + ' Seats Total</span>' +
+            '</div>' +
+            '<div class="seat-bar" aria-hidden="true">' +
+              '<div class="seat-seg--labour"></div>' +
+              '<div class="seat-seg--independent"></div>' +
+              '<div class="seat-seg--conservative"></div>' +
+            '</div>' +
+            '<ul class="composition-legend">' +
+              '<li><span class="legend-swatch" style="background:var(--party-labour);"></span><strong>Labour:</strong> ' + counts.Labour + '</li>' +
+              '<li><span class="legend-swatch" style="background:var(--party-independent);"></span><strong>Independent:</strong> ' + counts.Independent + '</li>' +
+              '<li><span class="legend-swatch" style="background:var(--party-conservative);"></span><strong>Conservative:</strong> ' + counts.Conservative + '</li>' +
+            '</ul>' +
+            '<p class="composition-note">Note: Labour maintains administrative control of the chamber via the Leader&rsquo;s casting vote.</p>' +
+          '</section>' +
+
+          '<div class="dir-controls">' +
+            '<div class="filter-bar" role="toolbar" aria-label="Filter by political group">' + partyButtons + '</div>' +
+            '<div class="ward-wrap">' +
+              '<label for="ward-select">Ward:</label>' +
+              '<select id="ward-select" class="ward-select">' + wardOptions + '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<p class="dir-count">Showing ' + filtered.length + ' of ' + members.length + ' elected members</p>' +
+          '<div class="members-grid">' + cardsHtml + '</div>';
+      }
+
+      function renderMemberDetail(memberId) {
+        var idx = -1;
+        for (var i = 0; i < members.length; i++) {
+          if (members[i].id === memberId) {
+            idx = i;
+            break;
+          }
+        }
+
+        var backHtml =
+          '<div class="back-bar">' +
+            '<a class="back-link" href="councillors.html" data-back-link>&larr; Back to Elected Members Directory</a>' +
+          '</div>';
+
+        if (idx === -1) {
+          document.title = "Councillor Not Found — Dregthorpe Town Council";
+          rootEl.innerHTML =
+            backHtml +
+            '<div class="not-found-box">' +
+              '<h3>Member Not Found</h3>' +
+              '<p>This seat may be vacant, uncontested, or currently subject to a Standards Committee adjournment.</p>' +
+            '</div>';
+          return;
+        }
+
+        var m = members[idx];
+        var slug = partySlug(m.party);
+        var prev = idx > 0 ? members[idx - 1] : null;
+        var next = idx < members.length - 1 ? members[idx + 1] : null;
+
+        document.title = m.name + " — Dregthorpe Town Council";
+
+        var bioHtml = (m.bio || []).map(function (para) {
+          return '<p>' + escapeHtml(para) + '</p>';
+        }).join('');
+
+        var commHtml = (m.committees || []).map(function (c) {
+          return '<li>' + escapeHtml(c) + '</li>';
+        }).join('');
+
+        rootEl.innerHTML =
+          backHtml +
+          '<article class="bio-sheet">' +
+            '<header class="bio-header bio-header--' + slug + '">' +
+              '<div class="bio-hero">' +
+                '<div class="bio-portrait-frame">' + renderPortrait(m, true) + '</div>' +
+                '<div>' +
+                  '<span class="party-pill party-pill--' + slug + '">' + escapeHtml(m.party) + '</span>' +
+                  '<h2 class="bio-title">' + escapeHtml(m.name) + '</h2>' +
+                  '<p class="bio-role">' + escapeHtml(m.role) + '</p>' +
+                  '<dl class="bio-facts">' +
+                    '<div><dt>Ward</dt><dd>' + escapeHtml(m.ward) + '</dd></div>' +
+                    '<div><dt>Elected Since</dt><dd>' + escapeHtml(m.electedSince || '—') + '</dd></div>' +
+                    '<div class="bio-fact-full"><dt>Political Group</dt><dd>' + escapeHtml(m.partyNote || m.party) + '</dd></div>' +
+                    '<div class="bio-fact-full"><dt>Ward Surgery / Contact</dt><dd>' + escapeHtml(m.surgery || 'By written appointment via the Town Hall Annexe.') + '</dd></div>' +
+                  '</dl>' +
+                '</div>' +
+              '</div>' +
+            '</header>' +
+
+            '<div class="bio-body">' +
+              '<h3>Member Biography</h3>' +
+              bioHtml +
+              '<h3>Committee Memberships</h3>' +
+              '<ul class="committee-list">' + commHtml + '</ul>' +
+              '<h3>Register of Disclosable Interests</h3>' +
+              '<div class="interests-box">' + escapeHtml(m.interests || 'None declared.') + '</div>' +
+              '<p class="correspondence-note">Formal correspondence for ' + escapeHtml(m.name) + ' may be addressed to Dregthorpe Town Hall, Market Place, Dregthorpe, or deposited through the iron slot at the Annexe during interim office hours.</p>' +
+            '</div>' +
+          '</article>' +
+          '<nav class="bio-pager" aria-label="Browse councillors">' +
+            '<div>' + (prev ? '<a href="councillors.html?member=' + encodeURIComponent(prev.id) + '" data-member-link="' + escapeHtml(prev.id) + '">&larr; ' + escapeHtml(prev.name) + '</a>' : '') + '</div>' +
+            '<div>' + (next ? '<a href="councillors.html?member=' + encodeURIComponent(next.id) + '" data-member-link="' + escapeHtml(next.id) + '">' + escapeHtml(next.name) + ' &rarr;</a>' : '') + '</div>' +
+          '</nav>';
+      }
+
+      function render() {
+        var memberId = getRequestedMemberId();
+        if (memberId) {
+          renderMemberDetail(memberId);
+        } else {
+          renderDirectory();
+        }
+      }
+
+      rootEl.addEventListener('click', function (e) {
+        var memberLink = e.target.closest('[data-member-link]');
+        if (memberLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+          e.preventDefault();
+          navigateTo(memberLink.getAttribute('href'));
+          return;
+        }
+
+        var backLink = e.target.closest('[data-back-link]');
+        if (backLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+          e.preventDefault();
+          navigateTo('councillors.html');
+          return;
+        }
+
+        var partyBtn = e.target.closest('[data-party]');
+        if (partyBtn) {
+          activeParty = partyBtn.getAttribute('data-party');
+          renderDirectory();
+        }
+      });
+
+      rootEl.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'ward-select') {
+          activeWard = e.target.value;
+          renderDirectory();
+        }
+      });
+
+      window.addEventListener('popstate', render);
+      render();
+    })();
+  </script>
+
+</body>
+</html>
