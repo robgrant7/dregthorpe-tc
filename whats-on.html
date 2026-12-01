@@ -580,6 +580,42 @@
       font-style: italic;
     }
 
+    .ta-gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .ta-gallery-thumb {
+      padding: 0;
+      border: 2px solid #c9c3b6;
+      background-color: #e9e4d7;
+      cursor: pointer;
+      overflow: hidden;
+      opacity: 0.76;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ta-gallery-thumb:hover {
+      opacity: 0.95;
+      border-color: var(--slate-mid);
+    }
+
+    .ta-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: var(--ta-green);
+    }
+
+    .ta-gallery-thumb img {
+      display: block;
+      width: 100%;
+      height: 62px;
+      object-fit: cover;
+      border: none;
+      filter: saturate(0.86) contrast(1.02);
+    }
+
     .ta-info-col {
       display: flex;
       flex-direction: column;
@@ -1280,11 +1316,33 @@
 
         document.title = place.name + " — Dregthorpe Town Council";
 
-        var hasPhoto = Boolean(place.image && place.image.trim());
+        var gallery = Array.isArray(place.gallery) && place.gallery.length > 0
+          ? place.gallery
+          : (place.image && place.image.trim()
+              ? [{ src: place.image, caption: place.imageCaption || '' }]
+              : []);
+        var hasPhoto = gallery.length > 0;
+        var primaryPhoto = hasPhoto ? gallery[0] : null;
+        var thumbsHtml = gallery.length > 1
+          ? '<div class="ta-gallery-thumbs" role="list" aria-label="Visitor photographs">' +
+              gallery.map(function (photo, idx) {
+                return (
+                  '<button type="button" class="ta-gallery-thumb' + (idx === 0 ? ' is-active' : '') + '"' +
+                    ' data-gallery-thumb' +
+                    ' data-src="' + escapeHtml(photo.src) + '"' +
+                    ' data-caption="' + escapeHtml(photo.caption || '') + '"' +
+                    ' aria-label="View photograph ' + (idx + 1) + ' of ' + gallery.length + '">' +
+                    '<img src="' + escapeHtml(photo.src) + '" alt="">' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>'
+          : '';
         var photoHtml = hasPhoto
-          ? '<figure class="ta-photo-figure">' +
-              '<img src="' + escapeHtml(place.image) + '" alt="' + escapeHtml(place.name) + '">' +
-              (place.imageCaption ? '<figcaption>' + escapeHtml(place.imageCaption) + '</figcaption>' : '') +
+          ? '<figure class="ta-photo-figure" data-gallery>' +
+              '<img src="' + escapeHtml(primaryPhoto.src) + '" alt="' + escapeHtml(place.name) + '" data-gallery-main>' +
+              '<figcaption data-gallery-caption>' + escapeHtml(primaryPhoto.caption || '') + '</figcaption>' +
+              thumbsHtml +
             '</figure>'
           : '';
 
@@ -1412,6 +1470,20 @@
           if (notice) {
             notice.classList.toggle('is-visible');
           }
+          return;
+        }
+
+        var thumbBtn = e.target.closest('[data-gallery-thumb]');
+        if (thumbBtn) {
+          var figure = thumbBtn.closest('[data-gallery]');
+          if (!figure) return;
+          var mainImg = figure.querySelector('[data-gallery-main]');
+          var capEl = figure.querySelector('[data-gallery-caption]');
+          if (mainImg) mainImg.src = thumbBtn.getAttribute('data-src') || '';
+          if (capEl) capEl.textContent = thumbBtn.getAttribute('data-caption') || '';
+          figure.querySelectorAll('[data-gallery-thumb]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn === thumbBtn);
+          });
         }
       });
 

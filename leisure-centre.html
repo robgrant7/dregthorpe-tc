@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dregthorpe Leisure Centre &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Official page for Dregthorpe Leisure Centre, Colliery Road. Swimming timetable, badminton and squash courts, foyer refreshments, line dancing classes, and knitting club.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --lc-navy: #183668;
+      --lc-navy-dark: #102447;
+      --lc-red: #b92026;
+      --lc-ice: #eef2f6;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Leisure Centre Sub-Banner (1980s Municipal Sport Aesthetic) */
+    .leisure-banner {
+      background-color: var(--lc-navy);
+      background-image: linear-gradient(180deg, #1d3d73 0%, #142c54 100%);
+      color: #f3f5f8;
+      padding: 1.45rem 2.25rem 1.4rem;
+      border-bottom: 5px solid var(--lc-red);
+      box-shadow: inset 0 -2px 0 #ffffff;
+    }
+
+    .leisure-banner-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .leisure-logo-plaque {
+      flex: 0 0 auto;
+      width: 158px;
+      background-color: #ffffff;
+      border: 2px solid #cfd6e0;
+      padding: 0.55rem 0.65rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .leisure-logo-plaque img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .leisure-banner-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .leisure-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #c5d4ea;
+      font-weight: 700;
+    }
+
+    .leisure-banner h2 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.85rem;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .leisure-banner-sub {
+      margin: 0.4rem 0 0;
+      font-size: 0.96rem;
+      color: #dce4f0;
+    }
+
+    /* Leisure Sub-Navigation */
+    .leisure-subnav {
+      background-color: var(--lc-ice);
+      border-bottom: 1px solid #c3ccd8;
+      padding: 0 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .leisure-subnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+    }
+
+    .leisure-subnav a {
+      display: block;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--lc-navy-dark);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+
+    .leisure-subnav a:hover {
+      color: var(--lc-red);
+      border-bottom-color: var(--lc-red);
+    }
+
+    .leisure-reviews-link {
+      font-size: 0.8rem;
+      color: var(--slate-mid);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 0.5rem 0;
+    }
+
+    .leisure-reviews-link:hover {
+      color: var(--lc-navy);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.5rem;
+    }
+
+    .main-content h3 {
+      margin: 2.15rem 0 0.8rem;
+      font-family: var(--font-sans);
+      font-size: 1.18rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lc-navy-dark);
+      padding-bottom: 0.42rem;
+      border-bottom: 2px solid var(--lc-navy);
+      scroll-margin-top: 1.25rem;
+    }
+
+    .main-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .main-content p {
+      margin: 0 0 0.95rem;
+      font-size: 0.94rem;
+      color: #252421;
+    }
+
+    /* Duty Manager Notice */
+    .manager-notice {
+      margin: 0 0 1.8rem;
+      padding: 1.05rem 1.25rem;
+      background-color: #f4f6f9;
+      border: 1px solid #b9c5d4;
+      border-left: 5px solid var(--lc-red);
+    }
+
+    .manager-notice-title {
+      margin: 0 0 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--lc-red);
+    }
+
+    .manager-notice p {
+      margin: 0 0 0.55rem;
+      font-size: 0.9rem;
+      color: #222933;
+    }
+
+    .manager-notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Overview + Practical Info Split */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      margin-bottom: 1.75rem;
+      align-items: start;
+    }
+
+    .info-box {
+      background-color: #f1f4f8;
+      border: 1px solid #c2ccd9;
+      border-top: 4px solid var(--lc-navy);
+      padding: 1.05rem 1.15rem;
+    }
+
+    .info-box h4 {
+      margin: 0 0 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lc-navy-dark);
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #cbd3de;
+    }
+
+    .info-dl {
+      margin: 0;
+      font-size: 0.84rem;
+    }
+
+    .info-dl dt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-muted);
+      margin-top: 0.6rem;
+    }
+
+    .info-dl dt:first-child {
+      margin-top: 0;
+    }
+
+    .info-dl dd {
+      margin: 0.1rem 0 0;
+      color: var(--soot);
+      line-height: 1.45;
+    }
+
+    /* Interior Facilities Gallery */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .facility-card {
+      background-color: #ffffff;
+      border: 1px solid #c5c0b5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .facility-card img {
+      display: block;
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      border-bottom: 3px solid var(--lc-navy);
+      filter: saturate(0.92) contrast(1.02);
+    }
+
+    .facility-card-body {
+      padding: 0.85rem 0.95rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .facility-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lc-red);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .facility-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      color: var(--soot);
+    }
+
+    .facility-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--slate-mid);
+    }
+
+    .facility-tariff {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      margin-top: 0.65rem;
+      border-top: 1px dashed #d4cec2;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--lc-navy-dark);
+    }
+
+    /* Swimming Timetable Table */
+    .timetable-wrap {
+      overflow-x: auto;
+      margin: 0.85rem 0 0.7rem;
+      border: 1px solid #b9c3d0;
+      background-color: #ffffff;
+    }
+
+    .swim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 560px;
+    }
+
+    .swim-table thead th {
+      background-color: var(--lc-navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-right: 1px solid #2b4c85;
+    }
+
+    .swim-table thead th:last-child {
+      border-right: none;
+    }
+
+    .swim-table tbody td {
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid #dce1e8;
+      border-right: 1px solid #e6e9ee;
+      vertical-align: top;
+      color: #22211e;
+    }
+
+    .swim-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .swim-table tbody tr:nth-child(even) {
+      background-color: #f7f9fb;
+    }
+
+    .swim-day {
+      font-weight: 700;
+      color: var(--lc-navy-dark);
+      white-space: nowrap;
+    }
+
+    .swim-time {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      color: var(--slate-dark);
+    }
+
+    .swim-closed {
+      color: var(--lc-red);
+      font-weight: 700;
+    }
+
+    .timetable-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+    }
+
+    /* Classes & Clubs Cards */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.9rem;
+    }
+
+    .club-panel {
+      background-color: #f6f3eb;
+      border: 1px solid #c7c1b4;
+      border-top: 4px solid var(--lc-navy);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .club-panel--highlight {
+      border-top-color: var(--lc-red);
+    }
+
+    .club-schedule {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--lc-navy);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .club-panel--highlight .club-schedule {
+      background-color: var(--lc-red);
+    }
+
+    .club-panel h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      color: var(--soot);
+    }
+
+    .club-panel p {
+      margin: 0 0 0.75rem;
+      font-size: 0.88rem;
+      line-height: 1.56;
+    }
+
+    .club-details {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid #d7d1c4;
+      font-size: 0.78rem;
+      color: var(--slate-mid);
+      line-height: 1.5;
+    }
+
+    .club-details strong {
+      color: var(--soot);
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .overview-grid,
+      .facilities-grid,
+      .clubs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .facility-card img {
+        height: 205px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .leisure-banner,
+      .leisure-subnav,
+      .main-content,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
+      .masthead-inner,
+      .leisure-banner-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .leisure-banner h2 {
+        font-size: 1.48rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html" aria-current="page">What's On</a></li>
+      </ul>
+    </nav>
+
+    <div class="leisure-banner">
+      <div class="leisure-banner-inner">
+        <div class="leisure-logo-plaque">
+          <img src="images/reviews/leisure-centre-logo.jpg" alt="Dregthorpe Leisure Centre official logo">
+        </div>
+        <div class="leisure-banner-text">
+          <p class="leisure-kicker">Dregthorpe Municipal Recreation Department</p>
+          <h2>Dregthorpe Leisure Centre</h2>
+          <p class="leisure-banner-sub">Swimming, Indoor Sports &amp; Community Recreation on Colliery Road since 1974.</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="leisure-subnav" aria-label="Dregthorpe Leisure Centre sections">
+      <ul>
+        <li><a href="#visitor-info">Overview</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#swimming-timetable">Swimming Timetable</a></li>
+        <li><a href="#classes">Classes &amp; Clubs</a></li>
+      </ul>
+      <a class="leisure-reviews-link" href="whats-on.html?place=dregthorpe-leisure-centre">Read Visitor Reviews (1.7 / 5)</a>
+    </nav>
+
+    <main class="main-content">
+
+      <div class="manager-notice" role="status">
+        <p class="manager-notice-title">Duty Manager's Notice &mdash; Operational Reminders</p>
+        <p>Patrons are reminded that the Centre remains <strong>closed on Sundays</strong> for routine boiler descaling and filter grate inspection. Indoor footwear with non-marking soles must be worn in the Main Hall and Squash Courts at all times.</p>
+        <p>Changing room lockers require a 20p coin (non-refundable). Reception is unable to issue change during school swimming handovers or while the till roll is being replaced.</p>
+      </div>
+
+      <h3 id="visitor-info">About the Centre</h3>
+      <div class="overview-grid">
+        <div>
+          <p>Constructed in 1974 to serve the lower valley following the closure of the colliery baths, <strong>Dregthorpe Leisure Centre</strong> provides municipal swimming, indoor racket sports, and meeting space for local clubs throughout the year.</p>
+          <p>The Centre operates a strict cleanliness and lane-etiquette policy overseen by our Duty Management team. Patrons are asked to shower prior to entering the pool hall, observe whistle signals promptly, and report any damp patches or loose tiles to the desk rather than attempting temporary repairs.</p>
+          <p>Bookings for badminton and squash may be made in person at reception up to seven days in advance. Telephone enquiries are answered when the desk is staffed.</p>
+        </div>
+
+        <aside class="info-box">
+          <h4>Opening Hours &amp; Tariffs</h4>
+          <dl class="info-dl">
+            <dt>Address</dt>
+            <dd>Colliery Road, Dregthorpe (adjacent to the bus depot)</dd>
+            <dt>Opening Hours</dt>
+            <dd>Mon&ndash;Fri: 07:30&ndash;19:30<br>Saturday: 09:00&ndash;16:00<br>Sunday: Closed (boiler descale)</dd>
+            <dt>Swimming Admission</dt>
+            <dd>&pound;3.40 adults &middot; &pound;2.10 concessions &middot; &pound;1.20 spectator gallery</dd>
+            <dt>Court Hire</dt>
+            <dd>Badminton: &pound;5.60 / 45 mins<br>Squash: &pound;4.80 / 40 mins (plus &pound;1 light meter)</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <h3 id="facilities">Centre Facilities</h3>
+      <p>Alongside the 25-metre main pool, the Centre maintains a multi-purpose sports hall, two enclosed squash courts, and a self-service refreshment area in the foyer.</p>
+
+      <div class="facilities-grid">
+        <article class="facility-card">
+          <img src="images/leisure-centre/badminton-court.jpg" alt="Main sports hall badminton court at Dregthorpe Leisure Centre with faded court lines and wire-caged overhead lights">
+          <div class="facility-card-body">
+            <span class="facility-tag">Main Sports Hall</span>
+            <h4>Badminton Courts (1 &amp; 2)</h4>
+            <p>Two full-size marked courts on sprung municipal lino beneath high clerestory windows. Racquets and nylon shuttlecocks are available to hire from reception upon payment of a &pound;2 deposit. Court 2 is situated near the east fire exit.</p>
+            <p class="facility-tariff">&pound;5.60 per 45 mins &middot; Non-marking soles</p>
+          </div>
+        </article>
+
+        <article class="facility-card">
+          <img src="images/leisure-centre/squash-court.jpg" alt="Indoor squash court at Dregthorpe Leisure Centre with scuffed plaster walls and red tin">
+          <div class="facility-card-body">
+            <span class="facility-tag">Lower Corridor</span>
+            <h4>Squash Courts (1 &amp; 2)</h4>
+            <p>Two traditional enclosed plaster-walled courts with timber sprung flooring and protective wire-caged lighting. Court lighting operates via coin meter outside each door; players should bring &pound;1 coins before changing.</p>
+            <p class="facility-tariff">&pound;4.80 per 40 mins + &pound;1 meter</p>
+          </div>
+        </article>
+
+        <article class="facility-card">
+          <img src="images/leisure-centre/vending-machine.jpg" alt="Vintage coin-operated hot drinks and snack vending machine in the tiled foyer of Dregthorpe Leisure Centre">
+          <div class="facility-card-body">
+            <span class="facility-tag">Main Foyer</span>
+            <h4>Refreshments &amp; Vending</h4>
+            <p>Self-service hot drinks and confectionery dispenser positioned beside the foyer noticeboard. Dispenses tea, coffee, chicken-flavour soup, and selected crisps in waxed paper cups. Exact change required.</p>
+            <p class="facility-tariff">Hot drinks 60p &middot; Snacks from 50p</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 id="swimming-timetable">Swimming Pool Timetable</h3>
+      <p>The 25-metre pool operates on a fixed weekly rota. Swimmers are asked to clear the water promptly when the lifeguard whistle sounds fifteen minutes prior to the end of the final session.</p>
+
+      <div class="timetable-wrap">
+        <table class="swim-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Time</th>
+              <th>Session</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="swim-day" rowspan="4">Mon, Tue &amp; Thu</td>
+              <td class="swim-time">07:30&ndash;09:00</td>
+              <td>Early Lane Swim</td>
+              <td>Adults only. Anti-clockwise direction strictly enforced.</td>
+            </tr>
+            <tr>
+              <td class="swim-time">09:30&ndash;12:00</td>
+              <td>School Swimming</td>
+              <td>Closed to the general public (Inkwell &amp; North Ward Primary).</td>
+            </tr>
+            <tr>
+              <td class="swim-time">12:00&ndash;13:30</td>
+              <td>Over-55s &amp; Steady Swim</td>
+              <td>No diving or float mats.</td>
+            </tr>
+            <tr>
+              <td class="swim-time">14:00&ndash;17:30</td>
+              <td>General Public Swim</td>
+              <td>All ages. Children under 8 must be accompanied.</td>
+            </tr>
+            <tr>
+              <td class="swim-day">Tuesday &amp; Friday</td>
+              <td class="swim-time">18:00&ndash;19:30</td>
+              <td>Dregthorpe Amateur Swimming Club</td>
+              <td>Club members only. Spectator gallery open (&pound;1.20).</td>
+            </tr>
+            <tr>
+              <td class="swim-day" rowspan="2">Wednesday</td>
+              <td class="swim-time">07:30&ndash;13:30</td>
+              <td>Public &amp; Lane Swim</td>
+              <td>Two lanes roped off until 11:00.</td>
+            </tr>
+            <tr>
+              <td class="swim-time">14:00&ndash;19:00</td>
+              <td>General Public Swim</td>
+              <td>Final entry at 18:15.</td>
+            </tr>
+            <tr>
+              <td class="swim-day">Thursday</td>
+              <td class="swim-time">18:00&ndash;19:00</td>
+              <td>Aqua-Fit</td>
+              <td>Shallow end only. Jewellery should be removed prior to entry.</td>
+            </tr>
+            <tr>
+              <td class="swim-day">Friday</td>
+              <td class="swim-time">09:30&ndash;17:30</td>
+              <td>General Public Swim</td>
+              <td>All ages. Foam noodles issued at lifeguard discretion.</td>
+            </tr>
+            <tr>
+              <td class="swim-day">Saturday</td>
+              <td class="swim-time">09:00&ndash;15:30</td>
+              <td>Saturday Public &amp; Family Swim</td>
+              <td>Whistle at 15:15. Changing rooms locked at 16:00 sharp.</td>
+            </tr>
+            <tr>
+              <td class="swim-day">Sunday</td>
+              <td class="swim-time">&mdash;</td>
+              <td class="swim-closed">Closed</td>
+              <td>Weekly boiler descaling and filter grate maintenance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="timetable-note">Target pool temperature: 20&deg;C&ndash;22&deg;C (subject to ambient weather conditions and boiler pressure). The sauna remains temporarily closed pending a replacement fuse.</p>
+
+      <h3 id="classes">Classes &amp; Community Clubs</h3>
+      <p>The Centre hosts regular community sessions organised by local residents. All classes are pay-as-you-go with no annual membership required.</p>
+
+      <div class="clubs-grid">
+        <article class="club-panel club-panel--highlight">
+          <span class="club-schedule">Thursdays &middot; 19:30&ndash;21:00</span>
+          <h4>Dregthorpe Line Dancing</h4>
+          <p>Weekly country and sequence line dancing for beginners and improvers, held in the Main Sports Hall. Led by <strong>Mandy Clifford</strong>, former contestant at the <strong>1974 Eurovision Song Contest</strong> in Brighton representing <strong>Norway</strong> (tied 14th&ndash;17th place, three points).</p>
+          <p>Routines are taught step by step to cassette accompaniment, with a ten-minute tea interval at half past eight. Flat shoes or low heels only; steel-tipped boots are not permitted on the hall flooring.</p>
+          <div class="club-details">
+            <strong>Location:</strong> Main Sports Hall (or Upstairs Room if badminton is double-booked)<br>
+            <strong>Fee:</strong> &pound;3.00 per evening, payable to Mandy at the door
+          </div>
+        </article>
+
+        <article class="club-panel">
+          <span class="club-schedule">1st Wednesday of the Month &middot; 14:00&ndash;16:00</span>
+          <h4>Leisure Centre Knitting Club</h4>
+          <p>An informal monthly gathering for knitters and crocheters of all standards. Members bring their own needles, wool, and current projects, with patterns and spare buttons swapped over the afternoon.</p>
+          <p>Newcomers are welcome to drop in without booking. The group meets near the foyer radiator, well clear of the main entrance draught.</p>
+          <div class="club-details">
+            <strong>Location:</strong> Foyer Seating Area (beside the vending machine)<br>
+            <strong>Fee:</strong> Free to attend &middot; Hot drinks available from the foyer dispenser
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Leisure Centre, Colliery Road, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

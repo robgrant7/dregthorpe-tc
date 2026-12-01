@@ -37,10 +37,116 @@
 
 window.DREGTHORPE_PLACES = [
   {
+    id: "dregthorpe-leisure-centre",
+    name: "Dregthorpe Leisure Centre",
+    category: "Sports & Leisure",
+    rankText: "#1 of 2 Things to do in Dregthorpe",
+    tagline: "Municipal swimming, badminton, and brisk recuperation since 1974.",
+    pageUrl: "leisure-centre.html",
+    address: "Colliery Road, Dregthorpe (adjacent to the bus depot)",
+    hours: "Mon–Fri 07:30–19:30 · Sat 09:00–16:00 · Closed Sundays (boiler descale)",
+    admission: "£3.40 adults · £2.10 concessions · 20p locker (non-refundable)",
+    image: "images/reviews/leisure-centre1.jpg",
+    imageCaption: "Exterior and car park on Colliery Road, photographed shortly before afternoon lane swimming.",
+    gallery: [
+      {
+        src: "images/reviews/leisure-centre1.jpg",
+        caption: "Exterior and car park on Colliery Road, photographed shortly before afternoon lane swimming."
+      },
+      {
+        src: "images/reviews/leisure-centre3.jpg",
+        caption: "Main 25-metre pool hall and spectator gallery. Lifeguards on duty at the shallow end."
+      },
+      {
+        src: "images/reviews/leisure-centre2.jpg",
+        caption: "Original 1981 entrance signage facing Colliery Road."
+      }
+    ],
+    reviews: [
+      {
+        reviewer: "Trevor B.",
+        location: "Dregthorpe",
+        contributions: 14,
+        helpfulVotes: 17,
+        rating: 2,
+        title: "No nonsense. Gets you in and out.",
+        dateOfVisit: "November 2026",
+        tripType: "Solo",
+        body: "I go on Tuesday mornings for my knee. Nobody speaks to you in the changing rooms, there is no music on, and the water is cool enough that you don't linger at the ends chatting. Twenty lengths and you're back in the car before the windscreen's even misted up. Knocked a few bubbles off because the floor by the shallow steps has a brown patch that's been getting slightly wider since Easter."
+      },
+      {
+        reviewer: "Pauline G.",
+        location: "Wakefield",
+        contributions: 27,
+        helpfulVotes: 12,
+        rating: 2,
+        title: "Tired the boys right out",
+        dateOfVisit: "October 2026",
+        tripType: "Family",
+        body: "Took the two grandsons over half term. Once they realised there wasn't a slide or a wave machine they just got on with swimming back and forth to keep warm, which is honestly what a pool is for. Both asleep by the time we reached the roundabout. The locker kept my 20p, which I'd half expected."
+      },
+      {
+        reviewer: "Denise K.",
+        location: "Barnsley",
+        contributions: 18,
+        helpfulVotes: 11,
+        rating: 1,
+        title: "Lost my wedding ring in the shallow end",
+        dateOfVisit: "October 2026",
+        tripType: "Friends",
+        body: "My ring came off somewhere near the filter grate during Thursday aqua-fit—cold fingers. The lad on the desk wrote my number down on the back of a till roll and said if the night cleaner finds anything he usually puts it on the Town Hall noticeboard rather than logging it here. Told our Brian when I got home and he just nodded and carried on with the crossword, so perhaps it's for the best."
+      },
+      {
+        reviewer: "Gavin_M_72",
+        location: "Rotherham",
+        contributions: 9,
+        helpfulVotes: 8,
+        rating: 2,
+        title: "Surprisingly peaceful from the balcony",
+        dateOfVisit: "November 2026",
+        tripType: "Couples",
+        body: "Paid the £1.20 to sit up in the gallery while the wife did her lengths. Hardly anyone in, just the odd splash echoing off the roof and a lifeguard in a yellow mac watching the far corner. Sat there for forty minutes without looking at my phone once. Came out feeling steadier than I have all week, though the seats are very cold through trousers."
+      },
+      {
+        reviewer: "Colin S.",
+        location: "Dregthorpe",
+        contributions: 5,
+        helpfulVotes: 13,
+        rating: 1,
+        title: "Same as it's always been",
+        dateOfVisit: "September 2026",
+        tripType: "Solo",
+        body: "Nothing's changed since I did my 25-metre badge here in 1984, which has its comforts. Car park still puddles right where you open the driver's door. Only giving it one because the whistle went twelve minutes before closing and the attendant stood by the cubicle doors with the mop until we'd all got our socks on."
+      },
+      {
+        reviewer: "Sandra W.",
+        location: "Huddersfield",
+        contributions: 41,
+        helpfulVotes: 9,
+        rating: 3,
+        title: "Decent enough if you just want a lane",
+        dateOfVisit: "August 2026",
+        tripType: "Solo",
+        body: "People are quick to complain about the tiles, but I've swum in much newer places where you can't move for people floating sideways talking about their extensions. Here there are rarely more than four of you in at once and everyone keeps to themselves. The hairdryers take 20p and blow mostly room-temperature air, so bring a woollen hat."
+      },
+      {
+        reviewer: "Malc H.",
+        location: "Dregthorpe",
+        contributions: 8,
+        helpfulVotes: 6,
+        rating: 1,
+        title: "Badminton court 2",
+        dateOfVisit: "September 2026",
+        tripType: "Friends",
+        body: "Booked forty-five minutes of badminton with my brother-in-law. Net was fine and you can't fault the price, though there's a steady draught from the fire exit across the back line so whoever plays at the radiator end has a clear advantage. Wouldn't stop me going back, just didn't feel like a fair game."
+      }
+    ]
+  },
+  {
     id: "dregthorpe-mince-museum",
     name: "Dregthorpe Mince Museum",
     category: "Museums & Heritage",
-    rankText: "#1 of 1 Things to do in Dregthorpe",
+    rankText: "#2 of 2 Things to do in Dregthorpe",
     tagline: "Bringing the story of mince in the town to life.",
     pageUrl: "mince-museum.html",
     address: "Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe",
