@@ -1,0 +1,169 @@
+/*
+ * DREGTHORPE TOWN COUNCIL — SHARED RESPONSIVE NAVIGATION
+ *
+ * Single source of truth for the primary navigation bar across all pages.
+ * - Desktop (> 640px): single clean row with concise labels
+ * - Mobile (<= 640px): compact bar showing current section + collapsible Menu button
+ */
+
+(function () {
+  var navItems = [
+    { href: 'index.html', label: 'Home', fullLabel: 'Home', match: ['index.html', ''] },
+    { href: 'news.html', label: 'News', fullLabel: 'Local News', match: ['news.html'] },
+    { href: 'councillors.html', label: 'Councillors', fullLabel: 'Councillors', match: ['councillors.html'] },
+    { href: 'minutes.html', label: 'Minutes', fullLabel: 'Council Minutes', match: ['minutes.html'] },
+    { href: 'noticeboard.html', label: 'Noticeboard', fullLabel: 'Community Noticeboard', match: ['noticeboard.html'] },
+    {
+      href: 'whats-on.html',
+      label: "What's On",
+      fullLabel: "What's On",
+      match: ['whats-on.html', 'leisure-centre.html', 'mince-museum.html', 'mince-museum-events.html']
+    }
+  ];
+
+  var path = (window.location.pathname || '').split('/').pop().toLowerCase();
+  var activeItem = navItems.find(function (item) {
+    return item.match.indexOf(path) !== -1;
+  }) || navItems[0];
+
+  var css = [
+    '.council-nav {',
+    '  background-color: #2a2926;',
+    '  border-bottom: 3px solid #9e8249;',
+    '  padding: 0 2.25rem;',
+    '}',
+    '.council-nav-mobile-bar {',
+    '  display: none;',
+    '}',
+    '.council-nav ul {',
+    '  list-style: none;',
+    '  margin: 0;',
+    '  padding: 0;',
+    '  display: flex;',
+    '  flex-wrap: nowrap;',
+    '  justify-content: flex-start;',
+    '}',
+    '.council-nav li {',
+    '  border-right: 1px solid #3c3a35;',
+    '  flex: 0 0 auto;',
+    '}',
+    '.council-nav li:first-child {',
+    '  border-left: 1px solid #3c3a35;',
+    '}',
+    '.council-nav a {',
+    '  display: block;',
+    '  padding: 0.65rem 0.95rem;',
+    '  font-size: 0.84rem;',
+    '  color: #dedad0;',
+    '  text-decoration: none;',
+    '  letter-spacing: 0.02em;',
+    '  white-space: nowrap;',
+    '}',
+    '.council-nav a:hover {',
+    '  background-color: #3a3833;',
+    '  color: #ffffff;',
+    '}',
+    '.council-nav a[aria-current="page"] {',
+    '  background-color: #6e261d;',
+    '  color: #faf8f3;',
+    '  font-weight: 600;',
+    '}',
+    '@media (max-width: 680px) {',
+    '  .council-nav {',
+    '    padding: 0;',
+    '  }',
+    '  .council-nav-mobile-bar {',
+    '    display: flex;',
+    '    align-items: center;',
+    '    justify-content: space-between;',
+    '    padding: 0.55rem 1.25rem;',
+    '    background-color: #2a2926;',
+    '  }',
+    '  .council-nav-current {',
+    '    font-size: 0.84rem;',
+    '    font-weight: 600;',
+    '    color: #faf8f3;',
+    '    letter-spacing: 0.02em;',
+    '  }',
+    '  .council-nav-toggle {',
+    '    display: inline-flex;',
+    '    align-items: center;',
+    '    gap: 0.45rem;',
+    '    background-color: #3a3833;',
+    '    color: #faf8f3;',
+    '    border: 1px solid #57534b;',
+    '    padding: 0.36rem 0.72rem;',
+    '    font-family: inherit;',
+    '    font-size: 0.78rem;',
+    '    font-weight: 600;',
+    '    text-transform: uppercase;',
+    '    letter-spacing: 0.05em;',
+    '    cursor: pointer;',
+    '  }',
+    '  .council-nav-toggle:hover {',
+    '    background-color: #6e261d;',
+    '    border-color: #4f1a13;',
+    '  }',
+    '  .council-nav ul {',
+    '    display: none;',
+    '    flex-direction: column;',
+    '    border-top: 1px solid #3c3a35;',
+    '  }',
+    '  .council-nav.is-open ul {',
+    '    display: flex;',
+    '  }',
+    '  .council-nav li,',
+    '  .council-nav li:first-child {',
+    '    border-left: none;',
+    '    border-right: none;',
+    '    border-bottom: 1px solid #3c3a35;',
+    '  }',
+    '  .council-nav li:last-child {',
+    '    border-bottom: none;',
+    '  }',
+    '  .council-nav a {',
+    '    padding: 0.75rem 1.25rem;',
+    '    font-size: 0.9rem;',
+    '  }',
+    '}',
+    '@media print {',
+    '  .council-nav { display: none !important; }',
+    '}'
+  ].join('\n');
+
+  if (!document.getElementById('dregthorpe-nav-styles')) {
+    var styleEl = document.createElement('style');
+    styleEl.id = 'dregthorpe-nav-styles';
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+  }
+
+  var navs = document.querySelectorAll('nav.council-nav');
+  navs.forEach(function (nav) {
+    var linksHtml = navItems.map(function (item) {
+      var isCurrent = item.href === activeItem.href;
+      var attr = isCurrent ? ' aria-current="page"' : '';
+      return '<li><a href="' + item.href + '"' + attr + '>' + item.label + '</a></li>';
+    }).join('');
+
+    nav.innerHTML =
+      '<div class="council-nav-mobile-bar">' +
+        '<span class="council-nav-current">' + activeItem.fullLabel + '</span>' +
+        '<button type="button" class="council-nav-toggle" aria-expanded="false" aria-label="Toggle navigation menu">' +
+          '<span aria-hidden="true">&#9776;</span> Menu' +
+        '</button>' +
+      '</div>' +
+      '<ul>' + linksHtml + '</ul>';
+
+    var btn = nav.querySelector('.council-nav-toggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.innerHTML = open
+          ? '<span aria-hidden="true">&times;</span> Close'
+          : '<span aria-hidden="true">&#9776;</span> Menu';
+      });
+    }
+  });
+})();
