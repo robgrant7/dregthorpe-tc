@@ -14,13 +14,13 @@ window.DREGTHORPE_NEWS = [
       {
         "slug": "leisure-centre-roof-fourth-survey-dec-2026",
         "section": "council",
-        "headline": "Fourth Roof Survey Ordered for Dregthorpe Leisure Centre as Damp Patch Widens",
-        "standfirst": "Councillors deferred capital repairs once again at November's Full Council, authorising two galvanised buckets from Wadsworth Ironmongery as an interim measure.",
+        "headline": "Fourth Roof Survey Ordered for Leisure Centre as Shallow-End Damp Patch Widens",
+        "standfirst": "Councillors deferred capital repairs once again at November's sitting, authorising two galvanised buckets from Wadsworth Ironmongery as an interim measure.",
         "body": [
-          "Dregthorpe Town Council has commissioned a fourth independent feasibility review into the roof of Dregthorpe Leisure Centre on Colliery Road, five years after leaks were first logged above the shallow end.",
-          "Duty Manager Stuart Peacock told members that the damp stain near the shallow-end steps had widened by four inches since October. However, Leader of the Opposition Cllr. Keith Pendlebury argued that discrepancies in the 2021 slate-count estimate remained unresolved and moved that capital spending be held back until a further survey is completed.",
-          "The motion was carried by seven votes to four, with Cllr. Maureen Baines noting that modest reductions in evening lane-swimming hours would offset the cost of emptying catch-buckets. Two additional galvanised buckets have been approved from Wadsworth Ironmongery up to a ceiling of £14.",
-          "Regular swimmers contacted outside the Colliery Road entrance on Tuesday morning expressed little surprise, with several noting that the 26.5°C water temperature introduced in September already kept most visitors moving briskly."
+          "Dregthorpe Town Council has commissioned a fourth independent feasibility review into the roof of Dregthorpe Leisure Centre on Colliery Road, five years after leaks were first noted above the shallow end.",
+          "Duty Manager Stuart Peacock informed members that the brown damp patch near the shallow-end steps had widened by four inches since October. Leader of the Opposition Cllr. Keith Pendlebury argued that discrepancies in the 2021 slate-count estimate remained unresolved and moved that capital spending be held back pending a fourth survey.",
+          "The motion passed by seven votes to four, with Cllr. Maureen Baines noting that trimming thirty minutes off evening lane swimming would offset bucket-emptying overtime. Two additional galvanised buckets have been approved from Wadsworth Ironmongery up to a ceiling of £14, receipts to be submitted to the Clerk.",
+          "Morning lane swimmers questioned outside the Colliery Road car park expressed little surprise. 'The water's been 26.5 degrees since September so nobody lingers at the ends chatting anyway,' said one Pithead regular, adding that Locker 14 had again retained his 20p."
         ],
         "byline": "Fiona Maddox, Editor",
         "date": "1 December 2026",
@@ -30,48 +30,66 @@ window.DREGTHORPE_NEWS = [
         "isLead": true
       },
       {
+        "slug": "north-ward-low-hum-third-winter-dec-2026",
+        "section": "local",
+        "headline": "Early-Hours Hum Beneath North Ward Returns for Third Winter",
+        "standfirst": "Residents along Winding House Row, Inkwell Terrace, and Slag Heap Lane report the familiar 02:15 vibration through cellar floors while utility checks remain ongoing.",
+        "body": [
+          "Residents along Winding House Row, Inkwell Terrace, and Slag Heap Lane say the low, steady hum heard through cellar floors between 02:15 and 04:00 has returned for a third consecutive winter.",
+          "Described variously as a distant diesel generator or a heavy freezer running in an empty room, the vibration leaves faint concentric ripples in bedside water glasses and causes cold radiator pipes to tick softly overnight. Several dog owners on the upper terraces note that pets continue to refuse cellar stairs after dusk.",
+          "Northern Powergrid, Yorkshire Water, and the Coal Authority have each confirmed that no active transformer, pumping main, or mine-water shaft appears on their current North Ward ledgers, though joint acoustic monitoring remains open. Nineteen households have logged the sound on the Council's Report-It portal under Unclassified Acoustic Nuisance, receiving valid twelve-digit reference codes.",
+          "Retired colliery surveyor and Historical Society secretary Arthur Thwaite noted that the old No. 3 Shaft beneath the northern slope was sealed with a twelve-foot reinforced concrete plug in 1968. 'Whatever is humming down there, it isn't draught,' Mr. Thwaite remarked, declining to speculate further. Local chimney sweep Albert Crump also declined to comment when approached on Market Place, repeating only that he undertakes no work at No. 14 Slag Heap Lane."
+        ],
+        "byline": "Fiona Maddox, Editor",
+        "date": "1 December 2026",
+        "isoDate": "2026-12-01",
+        "image": "images/home/st-judes-terraces.jpg",
+        "imageCaption": "Upper gritstone terraces near the North Ward boundary, where the early-hours hum has returned for a third winter.",
+        "isLead": false
+      },
+      {
         "slug": "post-office-cash-counter-backing-dec-2026",
         "section": "local",
-        "headline": "Market Place Traders Rally Behind Dregthorpe Post Office Counter",
-        "standfirst": "Sub-Postmaster Pamela Sutcliffe's petition to protect over-the-counter cash services has passed 400 signatures following the closure of the last high-street bank branch.",
+        "headline": "Market Place Traders Rally Behind Post Office Counter as Bank Vacates Town",
+        "standfirst": "Sub-Postmaster Pamela Sutcliffe's petition has passed 400 signatures, with Tuesday queues now doubling as an informal clinic for residents baffled by online council forms.",
         "body": [
-          "Independent shopkeepers and pensioners on Market Place have lent strong backing to a campaign to safeguard Dregthorpe's remaining Post Office counter, which has become the town's sole point of everyday cash withdrawal and bill payment.",
-          "Sub-Postmaster Pamela Sutcliffe said footfall from older residents in Pithead, Lower Gasworks, and St. Jude's had risen sharply over the past twelve months, with many also asking for help navigating online council and utility forms.",
-          "Following a 10–1 vote at October's Full Council, Town Clerk Philip Bramhall has written formally to Post Office Ltd urging continued support for the Market Place branch. Butcher Malcolm Swallow and pharmacist Priya Patel both confirmed they had placed petition sheets beside their tills."
+          "Shopkeepers and pensioners on Market Place have thrown their weight behind a campaign to protect Dregthorpe's last remaining Post Office counter, now the sole place in the parish to draw cash or top up a gas key without taking the No. 47 bus to Barnsley.",
+          "Sub-Postmaster Pamela Sutcliffe said counter demand had risen steadily over the past year, not least because older residents routinely bring in twelve-digit Report-It reference slips they were advised to 'track via the cloud.'",
+          "Following a 10–1 vote at October's Full Council—with only Cllr. Gareth Wigglesworth dissenting on grounds that residents should adopt smartphone banking—Town Clerk Philip Bramhall has written formally to Post Office Ltd. Butcher Malcolm Swallow and pharmacist Priya Patel both confirmed petition sheets are resting beside the potted beef and prescription counter."
         ],
         "byline": "Fiona Maddox, Editor",
         "date": "1 December 2026",
         "isoDate": "2026-12-01",
         "image": "images/home/town-hall-market-place.jpg",
-        "imageCaption": "Market Place, Dregthorpe, where local traders are backing the Post Office cash-access petition.",
+        "imageCaption": "Market Place, Dregthorpe, where traders are backing the Post Office cash-access petition.",
         "isLead": false
       },
       {
         "slug": "cut-side-wharf-seating-deferred-dec-2026",
         "section": "local",
-        "headline": "Cut Side Wharf Seating Plans Put on Hold Until Spring",
-        "standfirst": "The Cut Side Tap's application for six timber tables along the canal basin has been deferred for six months pending a noise baseline assessment.",
+        "headline": "Cut Side Wharf Tables Deferred Until Spring Over 'Unstructured Loitering' Fears",
+        "standfirst": "The Cut Side Tap's bid for six outdoor oak benches and Saturday folk music has been pushed back six months, while The Pithead Arms loses its bid for an extra half-hour of darts.",
         "body": [
-          "Proposals by The Cut Side Tap to place six outdoor timber tables along the canal wharf and host Saturday acoustic folk evenings have been deferred until May following a tense sitting of the Licensing Panel.",
-          "Manager Chloe Naylor submitted stained oak swatches in September and had hoped to run winter mulled-cider afternoons for towpath walkers. Neighbourhood Beat Sergeant Craig Birkett confirmed to the panel that zero policing incidents had been recorded at the venue since it opened.",
-          "Chair of Licensing Cllr. Brenda Gaskell and St. Jude's member Cllr. Maureen Baines nevertheless voted to defer the permit pending decibel readings and confirmation that tables would be chained indoors by 18:30. In the same sitting, The Pithead Arms' request for a 23:30 Friday closing extension was refused 3–1."
+          "Proposals by The Cut Side Tap to place six stained-oak tables along Cut Side wharf and host Saturday acoustic folk evenings have been deferred for six months following a brisk sitting of the Licensing Panel.",
+          "Manager Chloe Naylor had hoped to serve sourdough toasties and mulled cider to canal towpath walkers, and Beat Sergeant Craig Birkett confirmed zero policing incidents had been logged at the premises. However, Chair of Licensing Cllr. Brenda Gaskell observed that established Dregthorpe pubs had managed for seventy years without outdoor wooden benches, while Cllr. Maureen Baines warned of 'unstructured loitering and sourdough-related litter.'",
+          "The panel deferred the permit pending decibel readings and written confirmation that all benches would be chained indoors by 18:30. Earlier in the evening, The Pithead Arms' request to remain open until 23:30 on Fridays for darts fixtures was refused 3–1 after Pithead View residents reported 'animated departures,' whereas Lower Gasworks Bingo & Social Club's five-year renewal passed unanimously in 42 seconds."
         ],
         "byline": "Fiona Maddox, Editor",
         "date": "30 November 2026",
         "isoDate": "2026-11-30",
         "image": "images/home/canal-bank-end.jpg",
-        "imageCaption": "Bank End and Cut Side canal basin, where outdoor seating proposals remain under review.",
+        "imageCaption": "Bank End and Cut Side canal basin, where outdoor seating proposals remain deferred until May.",
         "isLead": false
       },
       {
         "slug": "albion-draw-kettlewick-athletic-dec-2026",
         "section": "sport",
-        "headline": "Dregthorpe Albion Dig In for Hard-Earned Point Against Kettlewick Athletic",
-        "standfirst": "A late header on a heavy Colliery Lane pitch keeps Albion eleventh in North Daleshire Senior League Division Two ahead of Saturday's trip to Grimston Rovers.",
+        "headline": "Albion Dig In for 1–1 Draw on Heavy Colliery Lane Slope as Tea Hut Runs Dry",
+        "standfirst": "Callum Briggs's late header earns Dregthorpe Albion FC a gritty point in front of 64 spectators, two of whom admitted they had only stepped in to shelter from the drizzle.",
         "body": [
-          "Dregthorpe Albion FC showed grit in testing conditions on Saturday afternoon, fighting back from a goal down to claim a 1–1 draw against promotion-chasing Kettlewick Athletic in front of 64 hardy spectators at Colliery Lane.",
-          "After a boggy first half in which both sides struggled to keep their footing near the canal-end goalmouth, Kettlewick took the lead on 54 minutes from a deflected free-kick. Albion replied with sustained pressure down the right flank and were rewarded in the 81st minute when centre-half Callum Briggs rose highest to nod home a corner.",
-          "Manager's assistant noted afterwards that the pitch held up better than expected following Friday's rain, though the tea hut ran out of Bovril midway through the second half. Albion travel to Grimston Rovers this Saturday (kick-off 14:00), with the team minibus leaving The Pithead Arms at 12:30."
+          "Dregthorpe Albion FC battled back from a goal down on Saturday afternoon to hold promotion-chasing Kettlewick Athletic to a 1–1 draw on a Colliery Lane pitch that once again showed its familiar lean toward the canal end.",
+          "After a boggy first half in which both keepers spent more time scraping studs than handling the ball, Kettlewick took the lead on 54 minutes via a deflected free-kick. Albion pressed steadily up the slope and levelled on 81 minutes when centre-half Callum Briggs met a near-post corner.",
+          "Off the pitch, the tea hut ran out of Bovril midway through the second half, leaving the crowd of 64 to make do with lukewarm tea and Keith Brisps' Beef Crisps. Albion travel to Grimston Rovers this Saturday (kick-off 14:00); the minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers following October's incident at Mexborough."
         ],
         "byline": "Sports Desk",
         "date": "30 November 2026",
@@ -83,12 +101,12 @@ window.DREGTHORPE_NEWS = [
       {
         "slug": "miners-welfare-warm-bank-winter-dec-2026",
         "section": "community",
-        "headline": "Miners' Welfare Warm Bank Expands Thursday Rota Ahead of Cold Spell",
-        "standfirst": "Volunteers led by Diane Halliwell and Steward Terry Armitage say attendance has doubled since October as heating bills bite across the town.",
+        "headline": "Miners' Welfare Warm Bank Expands Thursday Rota as Heating Bills Bite",
+        "standfirst": "Coordinator Diane Halliwell says attendance has doubled since October, politely declining an offer of twelve further Agatha Christie paperbacks from the Leisure Centre foyer.",
         "body": [
-          "The Thursday Municipal Warm Bank and Soup Kitchen at Dregthorpe Miners' Welfare Institute has added extra seating in the concert room ahead of forecast overnight frosts this week.",
-          "Coordinator Diane Halliwell said more than forty residents attended last Thursday's session, supported by end-of-day loaves donated by Helen Bramwell at Cut Side Pie & Crust and harvest collections from St. Jude's Parish Church.",
-          "The Welfare Institute remains open Thursdays from 11:00 to 14:00, with hot soup, tea, and a heated room available at no charge. Visitors are reminded that brief silence is observed during the midday siren test."
+          "The Thursday Municipal Warm Bank and Soup Kitchen at Dregthorpe Miners' Welfare Institute has opened an additional bank of trestle tables in the concert room ahead of this week's forecast frosts.",
+          "Coordinator Diane Halliwell and Steward Terry Armitage confirmed that more than forty residents attended last Thursday, supplied with end-of-day oven-bottom muffins from Helen Bramwell at Cut Side Pie & Crust and tinned goods from St. Jude's Parish Church. Asked about Cllr. Valarie Butterfield's Warm Welcomes paperback trolley at the Leisure Centre, Mrs. Halliwell remarked that 'an Agatha Christie does not warm a stone back-kitchen.'",
+          "The Welfare Institute opens Thursdays from 11:00 to 14:00. Visitors are reminded that strict silence must be observed during the 12:00 siren test and not to bring bags larger than a standard carrier."
         ],
         "byline": "Community Desk",
         "date": "29 November 2026",
@@ -100,12 +118,12 @@ window.DREGTHORPE_NEWS = [
       {
         "slug": "dregthorpe-cricket-club-winter-notes-dec-2026",
         "section": "sport",
-        "headline": "Cricket Club Winter Update: Roller Overhaul, Indoor Nets & Sightscreen Workaround",
-        "standfirst": "With the 2026 West Riding season concluded, Dregthorpe Cricket Club Secretary Graham Stones outlines winter preparations ahead of April's return.",
+        "headline": "Cricket Club Winter Update: Seized Roller Clutch, Sandbags & Indoor Nets",
+        "standfirst": "Secretary Graham Stones outlines off-season repairs at Bank End Motors and the club's workaround after permanent sightscreen sockets were refused to protect skylarks.",
         "body": [
-          "Although the square is now tucked away under frost covers for the winter, volunteers at Dregthorpe Cricket Club have been busy preparing for the 2027 campaign.",
-          "Club Secretary Graham Stones confirmed that the ageing motor roller has been sent to Darren Booth at Bank End Motors for a winter clutch service, while senior and junior indoor net sessions will begin at Dregthorpe Academy sports hall on Tuesday evenings from 12 January.",
-          "Following the Environment Committee's decision to refuse permanent steel sightscreen sockets on the northern boundary, the club has sourced heavy-duty weighted sandbags to comply with council rules. New players and scorers are welcome to attend the Annual General Meeting at The Canal Basin Inn on 18 January at 19:30."
+          "With the 2026 West Riding season concluded and the square beneath frost covers, Dregthorpe Cricket Club volunteers have turned their attention to keeping the club's machinery alive until April.",
+          "Club Secretary Graham Stones confirmed that the 1983 motor roller has been towed to Darren Booth at Bank End Motors for a seized clutch, while senior and junior indoor nets will begin at Dregthorpe Academy sports hall on Tuesday evenings from 12 January.",
+          "Following the Environment Committee's refusal to permit four steel sightscreen sockets on grounds that they might startle passing skylarks on the old spoil tip, the club has sourced heavy-duty sandbags from Calder Way to anchor the screens next summer. The Annual General Meeting takes place at The Canal Basin Inn on 18 January at 19:30 (pie and peas provided for paid-up members only)."
         ],
         "byline": "Sports Desk",
         "date": "28 November 2026",
@@ -156,7 +174,7 @@ window.DREGTHORPE_NEWS = [
           "wind": "SW 15 mph"
         }
       ],
-      "notes": "Standing water persists in the Colliery Road Leisure Centre car park. Grit bins on St. Jude's Lane and Bank End Road checked 1 Dec."
+      "notes": "Standing water persists in the Colliery Road Leisure Centre car park right where drivers open their doors. Grit bins on St. Jude's Lane and Bank End Road checked 1 Dec. Overnight low-frequency hum on the northern slope (02:15–04:00) is not meteorological."
     },
     "sportResults": [
       {
@@ -166,7 +184,7 @@ window.DREGTHORPE_NEWS = [
         "date": "28 November 2026",
         "isoDate": "2026-11-28",
         "fixture": "Dregthorpe Albion 1 – 1 Kettlewick Athletic",
-        "resultNote": "Scorer: C. Briggs (81). Att: 64. League pos: 11th / 16.",
+        "resultNote": "Scorer: C. Briggs (81). Att: 64. Tea hut out of Bovril on 65 mins. Pos: 11th / 16.",
         "nextFixture": "Sat 5 Dec: Grimston Rovers (A), 14:00"
       },
       {
@@ -186,7 +204,7 @@ window.DREGTHORPE_NEWS = [
         "date": "28 November 2026",
         "isoDate": "2026-11-28",
         "fixture": "Winter Close Season — Square Under Covers",
-        "resultNote": "2026 final standing: 6th. Roller under winter service at Bank End Motors.",
+        "resultNote": "2026 final standing: 6th. 1983 motor roller awaiting clutch at Bank End Motors.",
         "nextFixture": "Indoor nets start Tue 12 Jan, Dregthorpe Academy (19:00)"
       },
       {
@@ -220,7 +238,7 @@ window.DREGTHORPE_NEWS = [
       {
         "category": "travel",
         "title": "Calder Way Kerb Works & No. 47 Bus",
-        "body": "Temporary two-way traffic lights remain on Calder Way Trading Estate until Friday for Phase II kerb edging. The No. 47 bus to Barnsley is operating to its winter timetable; passengers are advised that the 17:12 service may run 5–8 minutes late past Station Approach.",
+        "body": "Temporary two-way traffic lights remain on Calder Way Trading Estate until Friday for Phase II kerb edging. The No. 47 bus to Barnsley is operating to its winter timetable; passengers are advised that the 17:12 service routinely loses seven minutes past the Station Approach betting shops.",
         "source": "Local Highways & Bus Depot"
       },
       {
@@ -232,13 +250,19 @@ window.DREGTHORPE_NEWS = [
       {
         "category": "letters",
         "title": "Thank You to Pigeon Watchers",
-        "body": "May I thank the residents of Lower Gasworks and Bank End who kept an eye on the cooling-tower ridge for my blue chequer cock Norman. No sighting yet, but the kindness shown has been much appreciated.",
+        "body": "May I thank the residents of Lower Gasworks and Bank End who kept an eye on the cooling-tower ridge for my blue chequer cock Norman. No sighting yet, though someone did try to return a damp woodpigeon on Tuesday.",
         "source": "B. Sutcliffe, Lower Gasworks"
       },
       {
         "category": "letters",
+        "title": "Cellar Door Latches",
+        "body": "If anyone on Winding House Row is still losing sleep over the 2:30am humming, I found wedging a folded beer mat under the cellar latch stops the iron bolt rattling against the frame. Does not stop the floor feeling warm by the coal chute, mind.",
+        "source": "Name & Address Withheld, North Ward"
+      },
+      {
+        "category": "letters",
         "title": "Keep Paper Agendas Available",
-        "body": "I was relieved to read that at least one printed copy of Full Council papers will remain at the Town Hall Annexe. Not every ratepayer wishes to navigate a twelve-digit web portal to learn when their verge will be cut.",
+        "body": "I was relieved to read that at least one printed copy of Full Council papers will remain at the Town Hall Annexe. Not every ratepayer wishes to navigate a twelve-digit web portal to learn when their verge will not be cut.",
         "source": "E. Bramwell, Bank End"
       }
     ]
