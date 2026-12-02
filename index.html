@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dregthorpe Town Council</title>
-  <meta name="description" content="Official holding page for Dregthorpe Town Council, North Daleshire.">
+  <title>Dregthorpe Town Council &mdash; Official Parish Portal</title>
+  <meta name="description" content="Official website of Dregthorpe Town Council, North Daleshire. Elected councillors, council minutes, community noticeboard, and local facilities.">
   <style>
     :root {
       --soot: #1b1a18;
@@ -18,8 +18,10 @@
       --oxblood: #6e261d;
       --oxblood-dark: #4f1a13;
       --brass: #9e8249;
+      --baize: #2c382f;
       --font-serif: Georgia, "Times New Roman", Times, serif;
       --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
     }
 
     *, *::before, *::after {
@@ -80,49 +82,6 @@
       padding: 1.75rem 2.25rem 1.6rem;
     }
 
-    /* Council Navigation */
-    .council-nav {
-      background-color: var(--slate-dark);
-      border-bottom: 3px solid var(--brass);
-      padding: 0 2.25rem;
-    }
-
-    .council-nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .council-nav li {
-      border-right: 1px solid #3c3a35;
-    }
-
-    .council-nav li:first-child {
-      border-left: 1px solid #3c3a35;
-    }
-
-    .council-nav a {
-      display: block;
-      padding: 0.65rem 1.1rem;
-      font-size: 0.85rem;
-      color: #dedad0;
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
-
-    .council-nav a:hover {
-      background-color: #3a3833;
-      color: #ffffff;
-    }
-
-    .council-nav a[aria-current="page"] {
-      background-color: var(--oxblood);
-      color: #faf8f3;
-      font-weight: 600;
-    }
-
     .masthead-inner {
       display: flex;
       align-items: center;
@@ -158,138 +117,393 @@
       font-family: var(--font-serif);
       font-size: 2.1rem;
       line-height: 1.15;
-      letter-spacing: 0.05em;
+      letter-spacing: -0.01em;
       color: var(--soot);
-      text-transform: uppercase;
       font-weight: 700;
     }
 
     .masthead-motto {
-      margin: 0.45rem 0 0;
+      margin: 0.35rem 0 0;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       color: var(--oxblood);
-      letter-spacing: 0.03em;
     }
 
     .masthead-address {
-      margin: 0.7rem 0 0;
-      padding-top: 0.6rem;
-      border-top: 1px solid #dbd6c9;
+      margin: 0.55rem 0 0;
       font-size: 0.84rem;
-      color: var(--slate-mid);
+      color: var(--slate-muted);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 1.05rem;
+      font-size: 0.85rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Hero Photo Figure */
+    .hero-figure {
+      margin: 0;
+      background-color: var(--soot);
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .hero-figure img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center 48%;
+    }
+
+    .hero-caption {
+      background-color: var(--parchment);
+      border-top: 1px solid var(--gritstone);
+      padding: 0.55rem 2.25rem;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
     }
 
     /* Main Content */
     .main-content {
-      padding: 2rem 2.25rem 2.25rem;
+      padding: 2rem 2.25rem 2.4rem;
     }
 
-    .main-content h2 {
-      margin: 0 0 1.1rem;
+    .welcome-section {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gritstone);
+      margin-bottom: 1.75rem;
+    }
+
+    .welcome-section h2 {
+      margin: 0 0 0.6rem;
       font-family: var(--font-serif);
-      font-size: 1.48rem;
+      font-size: 1.55rem;
       line-height: 1.25;
       color: var(--soot);
-      padding-bottom: 0.55rem;
-      border-bottom: 2px solid var(--slate-dark);
     }
 
-    .main-content h3 {
-      margin: 1.75rem 0 0.75rem;
+    .welcome-section p {
+      margin: 0 0 0.85rem;
+      font-size: 0.95rem;
+      color: var(--slate-mid);
+    }
+
+    .welcome-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .parish-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    .stat-tile {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-top: 3px solid var(--slate-dark);
+      padding: 0.7rem 0.9rem;
+    }
+
+    .stat-value {
+      display: block;
       font-family: var(--font-serif);
-      font-size: 1.16rem;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--soot);
-      padding-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      margin: 0 0 0.95rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--soot);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--soot);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .section-heading a {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      text-decoration: none;
+    }
+
+    .section-heading a:hover {
+      text-decoration: underline;
+    }
+
+    /* Civic Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--parchment);
+      border: 1px solid #c5bfb2;
+      border-left: 4px solid var(--oxblood);
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover {
+      background-color: #eee9de;
+      border-color: var(--soot);
+      border-left-color: var(--oxblood-dark);
+    }
+
+    .service-card h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--soot);
+    }
+
+    .service-card p {
+      margin: 0 0 0.65rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--slate-mid);
+    }
+
+    .service-cta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--oxblood);
+    }
+
+    /* Around the Parish Photo Grid */
+    .parish-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .parish-card {
+      margin: 0;
+      background-color: var(--paper);
+      border: 1px solid #c5bfb2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .parish-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
       border-bottom: 1px solid var(--gritstone);
     }
 
-    .main-content p {
-      margin: 0 0 1rem;
-      color: #242320;
-      font-size: 0.98rem;
+    .parish-card figcaption {
+      padding: 0.75rem 0.85rem 0.85rem;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
     }
 
-    /* Primary Portal Callout */
-    .primary-portal-box {
-      margin: 1.35rem 0 1.5rem;
-      padding: 1rem 1.25rem;
-      background-color: var(--parchment);
-      border: 1px solid #d2cab9;
-      border-left: 5px solid var(--oxblood);
-    }
-
-    .primary-portal-box p {
-      margin: 0;
-    }
-
-    /* Civic Functions List */
-    .civic-list {
-      margin: 0.75rem 0 1.5rem;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--gritstone-light);
-    }
-
-    .civic-list li {
-      padding: 0.85rem 0.25rem 0.85rem 1.35rem;
-      border-bottom: 1px solid var(--gritstone-light);
-      position: relative;
-      font-size: 0.96rem;
-      color: #262522;
-    }
-
-    .civic-list li::before {
-      content: "▪";
-      position: absolute;
-      left: 0.2rem;
-      top: 0.82rem;
-      color: var(--oxblood);
-      font-size: 0.9rem;
-    }
-
-    .civic-list strong {
+    .parish-card-title {
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
       color: var(--soot);
     }
 
-    /* Interim Office Hours Box */
-    .office-hours-panel {
-      margin-top: 1.75rem;
-      background-color: #f0ece2;
-      border: 1px solid #c9c2b2;
-      border-top: 4px solid var(--slate-dark);
-      padding: 1.25rem 1.35rem;
+    .parish-card-desc {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--slate-mid);
     }
 
-    .office-hours-panel h3 {
-      margin: 0 0 0.75rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid #d0c9ba;
-      font-size: 1.15rem;
+    .parish-card-link {
+      margin-top: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      text-decoration: none;
     }
 
-    .office-hours-panel p {
+    .parish-card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Two-column Lower Section: Latest Minutes + Town Hall Office */
+    .civic-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .latest-minutes-list {
+      list-style: none;
       margin: 0;
-      font-size: 0.96rem;
+      padding: 0;
+      border: 1px solid var(--gritstone);
+      background-color: var(--parchment);
     }
 
-    /* Formal Sign-off */
-    .clerk-signoff {
-      margin-top: 1.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--gritstone);
+    .latest-minutes-list li {
+      padding: 0.72rem 0.95rem;
+      border-bottom: 1px solid var(--gritstone);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .latest-minutes-list li:last-child {
+      border-bottom: none;
+    }
+
+    .minute-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.74rem;
+    }
+
+    .minute-mini-ref {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--oxblood);
+    }
+
+    .minute-mini-date {
+      color: var(--slate-muted);
+    }
+
+    .minute-mini-title {
       font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--slate-dark);
-      font-size: 0.98rem;
+      font-size: 0.9rem;
+      color: var(--soot);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .minute-mini-title:hover {
+      color: var(--oxblood);
+      text-decoration: underline;
+    }
+
+    .minute-mini-sub {
+      font-size: 0.78rem;
+      color: var(--slate-mid);
+    }
+
+    .office-panel {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-top: 3px solid var(--brass);
+      padding: 1rem 1.15rem;
+      font-size: 0.85rem;
+      color: var(--slate-mid);
+    }
+
+    .office-panel p {
+      margin: 0 0 0.7rem;
       line-height: 1.55;
     }
 
-    .clerk-signoff p {
-      margin: 0 0 0.25rem;
-      font-family: var(--font-serif);
-      color: var(--slate-dark);
+    .office-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .office-dl {
+      margin: 0 0 0.8rem;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 0.3rem 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .office-dl dt {
+      font-weight: 700;
+      color: var(--soot);
+    }
+
+    .office-dl dd {
+      margin: 0;
+      color: var(--slate-mid);
+    }
+
+    .office-note {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--gritstone);
+      font-size: 0.79rem;
+      color: var(--slate-muted);
     }
 
     /* Sponsor Advert Section — Keith Brisps' Beef Crisps */
@@ -412,9 +626,20 @@
       line-height: 1.55;
     }
 
-    /* Responsive Adjustments */
+    /* Responsive */
+    @media (max-width: 700px) {
+      .parish-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .civic-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 640px) {
       .masthead,
+      .hero-caption,
       .main-content,
       .sponsor-section,
       .council-footer {
@@ -439,6 +664,18 @@
 
       .masthead h1 {
         font-size: 1.65rem;
+      }
+
+      .hero-figure img {
+        height: 240px;
+      }
+
+      .parish-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
       }
 
       .brisps-banner {
@@ -491,36 +728,138 @@
       </ul>
     </nav>
 
+    <figure class="hero-figure">
+      <img src="images/home/town-hall-market-place.jpg" alt="Dregthorpe Town Hall and Market Place on an overcast morning, flanked by local shops with Pennine hills in the distance">
+      <figcaption class="hero-caption">
+        <span>Dregthorpe Town Hall &amp; Market Place</span>
+        <span>Pithead &amp; Central Ward, North Daleshire</span>
+      </figcaption>
+    </figure>
+
     <main class="main-content">
-      <h2>Digital Infrastructure Notice: Site Under Construction</h2>
 
-      <p>Dregthorpe Town Council is pleased to announce that we have been awarded a Tier-3 Rural Connectivity Grant from North Daleshire Council, following the third appeal, to establish our first official presence on the World Wide Web.</p>
+      <section class="welcome-section" aria-labelledby="welcome-heading">
+        <h2 id="welcome-heading">Welcome to Dregthorpe Town Council</h2>
+        <p>Dregthorpe Town Council is the parish authority serving approximately 3,000 residents across six wards: <strong>Pithead &amp; Central</strong>, <strong>St. Jude's</strong>, <strong>New Mill</strong>, <strong>Lower Gasworks</strong>, <strong>Bank End &amp; Canal Side</strong>, and <strong>Low Moor &amp; Cut Side</strong>.</p>
+        <p>From Dregthorpe Town Hall on Market Place, the Council oversees local amenities, allotments, the community noticeboard, civic events, and statutory representations to North Daleshire Council on planning, highways, and licensing.</p>
 
-      <p>Our new digital portal is currently being assembled by a contractor from the south and is scheduled to go live once the current dispute over who owns the telegraph pole outside the crematorium is resolved.</p>
-
-      <div class="primary-portal-box">
-        <p>Once operational, the primary function of this website will be the <strong>Online Dog Fouling &amp; Canine Nuisance Reporting Portal</strong>, allowing residents to log incidents with exact Grid References, approximate weight, and photographic evidence.</p>
-      </div>
-
-      <p>Secondary civic functions will include:</p>
-
-      <ul class="civic-list">
-        <li><strong>Incident Reporting:</strong> Submit notifications regarding uncollected refuse, subsidence in the recreation ground, and historical or ongoing industrial accidents (please have your shift number and next-of-kin details to hand).</li>
-        <li><strong>Local Sporting Achievements:</strong> Read match reports from Dregthorpe Albion FC, view the crown green bowls league tables, and inspect the official ledger of pigeon-fancying distances.</li>
-        <li><strong>Parish Classifieds &amp; Activities:</strong> Browse small ads for mobility aids, unoccupied properties, and private house clearances, alongside weekly timetables for the St Jude's Grief &amp; Bingo Club and the municipal warm bank.</li>
-        <li><strong>Planning &amp; Heritage:</strong> View applications for the partial demolition of the old mill, alongside mandatory notices regarding the capping of disused shafts.</li>
-        <li><strong>Civic Registers:</strong> Access the burial ledger, the parish poor-box accounts, and the updated schedule for the siren tests.</li>
-      </ul>
-
-      <section class="office-hours-panel" aria-labelledby="office-hours-heading">
-        <h3 id="office-hours-heading">Interim Parish Office Hours</h3>
-        <p>Until the electronic reporting form is commissioned, urgent matters&mdash;including fresh fouling on the war memorial steps&mdash;may be reported in writing through the iron slot at the Town Hall annexe between 10:00 and 11:15 on alternate Tuesdays. Do not knock on the frosted glass. If the red bulb above the lintel is lit, the Clerk is indisposed and the building should be vacated promptly.</p>
+        <div class="parish-stats" aria-label="Parish overview figures">
+          <div class="stat-tile">
+            <span class="stat-value">3,000</span>
+            <span class="stat-label">Parish Residents</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value">12 Members</span>
+            <span class="stat-label">Across 6 Town Wards</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value">Est. 1974</span>
+            <span class="stat-label">Town Council Charter</span>
+          </div>
+        </div>
       </section>
 
-      <div class="clerk-signoff">
-        <p>By Order of the Clerk to the Council</p>
-        <p>Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+      <h2 class="section-heading">Council Services &amp; Public Records</h2>
+      <div class="services-grid">
+        <a class="service-card" href="councillors.html">
+          <div>
+            <h3>Elected Councillors</h3>
+            <p>View the twelve members of Dregthorpe Town Council, ward responsibilities, surgery arrangements, committee seats, and Registers of Interests.</p>
+          </div>
+          <span class="service-cta">View Directory &rarr;</span>
+        </a>
+
+        <a class="service-card" href="minutes.html">
+          <div>
+            <h3>Council Minutes &amp; Forums</h3>
+            <p>Read confirmed minutes and resolutions from Full Council, Licensing, Planning &amp; Highways, Environment &amp; Amenities, and Safeguarding committees.</p>
+          </div>
+          <span class="service-cta">Read Minutes &rarr;</span>
+        </a>
+
+        <a class="service-card" href="noticeboard.html">
+          <div>
+            <h3>Community Noticeboard</h3>
+            <p>Browse current slips transcribed from the Town Hall pinboard, including small ads, lost &amp; found, parish clubs, and local tradesmen.</p>
+          </div>
+          <span class="service-cta">Open Pinboard &rarr;</span>
+        </a>
+
+        <a class="service-card" href="whats-on.html">
+          <div>
+            <h3>What's On &amp; Local Facilities</h3>
+            <p>Opening times, admission prices, and visitor reviews for Dregthorpe Leisure Centre on Colliery Road and the Dregthorpe Mince Museum.</p>
+          </div>
+          <span class="service-cta">Explore Town &rarr;</span>
+        </a>
       </div>
+
+      <h2 class="section-heading">
+        <span>Around the Parish</span>
+        <a href="whats-on.html">Facilities &amp; Visitor Guide &rarr;</a>
+      </h2>
+      <div class="parish-gallery">
+        <figure class="parish-card">
+          <img src="images/home/canal-bank-end.jpg" alt="Bank End canal lock, former brick mill warehouse, and stone pub beneath green Yorkshire hills">
+          <figcaption>
+            <span class="parish-card-title">Bank End &amp; Canal Side</span>
+            <span class="parish-card-desc">The old canal basin, lock towpath, and former mill wharf linking Low Moor with the eastern edge of the parish.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="parish-card">
+          <img src="images/home/st-judes-terraces.jpg" alt="Victorian gritstone terraced houses rising toward St. Jude's Parish Church spire and moorland hills">
+          <figcaption>
+            <span class="parish-card-title">St. Jude's &amp; Pithead</span>
+            <span class="parish-card-desc">Gritstone terraces climbing toward St. Jude's Parish Church, the Parochial Hall, and the northern allotments.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="parish-card">
+          <img src="images/reviews/leisure-centre1.jpg" alt="Dregthorpe Leisure Centre exterior and car park on Colliery Road under an overcast sky">
+          <figcaption>
+            <span class="parish-card-title">Dregthorpe Leisure Centre</span>
+            <span class="parish-card-desc">Municipal 25-metre swimming pool and badminton courts on Colliery Road, serving Dregthorpe since 1974.</span>
+            <a class="parish-card-link" href="leisure-centre.html">Opening hours &amp; pool details &rarr;</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="civic-columns">
+        <section aria-labelledby="latest-minutes-heading">
+          <h2 class="section-heading" id="latest-minutes-heading">
+            <span id="latest-minutes-label">Latest Council Minutes</span>
+            <a href="minutes.html">Full Archive &rarr;</a>
+          </h2>
+          <ul class="latest-minutes-list" id="home-minutes-list">
+            <li>
+              <span class="minute-mini-sub">Loading recent council sittings&hellip;</span>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="office-hours-heading">
+          <h2 class="section-heading" id="office-hours-heading">
+            <span>Town Hall &amp; Enquiries</span>
+          </h2>
+          <div class="office-panel">
+            <dl class="office-dl">
+              <dt>Address</dt>
+              <dd>Dregthorpe Town Hall, Market Place, Dregthorpe</dd>
+              <dt>Town Clerk</dt>
+              <dd>P. Bramhall (Proper Officer)</dd>
+              <dt>Annexe Desk</dt>
+              <dd>Alternate Tuesdays, 10:00&ndash;11:30</dd>
+              <dt>Written Post</dt>
+              <dd>Iron letter slot, Town Hall Annexe</dd>
+              <dt>Full Council</dt>
+              <dd>Third Thursday of the month, 19:00</dd>
+            </dl>
+            <p class="office-note">Routine highways, verge, and bin enquiries should be logged via the Council's Report-It reference portal. Residents requiring paper copies of minutes may enquire at the Annexe desk (40p per sheet, exact change only).</p>
+          </div>
+        </section>
+      </div>
+
     </main>
 
     <!-- Official Site Sponsor Advertisement -->
@@ -556,6 +895,51 @@
     </footer>
 
   </div>
+
+  <script src="data/minutes.js"></script>
+  <script>
+    (function () {
+      var meetings = (window.DREGTHORPE_MINUTES || []).slice().sort(function (a, b) {
+        return String(b.isoDate || '').localeCompare(String(a.isoDate || ''));
+      });
+      var listEl = document.getElementById('home-minutes-list');
+      var labelEl = document.getElementById('latest-minutes-label');
+      if (!listEl || !meetings.length) return;
+
+      var latestMonth = meetings[0].monthKey || String(meetings[0].isoDate || '').slice(0, 7);
+      var latestLabel = meetings[0].monthLabel || latestMonth;
+      if (labelEl && latestLabel) {
+        labelEl.textContent = 'Council Minutes — ' + latestLabel;
+      }
+
+      var recent = meetings.filter(function (m) {
+        return (m.monthKey || String(m.isoDate || '').slice(0, 7)) === latestMonth;
+      }).slice(0, 5);
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      listEl.innerHTML = recent.map(function (m) {
+        var count = Array.isArray(m.items) ? m.items.length : 0;
+        var itemWord = count === 1 ? '1 agenda item' : count + ' agenda items';
+        return (
+          '<li>' +
+            '<div class="minute-mini-top">' +
+              '<span class="minute-mini-ref">' + esc(m.ref) + ' &middot; ' + esc(m.committee) + '</span>' +
+              '<span class="minute-mini-date">' + esc(m.date) + '</span>' +
+            '</div>' +
+            '<a class="minute-mini-title" href="minutes.html#minute-' + esc(m.ref) + '">' + esc(m.title) + '</a>' +
+            '<span class="minute-mini-sub">' + esc(itemWord) + ' &middot; ' + esc(m.venue) + '</span>' +
+          '</li>'
+        );
+      }).join('');
+    })();
+  </script>
 
 </body>
 </html>
