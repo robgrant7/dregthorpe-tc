@@ -123,3 +123,87 @@ CREATE TABLE IF NOT EXISTS minute_items (
 );
 
 CREATE INDEX IF NOT EXISTS idx_minute_items_meeting_id ON minute_items (meeting_id);
+
+-- 5. Local News Articles table
+CREATE TABLE IF NOT EXISTS news_articles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE,
+    section TEXT NOT NULL CHECK (
+        section IN ('local', 'council', 'sport', 'community', 'letters')
+    ),
+    headline TEXT NOT NULL,
+    standfirst TEXT NOT NULL,
+    body_json TEXT NOT NULL CHECK (
+        json_valid(body_json) AND json_type(body_json) = 'array'
+    ),
+    author_person_id INTEGER REFERENCES people (id) ON DELETE SET NULL,
+    byline TEXT NOT NULL,
+    published_date TEXT NOT NULL CHECK (
+        published_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    edition_month TEXT NOT NULL CHECK (
+        edition_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    image_path TEXT,
+    image_caption TEXT,
+    is_lead INTEGER NOT NULL DEFAULT 0 CHECK (is_lead IN (0, 1)),
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_articles_section ON news_articles (section);
+CREATE INDEX IF NOT EXISTS idx_news_articles_date ON news_articles (published_date);
+CREATE INDEX IF NOT EXISTS idx_news_articles_edition ON news_articles (edition_month);
+
+-- 6. Local Weather Forecast table (one forecast per edition month)
+CREATE TABLE IF NOT EXISTS news_weather (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    edition_month TEXT NOT NULL UNIQUE CHECK (
+        edition_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    issued_date TEXT NOT NULL CHECK (
+        issued_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    summary TEXT NOT NULL,
+    outlook_json TEXT NOT NULL CHECK (
+        json_valid(outlook_json) AND json_type(outlook_json) = 'array'
+    ),
+    notes TEXT
+);
+
+-- 7. Local Sport Results & Fixtures table
+CREATE TABLE IF NOT EXISTS news_sport_results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    edition_month TEXT NOT NULL CHECK (
+        edition_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    sport TEXT NOT NULL CHECK (
+        sport IN ('football', 'cricket', 'bowls', 'darts', 'other')
+    ),
+    team TEXT NOT NULL,
+    competition TEXT NOT NULL,
+    match_date TEXT NOT NULL CHECK (
+        match_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    fixture TEXT NOT NULL,
+    result_note TEXT,
+    next_fixture TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_sport_edition ON news_sport_results (edition_month);
+CREATE INDEX IF NOT EXISTS idx_news_sport_type ON news_sport_results (sport);
+
+-- 8. Local Briefs (Policing, Travel, Community, Letters)
+CREATE TABLE IF NOT EXISTS news_briefs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    edition_month TEXT NOT NULL CHECK (
+        edition_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    category TEXT NOT NULL CHECK (
+        category IN ('police', 'travel', 'community', 'letters')
+    ),
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    source TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_briefs_edition ON news_briefs (edition_month);

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local News &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Local news, weather forecast, Dregthorpe Albion FC and Cricket Club sport, policing briefs, and letters from Dregthorpe, North Daleshire.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --baize: #2c382f;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--soot);
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--oxblood);
+    }
+
+    .masthead-address {
+      margin: 0.55rem 0 0;
+      font-size: 0.84rem;
+      color: var(--slate-muted);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav li {
+      border-right: 1px solid #3c3a35;
+    }
+
+    .council-nav li:first-child {
+      border-left: 1px solid #3c3a35;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      color: #dedad0;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .council-nav a:hover {
+      background-color: #3a3833;
+      color: #ffffff;
+    }
+
+    .council-nav a[aria-current="page"] {
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.5rem;
+    }
+
+    /* Newspaper Masthead Bar */
+    .chronicle-header {
+      border-top: 3px double var(--soot);
+      border-bottom: 2px solid var(--soot);
+      padding: 0.95rem 0 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .chronicle-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+    }
+
+    .chronicle-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--soot);
+    }
+
+    .chronicle-edition-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--oxblood);
+      font-weight: 700;
+    }
+
+    .chronicle-sub {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      color: var(--slate-muted);
+    }
+
+    /* Toolbar: Edition + Section Filters */
+    .news-toolbar {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+    }
+
+    .edition-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edition-select-wrap label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-dark);
+    }
+
+    .edition-select-wrap select {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #9f998c;
+      padding: 0.32rem 0.6rem;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .section-tab {
+      background-color: var(--paper);
+      border: 1px solid #b5afa2;
+      color: var(--slate-dark);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.34rem 0.7rem;
+      cursor: pointer;
+    }
+
+    .section-tab:hover {
+      background-color: var(--gritstone-light);
+    }
+
+    .section-tab.is-active {
+      background-color: var(--oxblood);
+      border-color: var(--oxblood-dark);
+      color: #faf8f3;
+    }
+
+    /* Lead Story */
+    .lead-story {
+      border: 1px solid #bfb9ac;
+      background-color: var(--parchment);
+      margin-bottom: 1.85rem;
+      overflow: hidden;
+    }
+
+    .lead-photo {
+      margin: 0;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .lead-photo img {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+    }
+
+    .lead-photo figcaption {
+      background-color: #ebe6da;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+    }
+
+    .lead-body-wrap {
+      padding: 1.25rem 1.4rem 1.4rem;
+    }
+
+    .story-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.45rem;
+      background-color: var(--oxblood);
+      color: #faf8f3;
+      margin-bottom: 0.5rem;
+    }
+
+    .story-kicker--sport {
+      background-color: var(--baize);
+    }
+
+    .story-kicker--community {
+      background-color: var(--slate-dark);
+    }
+
+    .lead-story h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--soot);
+    }
+
+    .story-standfirst {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--slate-dark);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .story-byline {
+      font-size: 0.77rem;
+      color: var(--slate-muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .story-text p {
+      margin: 0 0 0.7rem;
+      font-size: 0.91rem;
+      color: var(--soot);
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Two-Column Editorial Layout */
+    .news-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.92fr);
+      gap: 1.65rem;
+      align-items: start;
+    }
+
+    .col-heading {
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--soot);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--soot);
+    }
+
+    .story-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .story-card {
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .story-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .story-card-photo {
+      margin: 0 0 0.7rem;
+      border: 1px solid var(--gritstone);
+    }
+
+    .story-card-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .story-card-photo figcaption {
+      background-color: var(--parchment);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.74rem;
+      color: var(--slate-muted);
+    }
+
+    .story-card h4 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.24;
+      color: var(--soot);
+    }
+
+    /* Sport Scoreboard Box */
+    .scoreboard-box {
+      background-color: var(--parchment);
+      border: 1px solid #bfb9ac;
+      border-top: 3px solid var(--baize);
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .scoreboard-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .score-row {
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .score-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .score-comp {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--baize);
+      font-weight: 700;
+    }
+
+    .score-fixture {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--soot);
+      margin: 0.12rem 0;
+    }
+
+    .score-note {
+      font-size: 0.8rem;
+      color: var(--slate-mid);
+    }
+
+    .score-next {
+      margin-top: 0.2rem;
+      font-size: 0.76rem;
+      color: var(--oxblood);
+      font-weight: 600;
+    }
+
+    /* Sidebar Boxes */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .weather-box {
+      background-color: var(--parchment);
+      border: 1px solid #bfb9ac;
+      border-top: 3px solid var(--slate-dark);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .weather-issued {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--slate-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .weather-summary {
+      margin: 0 0 0.8rem;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--slate-mid);
+    }
+
+    .weather-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .weather-table th,
+    .weather-table td {
+      text-align: left;
+      padding: 0.36rem 0.25rem;
+      border-bottom: 1px solid var(--gritstone);
+      vertical-align: top;
+    }
+
+    .weather-table th {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-muted);
+    }
+
+    .weather-temps {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--soot);
+    }
+
+    .weather-notes {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+      line-height: 1.45;
+    }
+
+    .briefs-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-top: 3px solid var(--brass);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .brief-item {
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--gritstone);
+    }
+
+    .brief-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .brief-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--oxblood);
+    }
+
+    .brief-item h4 {
+      margin: 0.15rem 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--soot);
+    }
+
+    .brief-item p {
+      margin: 0 0 0.25rem;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--slate-mid);
+    }
+
+    .brief-source {
+      font-size: 0.73rem;
+      font-style: italic;
+      color: var(--slate-muted);
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .main-content,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .council-nav {
+        padding: 0 0.75rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .lead-body-wrap {
+        padding: 1rem 1.05rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html" aria-current="page">Local News</a></li>
+        <li><a href="councillors.html">Councillors</a></li>
+        <li><a href="minutes.html">Council Minutes</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html">What's On</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+
+      <header class="chronicle-header">
+        <div class="chronicle-header-top">
+          <h2>The Dregthorpe Chronicle &amp; Parish News</h2>
+          <span class="chronicle-edition-tag" id="edition-badge"></span>
+        </div>
+        <p class="chronicle-sub">Local news, council reporting, North Daleshire weather, Dregthorpe Albion FC &amp; Cricket Club sport, and readers' letters. Compiled with Editor Fiona Maddox.</p>
+      </header>
+
+      <section class="news-toolbar" aria-label="Select edition and section">
+        <div class="edition-select-wrap">
+          <label for="edition-select">Edition</label>
+          <select id="edition-select"></select>
+        </div>
+        <div class="section-tabs" id="section-tabs" role="group" aria-label="Filter news section">
+          <button type="button" class="section-tab is-active" data-section="all">All News</button>
+          <button type="button" class="section-tab" data-section="local">Local &amp; Council</button>
+          <button type="button" class="section-tab" data-section="sport">Sport</button>
+          <button type="button" class="section-tab" data-section="community">Community</button>
+        </div>
+      </section>
+
+      <div id="lead-slot"></div>
+
+      <div class="news-grid">
+        <div id="main-col"></div>
+        <aside class="sidebar-stack" id="sidebar-col" aria-label="Weather, policing briefs, and letters"></aside>
+      </div>
+
+    </main>
+
+    <!-- Official Site Sponsor Advertisement (rendered by data/sponsor.js) -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement"></section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/news.js"></script>
+  <script>
+    (function () {
+      var editions = (window.DREGTHORPE_NEWS || []).slice().sort(function (a, b) {
+        return String(b.monthKey || '').localeCompare(String(a.monthKey || ''));
+      });
+      var editionSelect = document.getElementById('edition-select');
+      var editionBadge = document.getElementById('edition-badge');
+      var tabsRoot = document.getElementById('section-tabs');
+      var leadSlot = document.getElementById('lead-slot');
+      var mainCol = document.getElementById('main-col');
+      var sidebarCol = document.getElementById('sidebar-col');
+
+      var activeEditionKey = editions.length ? editions[0].monthKey : '';
+      var activeSection = 'all';
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function sectionLabel(sec) {
+        var map = {
+          local: 'Local News',
+          council: 'Town Hall',
+          sport: 'Local Sport',
+          community: 'Community',
+          letters: 'Letters'
+        };
+        return map[sec] || sec;
+      }
+
+      function kickerClass(sec) {
+        if (sec === 'sport') return 'story-kicker story-kicker--sport';
+        if (sec === 'community') return 'story-kicker story-kicker--community';
+        return 'story-kicker';
+      }
+
+      function briefLabel(cat) {
+        var map = {
+          police: 'Neighbourhood Policing',
+          travel: 'Travel & Highways',
+          community: 'Parish Notice',
+          letters: 'Reader Letter'
+        };
+        return map[cat] || cat;
+      }
+
+      function buildEditionOptions() {
+        editionSelect.innerHTML = editions.map(function (ed) {
+          var sel = ed.monthKey === activeEditionKey ? ' selected' : '';
+          return '<option value="' + esc(ed.monthKey) + '"' + sel + '>' + esc(ed.monthLabel) + '</option>';
+        }).join('');
+      }
+
+      function getActiveEdition() {
+        return editions.find(function (e) { return e.monthKey === activeEditionKey; }) || editions[0] || null;
+      }
+
+      function matchesSection(article) {
+        if (activeSection === 'all') return true;
+        if (activeSection === 'local') return article.section === 'local' || article.section === 'council';
+        return article.section === activeSection;
+      }
+
+      function renderStoryCard(a) {
+        var photoHtml = '';
+        if (a.image) {
+          photoHtml =
+            '<figure class="story-card-photo">' +
+              '<img src="' + esc(a.image) + '" alt="' + esc(a.imageCaption || a.headline) + '">' +
+              (a.imageCaption ? '<figcaption>' + esc(a.imageCaption) + '</figcaption>' : '') +
+            '</figure>';
+        }
+        var bodyHtml = (a.body || []).map(function (p) {
+          return '<p>' + esc(p) + '</p>';
+        }).join('');
+
+        return (
+          '<article class="story-card">' +
+            photoHtml +
+            '<span class="' + kickerClass(a.section) + '">' + esc(sectionLabel(a.section)) + '</span>' +
+            '<h4>' + esc(a.headline) + '</h4>' +
+            '<p class="story-standfirst">' + esc(a.standfirst) + '</p>' +
+            '<div class="story-byline">' + esc(a.byline) + ' &middot; ' + esc(a.date) + '</div>' +
+            '<div class="story-text">' + bodyHtml + '</div>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        var ed = getActiveEdition();
+        if (!ed) {
+          mainCol.innerHTML = '<p>No news editions published yet.</p>';
+          return;
+        }
+        editionBadge.textContent = ed.monthLabel + ' Edition';
+
+        var articles = (ed.articles || []).filter(matchesSection);
+        var lead = (activeSection === 'all') ? articles.find(function (a) { return a.isLead; }) : null;
+        var rest = lead ? articles.filter(function (a) { return a.slug !== lead.slug; }) : articles;
+
+        // Lead story
+        if (lead) {
+          var leadPhoto = lead.image
+            ? '<figure class="lead-photo"><img src="' + esc(lead.image) + '" alt="' + esc(lead.imageCaption || lead.headline) + '">' +
+              (lead.imageCaption ? '<figcaption>' + esc(lead.imageCaption) + '</figcaption>' : '') +
+              '</figure>'
+            : '';
+          var leadBody = (lead.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+          leadSlot.innerHTML =
+            '<article class="lead-story">' +
+              leadPhoto +
+              '<div class="lead-body-wrap">' +
+                '<span class="' + kickerClass(lead.section) + '">' + esc(sectionLabel(lead.section)) + '</span>' +
+                '<h3>' + esc(lead.headline) + '</h3>' +
+                '<p class="story-standfirst">' + esc(lead.standfirst) + '</p>' +
+                '<div class="story-byline">' + esc(lead.byline) + ' &middot; ' + esc(lead.date) + '</div>' +
+                '<div class="story-text">' + leadBody + '</div>' +
+              '</div>' +
+            '</article>';
+        } else {
+          leadSlot.innerHTML = '';
+        }
+
+        // Split non-sport vs sport stories in main column
+        var newsStories = rest.filter(function (a) { return a.section !== 'sport'; });
+        var sportStories = rest.filter(function (a) { return a.section === 'sport'; });
+
+        var mainHtml = '';
+        if (newsStories.length) {
+          mainHtml +=
+            '<h3 class="col-heading">Local &amp; Parish Reports</h3>' +
+            '<div class="story-feed">' + newsStories.map(renderStoryCard).join('') + '</div>';
+        }
+
+        if (activeSection === 'all' || activeSection === 'sport') {
+          var results = ed.sportResults || [];
+          mainHtml += '<h3 class="col-heading">Local Sport &mdash; Albion FC &amp; Cricket Club</h3>';
+          if (results.length) {
+            mainHtml +=
+              '<div class="scoreboard-box">' +
+                '<ul class="scoreboard-list">' +
+                  results.map(function (r) {
+                    return (
+                      '<li class="score-row">' +
+                        '<div class="score-comp">' + esc(r.competition) + ' &middot; ' + esc(r.date) + '</div>' +
+                        '<div class="score-fixture">' + esc(r.fixture) + '</div>' +
+                        (r.resultNote ? '<div class="score-note">' + esc(r.resultNote) + '</div>' : '') +
+                        (r.nextFixture ? '<div class="score-next">Next: ' + esc(r.nextFixture) + '</div>' : '') +
+                      '</li>'
+                    );
+                  }).join('') +
+                '</ul>' +
+              '</div>';
+          }
+          if (sportStories.length) {
+            mainHtml += '<div class="story-feed">' + sportStories.map(renderStoryCard).join('') + '</div>';
+          }
+        }
+        mainCol.innerHTML = mainHtml;
+
+        // Sidebar: Weather + Policing/Travel Briefs + Letters
+        var sideHtml = '';
+        if (ed.weather) {
+          var w = ed.weather;
+          var rowsHtml = (w.outlook || []).map(function (d) {
+            return (
+              '<tr>' +
+                '<td><strong>' + esc(d.day) + '</strong><br><span style="color:#66635c;font-size:0.72rem;">' + esc(d.wind) + '</span></td>' +
+                '<td>' + esc(d.condition) + '</td>' +
+                '<td class="weather-temps">' + esc(d.high_c) + '&deg; / ' + esc(d.low_c) + '&deg;</td>' +
+              '</tr>'
+            );
+          }).join('');
+          sideHtml +=
+            '<section class="weather-box" aria-labelledby="weather-heading">' +
+              '<h3 class="col-heading" id="weather-heading">Dregthorpe Weather</h3>' +
+              '<div class="weather-issued">Issued: ' + esc(w.issuedDate) + '</div>' +
+              '<p class="weather-summary">' + esc(w.summary) + '</p>' +
+              '<table class="weather-table">' +
+                '<thead><tr><th>Day</th><th>Conditions</th><th>Hi / Lo</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+              (w.notes ? '<p class="weather-notes">' + esc(w.notes) + '</p>' : '') +
+            '</section>';
+        }
+
+        var localBriefs = (ed.briefs || []).filter(function (b) { return b.category !== 'letters'; });
+        if (localBriefs.length) {
+          sideHtml +=
+            '<section class="briefs-box" aria-labelledby="briefs-heading">' +
+              '<h3 class="col-heading" id="briefs-heading">Policing, Travel &amp; Briefs</h3>' +
+              localBriefs.map(function (b) {
+                return (
+                  '<div class="brief-item">' +
+                    '<div class="brief-cat">' + esc(briefLabel(b.category)) + '</div>' +
+                    '<h4>' + esc(b.title) + '</h4>' +
+                    '<p>' + esc(b.body) + '</p>' +
+                    (b.source ? '<div class="brief-source">&mdash; ' + esc(b.source) + '</div>' : '') +
+                  '</div>'
+                );
+              }).join('') +
+            '</section>';
+        }
+
+        var letters = (ed.briefs || []).filter(function (b) { return b.category === 'letters'; });
+        if (letters.length) {
+          sideHtml +=
+            '<section class="briefs-box" aria-labelledby="letters-heading">' +
+              '<h3 class="col-heading" id="letters-heading">Letters to the Editor</h3>' +
+              letters.map(function (l) {
+                return (
+                  '<div class="brief-item">' +
+                    '<h4>' + esc(l.title) + '</h4>' +
+                    '<p>&ldquo;' + esc(l.body) + '&rdquo;</p>' +
+                    (l.source ? '<div class="brief-source">&mdash; ' + esc(l.source) + '</div>' : '') +
+                  '</div>'
+                );
+              }).join('') +
+            '</section>';
+        }
+
+        sidebarCol.innerHTML = sideHtml;
+      }
+
+      editionSelect.addEventListener('change', function () {
+        activeEditionKey = editionSelect.value;
+        render();
+      });
+
+      tabsRoot.querySelectorAll('.section-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSection = btn.getAttribute('data-section');
+          tabsRoot.querySelectorAll('.section-tab').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          render();
+        });
+      });
+
+      buildEditionOptions();
+      render();
+    })();
+  </script>
+  <script src="data/sponsor.js"></script>
+</body>
+</html>
