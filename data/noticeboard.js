@@ -5,7 +5,7 @@
  * 1. Find the section below (small-ads, lost-found, clubs-events, or services-trades).
  * 2. Paste a new object into its notices array:
  *    {
- *      ref: "NB/26/055",       // optional — auto-generated if omitted
+ *      ref: "NB/26/069",       // optional — auto-generated if omitted
  *      title: "Notice Heading",
  *      body: "Notice wording...",
  *      format: "postcard",     // optional: "postcard" | "typed" | "flyer" | "trade" | "official"
@@ -21,36 +21,36 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Small Ads & Items For Sale",
     notices: [
       {
-        ref: "NB/26/041",
+        ref: "NB/26/055",
         format: "postcard",
-        title: "Pride Go-Go Mobility Scooter (3-Wheel)",
-        body: "Good battery, new tyres, basket included. Slightly pulls to the left. Only driven to the chemist and back. Previous owner no longer requires. £180 ONO. Call Derek after 6pm (no withheld numbers).",
-        postedBy: "Derek T.",
-        expires: "Until sold"
+        title: "Belling Two-Ring Tabletop Cooker & 14 Agatha Christie Paperbacks",
+        body: "Left-hand ring heats up nicely; right-hand ring best used for keeping gravy warm. Books mostly Miss Marple, slightly damp along the spines from the Leisure Centre foyer trolley. £18 the lot or £12 without the books. Collect from Pithead View.",
+        postedBy: "G. Shaw",
+        expires: "Until shifted"
       },
       {
-        ref: "NB/26/042",
+        ref: "NB/26/056",
         format: "typed",
-        title: "28 Unmarked Pallets & Assorted Corrugated Iron",
-        body: "Ideal for allotment fencing or temporary shaft covering. Must be collected from behind the old abattoir before the bailiffs arrive on Thursday. Free to anyone with a flatbed.",
+        title: "Six Stained-Oak Bistro Benches (Unused, Indoor Storage Only)",
+        body: "Purchased in good faith for canal-side refreshment, now surplus to requirements until at least May. Heavy timber, chain-loop fitted to each leg. Would suit a private garden where nobody is likely to loiter in an unstructured manner. Ask for Chloe at The Cut Side Tap.",
+        postedBy: "The Cut Side Tap",
+        expires: "Spring Panel"
+      },
+      {
+        ref: "NB/26/057",
+        format: "postcard",
+        title: "Job Lot: 36 Pairs of Imperial Brass Hinges & One Stone of Six-Inch Nails",
+        body: "Proper pre-1974 gauge, none of your metric nonsense. Ideal for allotment sheds or reinforcing cellar doors that rattle after 2am. £15 cash at Wadsworth Ironmongery counter, or ask Norman for the half-stone rate.",
+        postedBy: "N. Wadsworth",
+        expires: "While stocks last"
+      },
+      {
+        ref: "NB/26/058",
+        format: "typed",
+        title: "Chest Freezer (Beko, White) — Works Too Well",
+        body: "Freezes solid to the lid within twenty minutes and emits a low hum that we originally blamed on the North Ward. Slight dent from moving it off Winding House Row. £30 ONO, buyer to bring two strong lads and a sack barrow.",
         postedBy: "Annexe Slot",
-        expires: "Thursday 09:00"
-      },
-      {
-        ref: "NB/26/043",
-        format: "postcard",
-        title: "Job Lot: 400 Tins of Oxtail Soup (Best Before Nov 2019)",
-        body: "Slightly dented, labels missing off half, stored in a dry cellar. £25 the lot or swap for a working strimmer.",
-        postedBy: "Enquire at No. 9",
-        expires: "Indefinite"
-      },
-      {
-        ref: "NB/26/044",
-        format: "typed",
-        title: "Single Wedding Ring (9ct Gold, Engraved \"Always, B.\")",
-        body: "Found in the filter grate at the municipal swimming baths. Will trade for two bags of smokeless coal or a decent pair of size 10 steel-toe wellingtons.",
-        postedBy: "Baths Attendant",
-        expires: "30 days"
+        expires: "14 days"
       }
     ]
   },
@@ -59,30 +59,30 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Lost, Found & Sightings",
     notices: [
       {
-        ref: "NB/26/045",
+        ref: "NB/26/059",
         format: "flyer",
-        kicker: "MISSING BIRD",
-        title: "Missing Pigeon — \"Norman\"",
-        body: "Blue chequer cock, ring number NEHU-24-8819. Last seen heading toward the cooling towers in heavy drizzle. Will not return if whistle is blown. Modest reward (cash, no questions).",
-        postedBy: "B. Sutcliffe",
-        expires: "Until found"
+        kicker: "MISSING ITEM",
+        title: "Missing: One Glass Eye (Left, Hazel) — Mince Museum",
+        body: "Detached from the 1934 Wax Butcher in Room 2 during last Thursday's sleet. Last seen rolling toward the Evolution of Suet corridor. Finder is asked to leave it in the brass honesty box on Abattoir Lane; exact change not required on this occasion.",
+        postedBy: "E. Wainwright, Curator",
+        expires: "Until recovered"
       },
       {
-        ref: "NB/26/046",
+        ref: "NB/26/060",
         format: "official",
         kicker: "FOUND PROPERTY",
-        title: "Found: Set of Keys on a Brass Foundry Fob",
-        body: "Discovered near the memorial bench overlooking the quarry. Includes one Yale, two mortice, and a small key that does not fit any known lock in the parish. Claim from the Town Hall annexe (alternate Tuesdays only).",
-        postedBy: "Deputy Clerk",
-        expires: "Alternate Tuesdays"
+        title: "Found: Tin of Assorted 20p Pieces & One Yellow Lifeguard Mac",
+        body: "Recovered from behind Locker 14 at Dregthorpe Leisure Centre following the November drain inspection. Mac smells faintly of chlorine and Bovril. Claimants must state the exact number of coins and sign Form LC-9 at the Town Hall Annexe.",
+        postedBy: "Town Clerk",
+        expires: "28 days"
       },
       {
-        ref: "NB/26/047",
+        ref: "NB/26/061",
         format: "typed",
-        title: "Unidentified Fluid in Back Lane Behind Inkwell Terrace",
-        body: "Would whoever is tipping warm, sweet-smelling grey liquid down the surface drain please desist. It has stripped the paint off Mrs. Higgins's wheelie bin and the crows will not go near it.",
-        postedBy: "Mrs. Higgins",
-        expires: "Pending Drain Insp."
+        title: "Sighting: Damp Woodpigeon Answering to \"Norman\"",
+        body: "Still perched on the No. 47 bus shelter outside Station Approach betting shops every morning at 07:45. For the avoidance of doubt, this is NOT B. Sutcliffe's blue chequer cock. Please stop bringing it to Lower Gasworks in cardboard boxes.",
+        postedBy: "B. Sutcliffe",
+        expires: "Indefinite"
       }
     ]
   },
@@ -91,39 +91,39 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Clubs, Societies & Local Events",
     notices: [
       {
-        ref: "NB/26/048",
+        ref: "NB/26/062",
         format: "flyer",
-        kicker: "WEEKLY SOCIAL",
-        title: "St Jude’s Grief & Bingo Club",
-        body: "Every Wednesday, 19:00–21:00 in the Church Hall (bring a cardigan, boiler still awaiting part). Eyes down at 19:15 sharp. This week's star prize: a £10 voucher for Gallowgate Monumental Masons and a tin of shortbread.",
-        postedBy: "Church Hall Cttee",
-        expires: "Ongoing"
+        kicker: "FESTIVE CONCERT",
+        title: "Dregthorpe Colliery Brass Band — Carols by Floodlight",
+        body: "Saturday 19 December, 18:30 on the tarmac where the bandstand used to be. Conducted by Mr. B. Wroe. Mince pies kindly donated by Cut Side Pie & Crust; hot flasks advised. Collection tin in aid of the Bandstand Rebuilding Motion (Year 19).",
+        postedBy: "B. Wroe, Conductor",
+        expires: "19 Dec 2026"
       },
       {
-        ref: "NB/26/049",
+        ref: "NB/26/063",
         format: "flyer",
-        kicker: "PUBLIC LECTURE",
-        title: "Dregthorpe Historical Society — Monthly Lecture",
-        body: "\"1926–2026: A Century of Unexplained Subsidence on the North Ward.\" Speaker: Mr. A. Thwaite. Admission £1.50 (includes lukewarm tea and one Rich Tea biscuit). Note: Attendees must sign the indemnity waiver at the door.",
-        postedBy: "Hon. Secretary",
-        expires: "End of Month"
+        kicker: "WINTER AGM",
+        title: "Dregthorpe Cricket Club — Annual General Meeting",
+        body: "Monday 18 January, 19:30 in the back room of The Canal Basin Inn. Agenda includes the 1983 motor roller clutch fund, sandbag allocation for skylark-compliant sightscreens, and tea-rota volunteers. Pie and peas for paid-up members only.",
+        postedBy: "G. Stones, Hon. Sec.",
+        expires: "18 Jan 2027"
       },
       {
-        ref: "NB/26/050",
-        format: "typed",
-        title: "Municipal Warm Bank & Soup Kitchen",
-        body: "Open Thursdays 11:00–14:00 at the Miners' Welfare Institute. Silence must be observed during the 12:00 siren test. Do not bring bags larger than a standard carrier.",
-        postedBy: "Welfare Stewards",
-        expires: "Winter Rota"
-      },
-      {
-        ref: "NB/26/051",
+        ref: "NB/26/064",
         format: "official",
-        kicker: "PARISH NOTICE",
-        title: "Bell-Ringing Practice Cancelled",
-        body: "Due to structural concerns in the belfry and the ongoing dispute with the diocese, St Jude's bells will not be rung until further notice. A recording will be played through a loudhailer from the lychgate on Sundays.",
-        postedBy: "Vestry Clerk",
-        expires: "Further Notice"
+        kicker: "CIVIC NOTICE",
+        title: "Post Office Cash-Access Petition — Final Week for Signatures",
+        body: "Paper sheets remain on the counter at Market Place Post Office, Swallow's Butchers, and Calder Valley Pharmacy. Residents holding twelve-digit Report-It reference slips they cannot open \"in the cloud\" may continue to queue on Tuesday mornings.",
+        postedBy: "P. Sutcliffe, Sub-Postmaster",
+        expires: "15 Dec 2026"
+      },
+      {
+        ref: "NB/26/065",
+        format: "typed",
+        title: "St. Jude’s Allotment Society — Winter Shed & Glazing Clinic",
+        body: "Sunday 13 December, 10:30 by the top water butt. Chairman Dennis Ibbotson will demonstrate how to keep shed eaves strictly within the 7ft 2in Environment Committee tape measure. Bring your own spirit level and thermos.",
+        postedBy: "Allotment Cttee",
+        expires: "13 Dec 2026"
       }
     ]
   },
@@ -132,30 +132,30 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Services & Trades",
     notices: [
       {
-        ref: "NB/26/052",
+        ref: "NB/26/066",
         format: "trade",
-        kicker: "ESTABLISHED 1963",
-        title: "Gallowgate Discreet House Clearances",
-        body: "Bereavements, sudden departures, and condemned properties cleared within 4 hours. We take everything: furniture, floorboards, correspondence, unlabelled jars. Cash paid for pre-1970 tools and dental gold.",
+        kicker: "MOT & REPAIRS",
+        title: "Bank End Motors — Winter Checks Under the Railway Arches",
+        body: "Exhausts, clutches, seized cricket rollers, and ageing hatchbacks coaxed through another twelve months. Pensioners never charged for a headlight bulb swap. Ask for Darren; kettle usually on.",
         postedBy: "Paid Trade Slip",
         expires: "Annual"
       },
       {
-        ref: "NB/26/053",
+        ref: "NB/26/067",
         format: "trade",
-        kicker: "LOCAL TRADESMAN",
-        title: "A. J. Crump — Chimney Sweep & Vermin Control",
-        body: "Soot, jackdaws, rats, and unspecified scratchings behind skirting boards dealt with. Smoke tests carried out. No work undertaken at No. 14 Slag Heap Lane.",
+        kicker: "IMPERIAL MEASURES",
+        title: "Thackray Mobility & Repairs — Low Moor Road",
+        body: "Three- and four-wheel scooters serviced, tyres pumped to the proper pound-per-square-inch, and batteries tested without a smartphone app. Also sharpening of garden shears and lawnmower blades. Closed Wednesdays for Full Council.",
         postedBy: "Paid Trade Slip",
         expires: "Annual"
       },
       {
-        ref: "NB/26/054",
+        ref: "NB/26/068",
         format: "postcard",
-        title: "Private Tuition: Arithmetic & Basic Literacy",
-        body: "Retired colliery clerk offers evening lessons for adults wishing to read their own utility bills and tenancy agreements. £4 per hour. Bring your own pencil.",
-        postedBy: "E. Bramwell",
-        expires: "Indefinite"
+        title: "Cellar Latch Wedging & Draught-Proofing (North Ward Only)",
+        body: "Tired of iron bolts rattling between 02:15 and 04:00? Heavy felt pads and seasoned oak wedges fitted to cellar doors and coal-chute frames. £6 per door. Acoustic reassurance not included. Enquire at Station Approach Greasy Spoon.",
+        postedBy: "T. Briggs",
+        expires: "Winter Season"
       }
     ]
   }

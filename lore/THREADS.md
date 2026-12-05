@@ -1,0 +1,74 @@
+# Dregthorpe — Long-Running Threads & Recurring Motifs
+
+Use this file to track ongoing stories, unresolved mysteries, and running council disputes. Update status and dates whenever a thread advances in News, Minutes, Noticeboard, or Traders.
+
+---
+
+## Uncanny & Unresolved Threads
+
+### The 02:15 North Ward Hum
+- **Status:** Active (3rd consecutive winter, Dec 2026)
+- **Details:** Low, steady vibration heard through cellar floors between 02:15 and 04:00 along Winding House Row, Inkwell Terrace, and Slag Heap Lane. Leaves ripples in bedside water glasses, makes radiator pipes tick, and warms floors near coal chutes. Dogs refuse cellar stairs after dusk.
+- **Official line:** Northern Powergrid, Yorkshire Water, and the Coal Authority deny any active infrastructure there. 19 households logged it on Report-It under *Unclassified Acoustic Nuisance*. Arthur Thwaite notes No. 3 Shaft beneath the northern slope was plugged with 12ft of reinforced concrete in 1968 ("Whatever is humming down there, it isn't draught").
+- **Rule:** Never reveal what causes it.
+
+### No. 14 Slag Heap Lane
+- **Status:** Ongoing refusal
+- **Details:** Chimney sweep & pest controller Albert Crump refuses to take any work at No. 14 Slag Heap Lane and declines to comment when asked. Mentioned in his advert and in the Dec 2026 North Ward hum article.
+- **Rule:** Never explain what Albert saw or heard there.
+
+### Priest Holes & Bricked-Up Voids
+- **Status:** Mentioned (Dec 2026, Traders Directory)
+- **Details:** A. J. Crump charges £50 extra for priest holes and bricked-up voids, listed completely matter-of-factly alongside wasp nests and dead pigeons.
+
+### The 2022 Lead & Cable Incident
+- **Status:** Background detail (Dec 2026, Traders Directory)
+- **Details:** Calder Way Skips & Metals notes `(ID required on all lead and cable weigh-ins since 2022)`. Implies a local theft/police visit without stating it.
+
+### K. & A. Brisps Ltd. (1974–2011)
+- **Status:** Background detail (Dec 2026, Traders Directory)
+- **Details:** Keith Brisps' Beef Crisps was formerly `K. & A. Brisps Ltd., 1974–2011`. Now just Keith frying at Unit 4, Old Foundry Yard.
+
+---
+
+## Civic & Council Running Disputes
+
+### Leisure Centre Roof — Feasibility Review Stage IV
+- **Status:** Deferred again (Nov 2026 Full Council, 7–4–1)
+- **Details:** Shallow-end damp patch widened by 4 inches since Oct 2026. Cllr. Keith Pendlebury blocked capital repairs pending a 4th independent survey (citing 2021 slate-count discrepancies). Duty Manager Stuart Peacock authorised to buy two galvanised buckets from Wadsworth Ironmongery (max £14, receipts required). Water sits at 26.5°C; Locker 14 keeps 20p pieces.
+
+### St. Jude's Church Belfry & Recorded Bells
+- **Status:** Ongoing diocesan dispute (Dec 2026)
+- **Details:** Structural concerns in St. Jude's belfry mean bells cannot be rung. Rev. Alistair Pemberton plays recorded chimes through a loudhailer from the lychgate on Sundays (recently turned down from setting 8 to 6).
+
+### Bandstand Rebuilding Motion
+- **Status:** Fell without seconder (17th consecutive year, Nov 2026)
+- **Details:** Cllr. Roy Thackray tables an annual motion to restore brass band concerts at the municipal bandstand. The bandstand was demolished in 1998 and the plinth now holds a BT junction box.
+
+### Post Office Cash Access & The Report-It Portal
+- **Status:** Petition past 400 signatures (Dec 2026)
+- **Details:** Last high-street bank vacated Dregthorpe. Sub-Postmaster Pamela Sutcliffe's cash-access petition is backed 10–1 by Council (only Cllr. Gareth Wigglesworth dissenting). Residents routinely queue on Tuesdays with 12-digit Report-It reference slips they cannot track "in the cloud." Digital agendas adopted from Feb 2027, with one printed foolscap copy kept for Cllr. Thackray.
+
+### Cut Side Wharf Outdoor Seating vs. The Pithead Arms
+- **Status:** Deferred until May 2027
+- **Details:** The Cut Side Tap's bid for 6 oak benches and Saturday folk music was deferred over "unstructured loitering and sourdough-related litter." The Pithead Arms lost its bid for a 23:30 Friday darts extension (3–1). Lower Gasworks Bingo & Social Club's 5-year renewal passed unanimously in 42 seconds.
+
+### Warm Welcomes Paperback Trolley vs. Miners' Welfare Warm Bank
+- **Status:** Active tension (Dec 2026)
+- **Details:** Miners' Welfare Thursday Warm Bank (Diane Halliwell & Terry Armitage) requested £1,200 for heating bills; deferred to April 2027. Cllr. Valarie Butterfield maintains a zero-cost Agatha Christie paperback trolley in the Leisure Centre foyer. Visitors to the Welfare Warm Bank must observe silence during the 12:00 siren test.
+
+### Dregthorpe Mince Museum
+- **Status:** Open alternate Thursdays (13:00–15:30, closed in heavy frost)
+- **Details:** Run by unblinking volunteer curator Eunice Wainwright at Old Weighbridge Annexe, Abattoir Lane. Features the Evolution of Suet corridor, Tallow Room, 1952 industrial mincer, and the 1934 Wax Butcher in Room 2 (missing its left hazel glass eye as of Nov/Dec 2026).
+
+### Missing Pigeon "Norman"
+- **Status:** Still missing (Dec 2026)
+- **Details:** B. Sutcliffe's blue chequer cock (`NEHU-24-8819`) last seen heading toward the cooling towers. Residents keep trying to return an unrelated damp woodpigeon that sits on the Station Approach No. 47 bus shelter.
+
+### Aldi Roundabout Heritage Sculpture
+- **Status:** Cleaned (Nov 2026)
+- **Details:** £9,500 stainless-steel textile heritage sculpture required £420 specialist degreasing after six months.
+
+### Dregthorpe Albion & The October Mexborough Incident
+- **Status:** Unexplained reference
+- **Details:** Albion's away minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers "following October's incident at Mexborough."

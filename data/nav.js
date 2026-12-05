@@ -13,6 +13,7 @@
     { href: 'councillors.html', label: 'Councillors', fullLabel: 'Councillors', match: ['councillors.html'] },
     { href: 'minutes.html', label: 'Minutes', fullLabel: 'Council Minutes', match: ['minutes.html'] },
     { href: 'noticeboard.html', label: 'Noticeboard', fullLabel: 'Community Noticeboard', match: ['noticeboard.html'] },
+    { href: 'directory.html', label: 'Traders', fullLabel: 'Local Traders Directory', match: ['directory.html'] },
     {
       href: 'whats-on.html',
       label: "What's On",

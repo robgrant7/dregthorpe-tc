@@ -1,0 +1,14 @@
+# Dregthorpe Town Council — Agent Instructions
+
+This repository is the fictional parish website and worldbuilding project for **Dregthorpe** (North Daleshire).
+
+## Before Writing Any In-Universe Content
+Before drafting or editing news articles, council minutes, community notices, trader adverts, or reviews:
+1. Read `lore/TONE.md` for editorial voice, visual style, and phone-number rules.
+2. Read `lore/THREADS.md` and `lore/TIMELINE.md` to stay consistent with ongoing stories and dates.
+3. Check `db/dregthorpe.db` (or `db/seed.py`) for canonical residents, councillors, occupations, and local businesses rather than inventing conflicting names.
+4. Treat `lore/IDEAS.md` as a **non-canon scratchpad**—do not publish ideas from it unless the user asks.
+
+## Keeping Lore Up to Date
+- Whenever a new recurring motif, unexplained incident, historical date, or notable place detail is added to the site, log a brief entry in `lore/THREADS.md`, `lore/TIMELINE.md`, or `lore/PLACES.md`.
+- Always use **Ofcom-reserved UK drama phone ranges** (`01632 960000`–`01632 960999` for landlines, `07700 900000`–`07700 900999` for mobiles). Never use real UK area codes or mobile prefixes.

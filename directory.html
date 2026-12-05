@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Traders Directory &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Local Traders &amp; Services Directory for Dregthorpe, North Daleshire. Parish trade advertisements reproduced from the quarterly parish booklet.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-print-sans: Arial, Helvetica, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation (overridden/enhanced by data/nav.js) */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      color: #dedad0;
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.25rem;
+    }
+
+    .page-intro-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .page-intro-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--soot);
+    }
+
+    .edition-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-muted);
+      font-weight: 600;
+    }
+
+    .page-intro p {
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--slate-mid);
+    }
+
+    /* Filter Bar */
+    .directory-controls {
+      background-color: var(--parchment);
+      border: 1px solid #d2cab9;
+      border-left: 5px solid var(--oxblood);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .controls-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--slate-muted);
+    }
+
+    .advertise-jump {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .advertise-jump:hover {
+      color: var(--soot);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .filter-btn {
+      background-color: var(--paper);
+      color: var(--slate-dark);
+      border: 1px solid #b5afa2;
+      padding: 0.34rem 0.68rem;
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background-color: #e9e3d5;
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--slate-dark);
+      color: #faf8f3;
+      border-color: var(--soot);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1rem;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #9f998c;
+      padding: 0.42rem 0.65rem;
+      border-radius: 0;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--oxblood);
+      outline-offset: 1px;
+    }
+
+    .results-summary {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-muted);
+    }
+
+    /* Parish Magazine Booklet Sheet (Monochrome Print Feel) */
+    .booklet-sheet {
+      background-color: #f3f3ef;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0);
+      background-size: 10px 10px;
+      border: 1px solid #b8b6ae;
+      box-shadow: 0 1px 5px rgba(27, 26, 24, 0.1);
+      padding: 1.35rem;
+    }
+
+    .booklet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      align-items: stretch;
+    }
+
+    /* Base Parish Print Advert Box */
+    .ad-box {
+      position: relative;
+      background-color: #f9f9f6;
+      border: 1.5px solid #222220;
+      color: #1a1a18;
+      font-family: var(--font-print-sans);
+      overflow: hidden;
+    }
+
+    .ad-box--half {
+      grid-column: 1 / -1;
+    }
+
+    .ad-box--quarter {
+      grid-column: span 1;
+    }
+
+    /* LAYOUT 1: Split Photo (Bardsey Tree Services style — monochrome photo + stark print copy) */
+    .ad-box--split-photo {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .ad-split-copy {
+      padding: 1.05rem 1.15rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid #30302d;
+      background-color: #fafaf7;
+    }
+
+    .ad-split-media {
+      position: relative;
+      background-color: #20201e;
+      min-height: 230px;
+    }
+
+    .ad-split-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .ad-title-heavy {
+      margin: 0;
+      font-family: var(--font-print-sans);
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #161614;
+    }
+
+    .ad-subhead {
+      margin: 0.25rem 0 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #464642;
+    }
+
+    .ad-formerly {
+      margin: 0.22rem 0 0.7rem;
+      font-size: 0.73rem;
+      font-style: italic;
+      color: #55544f;
+    }
+
+    .ad-bullets {
+      margin: 0 0 0.75rem;
+      padding: 0 0 0 1rem;
+      list-style: square;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: #222220;
+    }
+
+    .ad-bullets li {
+      margin-bottom: 0.16rem;
+    }
+
+    .ad-note {
+      margin: 0 0 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #cfcec6;
+      font-size: 0.77rem;
+      line-height: 1.44;
+      color: #2e2e2b;
+    }
+
+    .ad-contact-bar {
+      background-color: #343431;
+      color: #f6f6f2;
+      padding: 0.42rem 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.2rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .ad-contact-bar span:last-child {
+      font-weight: 400;
+      font-size: 0.73rem;
+      color: #e2e2dc;
+    }
+
+    .ad-smallprint {
+      margin: 0.45rem 0 0;
+      font-size: 0.65rem;
+      line-height: 1.35;
+      color: #62615c;
+    }
+
+    /* LAYOUT 2: Dark Header Bar (Spofforth Lawns / WT Hall Builders style) */
+    .ad-box--dark-header {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ad-dark-band {
+      background-color: #3b3b38;
+      color: #f8f8f5;
+      padding: 0.75rem 0.9rem;
+      text-align: center;
+    }
+
+    .ad-dark-band h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .ad-dark-band .ad-dark-phone {
+      margin: 0.3rem 0 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .ad-dark-body {
+      padding: 0.85rem 0.95rem 0.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1 1 auto;
+    }
+
+    /* LAYOUT 3: Washed Background Photo (H.C. Townsend & Son Funeral Directors style) */
+    .ad-box--washed-bg {
+      padding: 1.15rem 1.25rem;
+      text-align: center;
+      background-color: #e6e7e4;
+    }
+
+    .ad-washed-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .ad-washed-inner {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-serif);
+    }
+
+    .ad-washed-inner h3 {
+      margin: 0;
+      font-size: 1.26rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* LAYOUT 4: Plain Box (Nick Card Equity Release style) */
+    .ad-box--plain-box {
+      padding: 0.9rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ad-box--plain-box h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    /* LAYOUT 5: Amateur / DIY Word-97 Parish Box */
+    .ad-box--amateur {
+      background-color: #ffffff;
+      border: 4px double #181816;
+      padding: 0.85rem 0.95rem 0.8rem;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #141412;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ad-amateur-head {
+      text-align: center;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.55rem;
+      border-bottom: 2px solid #181816;
+    }
+
+    .ad-amateur-head h3 {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+    }
+
+    .ad-amateur-sub {
+      margin: 0.22rem 0 0;
+      font-family: var(--font-print-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .ad-amateur-strap {
+      margin: 0.18rem 0 0;
+      font-size: 0.78rem;
+      font-style: italic;
+    }
+
+    .ad-amateur-list {
+      margin: 0 0 0.6rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.84rem;
+      line-height: 1.42;
+    }
+
+    .ad-amateur-list li::before {
+      content: "* ";
+      font-weight: 700;
+    }
+
+    .ad-amateur-note {
+      margin: 0 0 0.6rem;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      text-align: center;
+    }
+
+    .ad-amateur-phone {
+      margin: 0;
+      padding: 0.3rem 0.4rem;
+      border: 1px solid #181816;
+      text-align: center;
+      font-family: var(--font-print-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: #f2f2ee;
+    }
+
+    .ad-amateur-foot {
+      margin: 0.38rem 0 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #3a3a36;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 1.45rem 1.25rem;
+      background-color: #fafaf7;
+      border: 1px dashed #8a8880;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #4f4e49;
+    }
+
+    .empty-state p {
+      margin: 0;
+    }
+
+    /* List a Business Section */
+    .advertise-section {
+      margin-top: 2.25rem;
+      padding: 1.4rem 1.5rem 1.55rem;
+      background-color: #f0ece2;
+      border: 1px solid #b5afa2;
+      border-top: 4px solid var(--slate-dark);
+    }
+
+    .advertise-section h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--soot);
+    }
+
+    .advertise-intro {
+      margin: 0 0 1.1rem;
+      font-size: 0.87rem;
+      color: var(--slate-mid);
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .form-field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-dark);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #9f998c;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0;
+    }
+
+    .form-field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--oxblood);
+      outline-offset: 1px;
+    }
+
+    .submit-btn {
+      justify-self: start;
+      background-color: var(--slate-dark);
+      color: #faf8f3;
+      border: 1px solid var(--soot);
+      padding: 0.54rem 1.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--oxblood);
+      border-color: var(--oxblood-dark);
+    }
+
+    .booking-response {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background-color: #f6eedc;
+      border: 1px solid #b59e6a;
+      border-left: 5px solid var(--oxblood);
+      color: #2b2118;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .booking-response.is-visible {
+      display: block;
+    }
+
+    .booking-ref {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--oxblood-dark);
+    }
+
+    /* Sponsor Section placeholder (populated by data/sponsor.js) */
+    .sponsor-section {
+      padding: 1.5rem 2.25rem 2rem;
+      background-color: #ebe6da;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 680px) {
+      .masthead,
+      .main-content,
+      .sponsor-section,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .booklet-sheet {
+        padding: 0.9rem;
+      }
+
+      .booklet-grid,
+      .ad-box--split-photo,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .ad-split-copy {
+        border-right: none;
+        border-bottom: 1px solid #30302d;
+      }
+
+      .ad-split-media {
+        min-height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="councillors.html">Councillors</a></li>
+        <li><a href="minutes.html">Minutes</a></li>
+        <li><a href="noticeboard.html">Noticeboard</a></li>
+        <li><a href="directory.html" aria-current="page">Traders</a></li>
+        <li><a href="whats-on.html">What's On</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+
+      <div class="page-intro">
+        <div class="page-intro-header">
+          <h2>Local Traders Directory</h2>
+          <span class="edition-stamp" id="directory-edition">Winter 2026&ndash;27</span>
+        </div>
+        <p>Trade advertisements reproduced from the back pages of the Dregthorpe Parish Booklet. The Council accepts paid space from local businesses and tradespeople; inclusion does not imply endorsement or recommendation.</p>
+      </div>
+
+      <section class="directory-controls" aria-label="Filter local traders">
+        <div class="controls-top">
+          <span class="controls-label">Filter by trade type</span>
+          <a class="advertise-jump" href="#list-business">Place a trade advert &rarr;</a>
+        </div>
+        <div class="filter-pills" id="category-pills" role="group" aria-label="Trade categories"></div>
+        <div class="search-row">
+          <input type="search" id="trader-search" class="search-input" placeholder="Search by business name, street, or trade..." aria-label="Search local traders">
+          <span class="results-summary" id="results-summary"></span>
+        </div>
+      </section>
+
+      <div class="booklet-sheet">
+        <div class="booklet-grid" id="directory-root"></div>
+      </div>
+
+      <!-- Place a Trade Advert -->
+      <section class="advertise-section" id="list-business" aria-labelledby="advertise-heading">
+        <h3 id="advertise-heading">Place a Trade Advertisement</h3>
+        <p class="advertise-intro">Quarter-page (&pound;12/quarter) and half-page (&pound;22/quarter) trade boxes are available to businesses and tradespeople operating in Dregthorpe. Copy is printed as supplied.</p>
+
+        <form class="booking-form" id="booking-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="biz-name">Business / Trading Name</label>
+              <input type="text" id="biz-name" name="bizName" placeholder="e.g. D. Booth Plumbing & Heating" required>
+            </div>
+            <div class="form-field">
+              <label for="biz-category">Trade Type</label>
+              <select id="biz-category" name="bizCategory"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="biz-size">Box Size</label>
+              <select id="biz-size" name="bizSize">
+                <option value="Half-Page (£22/qtr)">Half-Page Box (&pound;22 / quarter)</option>
+                <option value="Quarter-Page (£12/qtr)" selected>Quarter-Page Box (&pound;12 / quarter)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="biz-phone">Telephone &amp; Address</label>
+              <input type="text" id="biz-phone" name="bizPhone" placeholder="Landline or mobile and trading address" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="biz-copy">Advert Wording</label>
+            <textarea id="biz-copy" name="bizCopy" placeholder="Services offered, areas covered, hours..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Request Booklet Space</button>
+        </form>
+
+        <div class="booking-response" id="booking-response" role="status" aria-live="polite"></div>
+      </section>
+
+    </main>
+
+    <!-- Official Site Sponsor Advertisement (rendered by data/sponsor.js) -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement"></section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/traders.js"></script>
+  <script>
+    (function () {
+      var data = window.DREGTHORPE_TRADERS || { edition: '', categories: [], businesses: [] };
+      var businesses = Array.isArray(data.businesses) ? data.businesses : [];
+      var categories = Array.isArray(data.categories) ? data.categories : [];
+      var categoryMap = {};
+      categories.forEach(function (cat) {
+        categoryMap[cat.id] = cat.label;
+      });
+
+      var editionEl = document.getElementById('directory-edition');
+      var pillsEl = document.getElementById('category-pills');
+      var searchEl = document.getElementById('trader-search');
+      var summaryEl = document.getElementById('results-summary');
+      var rootEl = document.getElementById('directory-root');
+      var bizCategorySelect = document.getElementById('biz-category');
+
+      var activeCategory = 'all';
+      var searchQuery = '';
+
+      if (data.edition && editionEl) {
+        editionEl.textContent = data.edition;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      if (bizCategorySelect && categories.length) {
+        bizCategorySelect.innerHTML = categories.map(function (cat) {
+          return '<option value="' + escapeHtml(cat.id) + '">' + escapeHtml(cat.label) + '</option>';
+        }).join('');
+      }
+
+      function renderPills() {
+        if (!pillsEl) return;
+        var counts = { all: businesses.length };
+        businesses.forEach(function (b) {
+          counts[b.category] = (counts[b.category] || 0) + 1;
+        });
+
+        var items = [{ id: 'all', label: 'All Trades' }].concat(categories);
+        pillsEl.innerHTML = items.map(function (cat) {
+          var isActive = cat.id === activeCategory;
+          var count = counts[cat.id] || 0;
+          return (
+            '<button type="button" class="filter-btn' + (isActive ? ' is-active' : '') + '" data-cat="' + escapeHtml(cat.id) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+              escapeHtml(cat.label) + ' (' + count + ')' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function matchesFilters(item) {
+        if (activeCategory !== 'all' && item.category !== activeCategory) {
+          return false;
+        }
+        if (!searchQuery) return true;
+        var haystack = [
+          item.name,
+          item.subhead,
+          item.formerly,
+          (item.bullets || []).join(' '),
+          item.note,
+          item.address,
+          item.phone,
+          item.smallprint,
+          categoryMap[item.category] || ''
+        ].join(' ').toLowerCase();
+        return haystack.indexOf(searchQuery) !== -1;
+      }
+
+      function renderBullets(bullets) {
+        if (!Array.isArray(bullets) || !bullets.length) return '';
+        return '<ul class="ad-bullets">' + bullets.map(function (b) {
+          return '<li>' + escapeHtml(b) + '</li>';
+        }).join('') + '</ul>';
+      }
+
+      function renderAd(item) {
+        var sizeClass = item.size === 'quarter' ? 'ad-box--quarter' : 'ad-box--half';
+        var layout = item.layout || (item.image ? 'split-photo' : 'plain-box');
+
+        if (layout === 'split-photo') {
+          return (
+            '<article class="ad-box ' + sizeClass + ' ad-box--split-photo" id="' + escapeHtml(item.id) + '">' +
+              '<div class="ad-split-copy">' +
+                '<div>' +
+                  '<h3 class="ad-title-heavy">' + escapeHtml(item.name) + '</h3>' +
+                  (item.subhead ? '<p class="ad-subhead">' + escapeHtml(item.subhead) + '</p>' : '') +
+                  (item.formerly ? '<p class="ad-formerly">' + escapeHtml(item.formerly) + '</p>' : '') +
+                  renderBullets(item.bullets) +
+                  (item.note ? '<p class="ad-note">' + escapeHtml(item.note) + '</p>' : '') +
+                '</div>' +
+                '<div>' +
+                  '<div class="ad-contact-bar">' +
+                    '<span>Tel: ' + escapeHtml(item.phone) + '</span>' +
+                    '<span>' + escapeHtml(item.address) + '</span>' +
+                  '</div>' +
+                  (item.smallprint ? '<p class="ad-smallprint">' + escapeHtml(item.smallprint) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="ad-split-media">' +
+                '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.name) + '">' +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        if (layout === 'dark-header') {
+          return (
+            '<article class="ad-box ' + sizeClass + ' ad-box--dark-header" id="' + escapeHtml(item.id) + '">' +
+              '<div class="ad-dark-band">' +
+                '<h3>' + escapeHtml(item.name) + '</h3>' +
+                (item.phone ? '<p class="ad-dark-phone">Tel: ' + escapeHtml(item.phone) + '</p>' : '') +
+              '</div>' +
+              '<div class="ad-dark-body">' +
+                '<div>' +
+                  (item.subhead ? '<p class="ad-subhead">' + escapeHtml(item.subhead) + '</p>' : '') +
+                  (item.note ? '<p class="ad-note" style="border-top:none;padding-top:0.3rem;">' + escapeHtml(item.note) + '</p>' : '') +
+                  (item.formerly ? '<p class="ad-formerly">' + escapeHtml(item.formerly) + '</p>' : '') +
+                '</div>' +
+                '<div>' +
+                  (item.address ? '<p class="ad-smallprint" style="color:#222;font-weight:700;">' + escapeHtml(item.address) + '</p>' : '') +
+                  (item.smallprint ? '<p class="ad-smallprint">' + escapeHtml(item.smallprint) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        if (layout === 'washed-bg') {
+          return (
+            '<article class="ad-box ' + sizeClass + ' ad-box--washed-bg" id="' + escapeHtml(item.id) + '">' +
+              (item.image ? '<img class="ad-washed-img" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.name) + '">' : '') +
+              '<div class="ad-washed-inner">' +
+                '<h3>' + escapeHtml(item.name) + '</h3>' +
+                (item.formerly ? '<p class="ad-formerly">' + escapeHtml(item.formerly) + '</p>' : '') +
+                (item.subhead ? '<p class="ad-subhead">' + escapeHtml(item.subhead) + '</p>' : '') +
+                (item.note ? '<p class="ad-note" style="border-top:none;">' + escapeHtml(item.note) + '</p>' : '') +
+                renderBullets(item.bullets) +
+                '<p style="margin:0.5rem 0 0;font-size:0.82rem;font-weight:700;">Tel: ' + escapeHtml(item.phone) + (item.address ? ' &middot; ' + escapeHtml(item.address) : '') + '</p>' +
+                (item.smallprint ? '<p class="ad-smallprint">' + escapeHtml(item.smallprint) + '</p>' : '') +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        if (layout === 'amateur') {
+          var amateurList = Array.isArray(item.bullets) && item.bullets.length
+            ? '<ul class="ad-amateur-list">' + item.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>'
+            : '';
+          return (
+            '<article class="ad-box ' + sizeClass + ' ad-box--amateur" id="' + escapeHtml(item.id) + '">' +
+              '<div>' +
+                '<div class="ad-amateur-head">' +
+                  '<h3>' + escapeHtml(item.name) + '</h3>' +
+                  (item.subhead ? '<p class="ad-amateur-sub">' + escapeHtml(item.subhead) + '</p>' : '') +
+                  (item.formerly ? '<p class="ad-amateur-strap">' + escapeHtml(item.formerly) + '</p>' : '') +
+                '</div>' +
+                amateurList +
+                (item.note ? '<p class="ad-amateur-note">' + escapeHtml(item.note) + '</p>' : '') +
+              '</div>' +
+              '<div>' +
+                '<p class="ad-amateur-phone">TEL: ' + escapeHtml(item.phone) + '</p>' +
+                (item.smallprint ? '<p class="ad-amateur-foot">' + escapeHtml(item.smallprint) + '</p>' : '') +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        return (
+          '<article class="ad-box ' + sizeClass + ' ad-box--plain-box" id="' + escapeHtml(item.id) + '">' +
+            '<div>' +
+              '<h3>' + escapeHtml(item.name) + '</h3>' +
+              (item.subhead ? '<p class="ad-subhead">' + escapeHtml(item.subhead) + '</p>' : '') +
+              (item.note ? '<p class="ad-note" style="border-top:none;">' + escapeHtml(item.note) + '</p>' : '') +
+              (item.formerly ? '<p class="ad-formerly">' + escapeHtml(item.formerly) + '</p>' : '') +
+            '</div>' +
+            '<div>' +
+              '<p style="margin:0.4rem 0 0;font-size:0.88rem;font-weight:700;">' + escapeHtml(item.phone) + '</p>' +
+              (item.address ? '<p class="ad-smallprint" style="color:#333;">' + escapeHtml(item.address) + '</p>' : '') +
+              (item.smallprint ? '<p class="ad-smallprint">' + escapeHtml(item.smallprint) + '</p>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderDirectory() {
+        var filtered = businesses.filter(matchesFilters);
+        if (summaryEl) {
+          summaryEl.textContent = filtered.length === 1
+            ? '1 advert'
+            : filtered.length + ' of ' + businesses.length + ' adverts';
+        }
+
+        if (!rootEl) return;
+        if (!filtered.length) {
+          var emptyMsg = activeCategory !== 'all' && !searchQuery
+            ? 'No trade adverts currently printed under ' + escapeHtml(categoryMap[activeCategory] || activeCategory) + '.'
+            : 'No trade adverts match that search.';
+          rootEl.innerHTML = '<div class="empty-state"><p>' + emptyMsg + '</p></div>';
+          return;
+        }
+
+        rootEl.innerHTML = filtered.map(renderAd).join('');
+      }
+
+      if (pillsEl) {
+        pillsEl.addEventListener('click', function (event) {
+          var btn = event.target.closest('button[data-cat]');
+          if (!btn) return;
+          activeCategory = btn.getAttribute('data-cat') || 'all';
+          renderPills();
+          renderDirectory();
+        });
+      }
+
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          searchQuery = (searchEl.value || '').trim().toLowerCase();
+          renderDirectory();
+        });
+      }
+
+      renderPills();
+      renderDirectory();
+
+      var bookingForm = document.getElementById('booking-form');
+      var bookingResponse = document.getElementById('booking-response');
+      if (bookingForm && bookingResponse) {
+        bookingForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var bizName = (document.getElementById('biz-name').value || '').trim();
+          var bizSize = document.getElementById('biz-size').value || 'Quarter-Page';
+          var refNum = 'PB/26/' + String(Math.floor(100 + Math.random() * 899));
+          bookingResponse.innerHTML =
+            '<span class="booking-ref">Ref ' + escapeHtml(refNum) + ':</span> ' +
+            'Space request logged for <strong>' + escapeHtml(bizName) + '</strong> (' + escapeHtml(bizSize) + '). ' +
+            'Cheques payable to Dregthorpe Town Council; printed copy or photographs should be left at the Town Hall Annexe before the 18th of the month.';
+          bookingResponse.classList.add('is-visible');
+          bookingResponse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+
+  <script src="data/nav.js"></script>
+  <script src="data/sponsor.js"></script>
+</body>
+</html>
