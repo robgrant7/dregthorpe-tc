@@ -231,3 +231,24 @@ CREATE TABLE IF NOT EXISTS vital_events (
 
 CREATE INDEX IF NOT EXISTS idx_vital_events_month ON vital_events (event_month);
 CREATE INDEX IF NOT EXISTS idx_vital_events_type ON vital_events (event_type);
+
+-- 10. Monthly Housing Turnover (Vacancies, Re-occupations & HMO Applications)
+CREATE TABLE IF NOT EXISTS housing_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_month TEXT NOT NULL CHECK (
+        event_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    building_id INTEGER NOT NULL REFERENCES buildings (id) ON DELETE CASCADE,
+    event_type TEXT NOT NULL CHECK (
+        event_type IN ('vacated', 'reoccupied', 'hmo_applied')
+    ),
+    household_id INTEGER,
+    available_from_month TEXT CHECK (
+        available_from_month IS NULL OR available_from_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    summary TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_housing_events_month ON housing_events (event_month);
+CREATE INDEX IF NOT EXISTS idx_housing_events_bldg ON housing_events (building_id);

@@ -135,6 +135,28 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
     )
     conn.execute("CREATE INDEX IF NOT EXISTS idx_vital_events_month ON vital_events (event_month)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_vital_events_type ON vital_events (event_type)")
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS housing_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            event_month TEXT NOT NULL CHECK (
+                event_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+            ),
+            building_id INTEGER NOT NULL REFERENCES buildings (id) ON DELETE CASCADE,
+            event_type TEXT NOT NULL CHECK (
+                event_type IN ('vacated', 'reoccupied', 'hmo_applied')
+            ),
+            household_id INTEGER,
+            available_from_month TEXT CHECK (
+                available_from_month IS NULL OR available_from_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+            ),
+            summary TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+        )
+        """
+    )
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_housing_events_month ON housing_events (event_month)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_housing_events_bldg ON housing_events (building_id)")
 
 
 def parse_month(month_str: str) -> tuple[int, int]:
@@ -556,6 +578,269 @@ def simulate_births(
     return events, seq
 
 
+def add_months(ym: str, delta: int) -> str:
+    y, m = parse_month(ym)
+    total = (y * 12 + (m - 1)) + delta
+    ny, nm = divmod(total, 12)
+    return f"{ny:04d}-{nm + 1:02d}"
+
+
+NEWCOMER_ORIGINS = [
+    "Moved from Barnsley",
+    "Moved from Wakefield",
+    "Moved from Doncaster",
+    "Moved from Rotherham",
+    "Moved from Sheffield",
+    "Moved from Leeds",
+]
+
+NEWCOMER_OCCUPATIONS = [
+    "Warehouse Operative",
+    "Teaching Assistant",
+    "NHS Staff Nurse",
+    "Delivery Van Driver",
+    "Care Worker",
+    "Retail Shop Assistant",
+    "Council Admin Officer",
+    "Electrician",
+    "Plumber",
+    "Call Centre Advisor",
+]
+
+NEWCOMER_SURNAMES = [
+    "Barker", "Booth", "Chadwick", "Cooper", "Dixon", "Ellis", "Fletcher",
+    "Greenwood", "Harrison", "Jackson", "Lister", "Marsden", "Mellor",
+    "Mitchell", "Pearson", "Rhodes", "Richardson", "Robinson", "Shaw",
+    "Slater", "Taylor", "Thompson", "Turner", "Walker", "Watson", "Wilson",
+]
+
+
+def simulate_housing_turnover(
+    conn: sqlite3.Connection,
+    rng: random.Random,
+    month_str: str,
+) -> list[dict[str, Any]]:
+    """
+    1. Record vacancies for any building whose last living occupant died this month
+       (setting a 2-4 month probate/clearance gap before re-occupation).
+    2. Re-occupy any previously vacated buildings whose probate gap has elapsed:
+       - 65% newcomer household from nearby Yorkshire towns
+       - 25% local adult child moving out of parents' home
+       - 10% Pennine Properties HMO conversion planning application
+    """
+    has_buildings = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='buildings'"
+    ).fetchone()
+    if not has_buildings:
+        return []
+
+    events: list[dict[str, Any]] = []
+    year, month = parse_month(month_str)
+
+    # Step A: Check buildings of residents who died this month
+    death_bldgs = conn.execute(
+        """
+        SELECT DISTINCT p.building_id, b.full_address
+        FROM vital_events v
+        JOIN people p ON p.id = v.person_id
+        JOIN buildings b ON b.id = p.building_id
+        WHERE v.event_month = ? AND v.event_type = 'death' AND p.building_id IS NOT NULL
+        """,
+        (month_str,),
+    ).fetchall()
+
+    for bid, addr in death_bldgs:
+        alive_left = conn.execute(
+            "SELECT COUNT(*) FROM people WHERE building_id = ? AND status = 'alive'",
+            (bid,),
+        ).fetchone()[0]
+        if alive_left == 0:
+            avail = add_months(month_str, rng.randint(2, 4))
+            summary = f"{addr or f'Building #{bid}'} vacated following bereavement; probate/clearance period until {avail}."
+            conn.execute(
+                """
+                INSERT INTO housing_events (event_month, building_id, event_type, available_from_month, summary)
+                VALUES (?, ?, 'vacated', ?, ?)
+                """,
+                (month_str, bid, avail, summary),
+            )
+            events.append({"type": "vacated", "summary": summary})
+
+    # Step B: Process vacant buildings ready for re-occupation this month
+    ready = conn.execute(
+        """
+        SELECT h.building_id, b.full_address, b.easting, b.northing
+        FROM housing_events h
+        JOIN buildings b ON b.id = h.building_id
+        WHERE h.event_type = 'vacated'
+          AND h.available_from_month <= ?
+          AND NOT EXISTS (
+              SELECT 1 FROM housing_events h2
+              WHERE h2.building_id = h.building_id
+                AND h2.id > h.id
+                AND h2.event_type IN ('reoccupied', 'hmo_applied')
+          )
+        ORDER BY h.id
+        """,
+        (month_str,),
+    ).fetchall()
+
+    max_hh = conn.execute("SELECT COALESCE(MAX(household_id), 0) FROM people").fetchone()[0]
+
+    for bid, addr, easting, northing in ready:
+        still_empty = conn.execute(
+            "SELECT COUNT(*) FROM people WHERE building_id = ? AND status = 'alive'",
+            (bid,),
+        ).fetchone()[0] == 0
+        if not still_empty:
+            continue
+
+        roll = rng.random()
+
+        # 10% chance: HMO conversion planning application
+        if roll < 0.10:
+            has_plan = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='planning_applications'"
+            ).fetchone()
+            yy = str(year)[2:]
+            plan_ref = f"{yy}/{rng.randint(220, 899)}/HMO"
+            if has_plan:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO planning_applications (
+                        ref, building_id, address, proposal, status, decision_note, easting, northing
+                    ) VALUES (?, ?, ?, ?, 'Pending', ?, ?, ?)
+                    """,
+                    (
+                        plan_ref,
+                        bid,
+                        addr or f"Building #{bid}, Dregthorpe",
+                        "Change of use of vacant dwelling to 5-bed House in Multiple Occupation (HMO).",
+                        "Submitted via Pennine Properties; awaiting Planning & Highways Committee.",
+                        easting,
+                        northing,
+                    ),
+                )
+            summary = f"HMO planning application ({plan_ref}) lodged for vacant property at {addr}."
+            conn.execute(
+                """
+                INSERT INTO housing_events (event_month, building_id, event_type, summary)
+                VALUES (?, ?, 'hmo_applied', ?)
+                """,
+                (month_str, bid, summary),
+            )
+            events.append({"type": "hmo_applied", "summary": summary})
+            continue
+
+        # 25% chance: Local adult child moves out of parents' house
+        if roll < 0.35:
+            mover = conn.execute(
+                """
+                SELECT p.id, p.first_name, p.last_name
+                FROM people p
+                JOIN relationships r ON r.person_b_id = p.id AND r.relationship_type = 'parent'
+                JOIN people parent ON parent.id = r.person_a_id AND parent.household_id = p.household_id
+                WHERE p.status = 'alive'
+                  AND p.economic_status = 'employed'
+                  AND p.notoriety_score < 60
+                  AND p.date_of_birth BETWEEN ? AND ?
+                ORDER BY p.id
+                LIMIT 25
+                """,
+                (f"{year - 32}-01-01", f"{year - 21}-12-31"),
+            ).fetchall()
+            if mover:
+                pid, fn, ln = rng.choice(mover)
+                max_hh += 1
+                conn.execute(
+                    "UPDATE people SET household_id = ?, building_id = ? WHERE id = ?",
+                    (max_hh, bid, pid),
+                )
+                summary = f"Local resident {fn} {ln} moved into {addr} (new household #{max_hh})."
+                conn.execute(
+                    """
+                    INSERT INTO housing_events (event_month, building_id, event_type, household_id, summary)
+                    VALUES (?, ?, 'reoccupied', ?, ?)
+                    """,
+                    (month_str, bid, max_hh, summary),
+                )
+                events.append({"type": "reoccupied", "summary": summary})
+                continue
+
+        # Default (65%): New household moves in from a nearby Yorkshire town
+        max_hh += 1
+        origin = rng.choice(NEWCOMER_ORIGINS)
+        surname = rng.choice(NEWCOMER_SURNAMES)
+        is_couple = rng.random() < 0.72
+        eth = "White British"
+        a1_gender = rng.choice(["male", "female"])
+        a1_age = rng.randint(25, 44)
+        a1_dob = f"{year - a1_age:04d}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}"
+        a1_first = rng.choice(BOY_NAMES if a1_gender == "male" else GIRL_NAMES)
+        a1_occ = rng.choice(NEWCOMER_OCCUPATIONS)
+
+        cur1 = conn.execute(
+            """
+            INSERT INTO people (
+                first_name, last_name, date_of_birth, gender, ethnicity, origin,
+                household_id, building_id, employer_id, occupation,
+                economic_status, civic_role, personality_traits, bio, notoriety_score, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, 'employed', NULL, '[]', ?, 0, 'alive')
+            """,
+            (
+                a1_first, surname, a1_dob, a1_gender, eth, origin,
+                max_hh, bid, a1_occ,
+                f"Moved to {addr} in {MONTH_NAMES[month]} {year}.",
+            ),
+        )
+        p1_id = cur1.lastrowid
+        names_list = [a1_first]
+
+        if is_couple:
+            a2_gender = "female" if a1_gender == "male" else "male"
+            a2_age = max(23, a1_age + rng.randint(-3, 3))
+            a2_dob = f"{year - a2_age:04d}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}"
+            a2_first = rng.choice(BOY_NAMES if a2_gender == "male" else GIRL_NAMES)
+            a2_occ = rng.choice(NEWCOMER_OCCUPATIONS)
+            cur2 = conn.execute(
+                """
+                INSERT INTO people (
+                    first_name, last_name, date_of_birth, gender, ethnicity, origin,
+                    household_id, building_id, employer_id, occupation,
+                    economic_status, civic_role, personality_traits, bio, notoriety_score, status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, 'employed', NULL, '[]', ?, 0, 'alive')
+                """,
+                (
+                    a2_first, surname, a2_dob, a2_gender, eth, origin,
+                    max_hh, bid, a2_occ,
+                    f"Moved to {addr} in {MONTH_NAMES[month]} {year}.",
+                ),
+            )
+            p2_id = cur2.lastrowid
+            conn.execute(
+                """
+                INSERT INTO relationships (
+                    person_a_id, person_b_id, relationship_type, category, strength, notes, started_at
+                ) VALUES (?, ?, 'spouse', 'family', 85, 'New household arrival', ?)
+                """,
+                (p1_id, p2_id, f"{month_str}-01"),
+            )
+            names_list.append(a2_first)
+
+        who = " & ".join(names_list) + f" {surname}"
+        summary = f"Newcomers {who} ({origin}) moved into {addr}."
+        conn.execute(
+            """
+            INSERT INTO housing_events (event_month, building_id, event_type, household_id, summary)
+            VALUES (?, ?, 'reoccupied', ?, ?)
+            """,
+            (month_str, bid, max_hh, summary),
+        )
+        events.append({"type": "reoccupied", "summary": summary})
+
+    return events
+
+
 def cmd_simulate(args: argparse.Namespace) -> None:
     year, month = parse_month(args.month)
     conn = sqlite3.connect(DB_PATH)
@@ -581,6 +866,7 @@ def cmd_simulate(args: argparse.Namespace) -> None:
                 elif etype == "birth":
                     conn.execute("DELETE FROM people WHERE id = ?", (pid,))
             conn.execute("DELETE FROM vital_events WHERE event_month = ?", (args.month,))
+            conn.execute("DELETE FROM housing_events WHERE event_month = ?", (args.month,))
 
         seed = args.seed if args.seed is not None else int(f"{year}{month:02d}17")
         rng = random.Random(seed)
@@ -589,11 +875,14 @@ def cmd_simulate(args: argparse.Namespace) -> None:
 
         births, seq = simulate_births(conn, rng, args.month, args.births, seq)
         deaths, seq = simulate_deaths(conn, rng, args.month, args.deaths, seq)
+        housing = simulate_housing_turnover(conn, rng, args.month)
         conn.commit()
 
-        print(f"Simulated {args.month}: {len(births)} birth(s), {len(deaths)} death(s).")
+        print(f"Simulated {args.month}: {len(births)} birth(s), {len(deaths)} death(s), {len(housing)} housing event(s).")
         for ev in births + deaths:
             print(f"  [{ev['ref']}] {ev['title']}")
+        for hev in housing:
+            print(f"  [HOUSING:{hev['type']}] {hev['summary']}")
     finally:
         conn.close()
 
@@ -695,6 +984,27 @@ def cmd_sync_noticeboard(args: argparse.Namespace) -> None:
 
         NOTICEBOARD_JS_PATH.write_text(updated, encoding="utf-8")
         print(f"Synced {len(notices)} Births & Deaths notices ({target_month}) to data/noticeboard.js.")
+
+        # Also export live parish population stats for index.html
+        living = conn.execute("SELECT COUNT(*) FROM people WHERE status = 'alive'").fetchone()[0]
+        households = conn.execute(
+            "SELECT COUNT(DISTINCT household_id) FROM people WHERE status = 'alive' AND household_id IS NOT NULL"
+        ).fetchone()[0]
+        has_bldg = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='buildings'").fetchone()
+        bldg_cnt = conn.execute("SELECT COUNT(*) FROM buildings").fetchone()[0] if has_bldg else 0
+        stats_payload = {
+            "livingResidents": living,
+            "households": households,
+            "buildings": bldg_cnt,
+            "updatedMonth": target_month,
+        }
+        stats_path = ROOT / "data" / "stats.js"
+        stats_path.write_text(
+            "/* Auto-generated from db/dregthorpe.db via db/vitals.py */\n"
+            "window.DREGTHORPE_STATS = " + json.dumps(stats_payload) + ";\n",
+            encoding="utf-8",
+        )
+        print(f"Exported live parish stats ({living} living residents, {households} households) to data/stats.js.")
     finally:
         conn.close()
 
@@ -718,6 +1028,23 @@ def cmd_list(args: argparse.Namespace) -> None:
         conn.close()
 
 
+def cmd_housing(args: argparse.Namespace) -> None:
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        ensure_schema(conn)
+        rows = conn.execute(
+            "SELECT event_month, event_type, available_from_month, summary FROM housing_events ORDER BY event_month DESC, id"
+        ).fetchall()
+        if not rows:
+            print("No housing turnover events recorded yet.")
+            return
+        for em, et, avail, summary in rows:
+            avail_s = f" (avail {avail})" if avail else ""
+            print(f"{em} | {et:11s}{avail_s} | {summary}")
+    finally:
+        conn.close()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Dregthorpe monthly births & deaths simulator")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -737,6 +1064,9 @@ def main() -> None:
     p_list = sub.add_parser("list", help="List recorded vital events")
     p_list.add_argument("--month", default=None, help="Filter by month (YYYY-MM)")
     p_list.set_defaults(func=cmd_list)
+
+    p_house = sub.add_parser("housing", help="List recorded housing vacancies & re-occupations")
+    p_house.set_defaults(func=cmd_housing)
 
     args = parser.parse_args()
     args.func(args)

@@ -154,7 +154,7 @@ window.DREGTHORPE_NEWS = [
         },
         {
           "day": "Fri 4 Dec",
-          "condition": "Bright intervals, early frost",
+          "condition": "Very dull, early frost",
           "high_c": 5,
           "low_c": -1,
           "wind": "NW 8 mph"

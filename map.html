@@ -746,6 +746,43 @@
         });
       });
 
+      // Colloquial / parish-record street aliases mapped onto canonical GIS locations
+      var LORE_ALIASES = [
+        { label: 'Calder Way Trading Estate', sub: 'Industrial Estate (off A6716 Ironworks Rd)', roadHint: 'Ironworks Road', fallback: [0.58, 0.34] },
+        { label: 'Slag Heap Lane', sub: 'North Ward (near Slag Close / Spoil View)', roadHint: 'Slag Close', fallback: [0.44, 0.76] },
+        { label: 'Winding House Row', sub: 'North Ward (near Winding Road)', roadHint: 'Winding Road', fallback: [0.41, 0.72] },
+        { label: 'Inkwell Terrace', sub: 'North Ward Terraces', roadHint: 'Grit Terrace', fallback: [0.46, 0.74] },
+        { label: 'Market Place', sub: 'Town Centre (High Street / Market Street)', roadHint: 'Market Street', fallback: [0.48, 0.46] },
+        { label: 'Station Approach', sub: 'Transport Corridor (Station Road / Station Street)', roadHint: 'Station Road', fallback: [0.51, 0.44] },
+        { label: 'Bank End Road', sub: 'Canal Side (near Wharf Street / Weir Way)', roadHint: 'Wharf Street', fallback: [0.36, 0.42] },
+        { label: 'Low Moor Road', sub: 'Low Moor & Cut Side (near Barrow Road)', roadHint: 'Barrow Road', fallback: [0.32, 0.50] },
+        { label: 'Pithead View', sub: 'Pithead & Central (near Pitman Road)', roadHint: 'Pitman Road', fallback: [0.49, 0.54] },
+        { label: 'Abattoir Lane', sub: 'Old Weighbridge Annexe (Mince Museum)', roadHint: 'Cinder Lane', fallback: [0.54, 0.40] }
+      ];
+
+      LORE_ALIASES.forEach(function (al) {
+        var matchRoad = M.roads.find(function (r) {
+          return r.n && r.n.toLowerCase() === al.roadHint.toLowerCase();
+        });
+        var ax, ay;
+        if (matchRoad && matchRoad.p && matchRoad.p.length >= 2) {
+          var mid = Math.floor(matchRoad.p.length / 4) * 2;
+          ax = matchRoad.p[mid];
+          ay = matchRoad.p[mid + 1];
+        } else {
+          ax = Math.round(W * al.fallback[0]);
+          ay = Math.round(H * al.fallback[1]);
+        }
+        searchIndex.push({
+          label: al.label,
+          sub: al.sub,
+          type: 'road',
+          x: ax,
+          y: ay,
+          meta: matchRoad || { n: al.label, r: '' }
+        });
+      });
+
       // Precompute label anchors for major A & B roads
       var roadLabels = [];
       var labelledNum = {};
@@ -1338,6 +1375,21 @@
 
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
+
+      // Support ?q=<query> deep links (e.g. map.html?q=Slack+Hill or map.html?q=DG2+3EA)
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        var qParam = (params.get('q') || '').trim().toLowerCase();
+        if (qParam) {
+          var hit = searchIndex.find(function (it) {
+            return it.label.toLowerCase().indexOf(qParam) !== -1;
+          });
+          if (hit) {
+            searchInput.value = hit.label;
+            focusItem(hit);
+          }
+        }
+      } catch (e) {}
     })();
   </script>
 

@@ -746,8 +746,8 @@
 
         <div class="parish-stats" aria-label="Parish overview figures">
           <div class="stat-tile">
-            <span class="stat-value">3,000</span>
-            <span class="stat-label">Parish Residents</span>
+            <span class="stat-value" id="stat-residents">2,999</span>
+            <span class="stat-label" id="stat-residents-label">Parish Residents</span>
           </div>
           <div class="stat-tile">
             <span class="stat-value">12 Members</span>
@@ -762,6 +762,14 @@
 
       <h2 class="section-heading">Council Services &amp; Public Records</h2>
       <div class="services-grid">
+        <a class="service-card" href="news.html">
+          <div>
+            <h3>The Dregthorpe Chronicle</h3>
+            <p>Monthly local news, council reports, sport results, letters to the editor, and the parish weather outlook.</p>
+          </div>
+          <span class="service-cta">Read Local News &rarr;</span>
+        </a>
+
         <a class="service-card" href="councillors.html">
           <div>
             <h3>Elected Councillors</h3>
@@ -781,9 +789,33 @@
         <a class="service-card" href="noticeboard.html">
           <div>
             <h3>Community Noticeboard</h3>
-            <p>Browse current slips transcribed from the Town Hall pinboard, including small ads, lost &amp; found, parish clubs, and local tradesmen.</p>
+            <p>Browse current slips transcribed from the Town Hall pinboard, including small ads, lost &amp; found, parish clubs, and Births &amp; Deaths.</p>
           </div>
           <span class="service-cta">Open Pinboard &rarr;</span>
+        </a>
+
+        <a class="service-card" href="directory.html">
+          <div>
+            <h3>Local Traders Directory</h3>
+            <p>Parish trade advertisements for local food producers, plumbers, electricians, haulage, solicitors, and independent services.</p>
+          </div>
+          <span class="service-cta">Browse Traders &rarr;</span>
+        </a>
+
+        <a class="service-card" href="map.html">
+          <div>
+            <h3>Parish Map &amp; Street Lookup</h3>
+            <p>Interactive British National Grid parish map with DG1/DG2 postcode lookup, planning applications, business pins, and live highways.</p>
+          </div>
+          <span class="service-cta">Open Parish Map &rarr;</span>
+        </a>
+
+        <a class="service-card" href="policing.html">
+          <div>
+            <h3>Neighbourhood Policing</h3>
+            <p>Dregthorpe Beat Team details, Market Place Police Post hours, Cuppa with a Copper dates, and the monthly parish occurrence log.</p>
+          </div>
+          <span class="service-cta">View Beat Report &rarr;</span>
         </a>
 
         <a class="service-card" href="whats-on.html">
@@ -899,9 +931,21 @@
 
   </div>
 
+  <script src="data/stats.js"></script>
   <script src="data/minutes.js"></script>
   <script>
     (function () {
+      if (window.DREGTHORPE_STATS) {
+        var resEl = document.getElementById('stat-residents');
+        var lblEl = document.getElementById('stat-residents-label');
+        if (resEl && window.DREGTHORPE_STATS.livingResidents) {
+          resEl.textContent = Number(window.DREGTHORPE_STATS.livingResidents).toLocaleString('en-GB');
+        }
+        if (lblEl && window.DREGTHORPE_STATS.households) {
+          lblEl.textContent = 'Residents (' + Number(window.DREGTHORPE_STATS.households).toLocaleString('en-GB') + ' Households)';
+        }
+      }
+
       var meetings = (window.DREGTHORPE_MINUTES || []).slice().sort(function (a, b) {
         return String(b.isoDate || '').localeCompare(String(a.isoDate || ''));
       });
