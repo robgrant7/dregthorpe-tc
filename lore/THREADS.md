@@ -72,3 +72,20 @@ Use this file to track ongoing stories, unresolved mysteries, and running counci
 ### Dregthorpe Albion & The October Mexborough Incident
 - **Status:** Unexplained reference
 - **Details:** Albion's away minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers "following October's incident at Mexborough."
+
+---
+
+## Annual Parish Calendar (Recurring Yearly Fixtures)
+
+These events recur every year in Dregthorpe. Each annual edition should produce a **different outcome, winner (from `db/dregthorpe.db`), committee dispute, or small local story** rather than repeating the same text.
+
+### The Slack Hill Scuttle Run *(Easter Monday — March/April)*
+- **Tradition:** Runners carry a regulation **imperial half-hundredweight** coal scuttle (weighed on the morning by Cllr. Roy Thackray and Norman Wadsworth) from Engine Lane up **B6680 Slack Hill** to the old spoil tip in whatever drizzle or sleet is falling.
+- **Prizes:** £25 cash, a multi-case of Keith Brisps' Beef Crisps, and a tarnished pewter cup kept behind the bar at **The Pithead Arms**.
+- **Winner rule:** Winner must be a believable, physically plausible adult resident from `db/dregthorpe.db` (roughly aged 18–50, e.g. tradesperson, warehouse/delivery worker, or Albion/Cricket regular—never a child or elderly resident).
+- **Annual hooks:** Different winning resident & time each year, disputed imperial vs. metric weighing, Form SH-4 liability disputes, mud/visibility on Slack Hill, or someone's scuttle handle snapping fifty yards from the top.
+
+### The Feast of St. Jude *(Last Weekend of October)*
+- **Tradition:** St. Jude is the patron saint of **lost causes**. Held in Market Place and St. Jude's Parochial Hall—tombola, mushy peas, Dennis Ibbotson's marrow & leek table, and a quiet dusk walk down St. Jude's Lane accompanied by the lychgate loudhailer chimes.
+- **Annual hooks:** Different marrow/tombola outcomes, loudhailer volume/tape mishaps, Cllr. Maureen Baines inspecting stall widths, sudden rain driving everyone into The Pithead Arms or Parochial Hall, and quiet autumn parish stories.
+

@@ -1,0 +1,58 @@
+# Dregthorpe — People Stories, Arcs & Quiet Feuds
+
+Census facts (age, household, occupation, `DG1`/`DG2` address, relationships) live in `db/dregthorpe.db`.
+Use this file for **personal storylines, ongoing rivalries, unspoken history, and character arcs** that develop across News, Minutes, Noticeboard, and Traders.
+
+---
+
+## Key Personal Arcs & Rivalries
+
+### Keith Brisps (Keith Brisps' Beef Crisps, Unit 4 Old Foundry Yard)
+- **Thread:** Formerly *K. & A. Brisps Ltd. (1974–2011)*. Still fries alone four mornings a week; shutter sticks in cold weather.
+- **Canon rule:** Keep the 2011 split/end of the joint name understated—never over-dramatised.
+
+### Albert Crump (A. J. Crump — Chimney Sweep & Pest Removal)
+- **Thread:** Dependable, laconic, takes on wasp nests, dead pigeons, and bricked-up voids (£50 extra), but point-blank refuses work at **No. 14 Slag Heap Lane** and will not discuss why.
+- **Canon rule:** Never explain what happened at No. 14.
+
+### Cllr. Barry Hepworth & Vince Cawthorne (Calder Way Skips & Metals)
+- **Thread:** Long-standing "informal acquaintance" routinely declared at Full Council while Calder Way receives prompt resurfacing and commercial favour—much to **Cllr. Keith Pendlebury's** forensic irritation (formal sigh recorded in Nov 2026 minutes).
+
+### Cllr. Keith Pendlebury vs. Stuart Peacock (Leisure Centre)
+- **Thread:** Pendlebury has stalled Leisure Centre roof repairs across four feasibility surveys since 2021; Duty Manager Stuart Peacock quietly manages the widening shallow-end damp patch with £14 galvanised buckets from Wadsworth Ironmongery.
+
+### Cllr. Maureen Baines & Cllr. Brenda Gaskell vs. Chloe Naylor (The Cut Side Tap)
+- **Thread:** Baines and Gaskell deferred Chloe's six outdoor oak benches until May 2027 over "unstructured loitering and sourdough-related litter," while Lower Gasworks Bingo & Social Club's renewal passed in 42 seconds.
+
+### Mick Firth (The Pithead Arms) vs. Licensing Committee
+- **Thread:** Lost his 23:30 Friday darts extension 3–1 after Pithead View residents reported "animated departures." Enforces the 23:00 bell grimly.
+
+### Cllr. Roy Thackray vs. Metric & Digital Modernisation
+- **Thread:** Longest-serving councillor (since 1994); runs Thackray Mobility & Repairs strictly in imperial PSI. Tables the Bandstand Restoration motion every November (Year 17; demolished 1998) and won a concession for one printed foolscap copy of council agendas against **Cllr. Gareth Wigglesworth's** digital-only push.
+
+### Dennis Ibbotson (St. Jude's Allotment Society) vs. Cllr. Nigel Craddock
+- **Thread:** Ten-year cold war over greenhouse glazing and strict 7ft 2in shed eave heights on St. Jude's allotments.
+
+### Pamela Sutcliffe (Sub-Postmaster) & B. Sutcliffe (Pigeon Fancier)
+- **Thread:** Pamela's Tuesday Post Office queue doubles as an informal clinic for residents holding 12-digit Report-It slips. Meanwhile, B. Sutcliffe's blue chequer cock *Norman* remains missing, and well-meaning neighbours keep delivering an unrelated damp woodpigeon from Station Approach in cardboard boxes.
+
+### Diane Halliwell & Terry Armitage (Miners' Welfare) vs. Cllr. Valarie Butterfield
+- **Thread:** Halliwell and Armitage run the Thursday Warm Bank on stretched heating bills while Butterfield promotes her zero-cost Agatha Christie paperback trolley in the Leisure Centre foyer.
+
+### Eunice Wainwright (Curator, Dregthorpe Mince Museum)
+- **Thread:** Follows visitors at six paces without blinking; currently trying to recover the missing left hazel glass eye from the 1934 Wax Butcher in Room 2.
+
+### Rev. Alistair Pemberton (St. Jude's Parish Church)
+- **Thread:** Mediating a slow diocesan belfry dispute while adjusting the volume of the Sunday lychgate loudhailer chimes (recently lowered from 8 to 6).
+
+---
+
+## Emerging / Resident Stories (Add New Ones Here)
+*(Template for adding new residents or micro-arcs from `db/dregthorpe.db`)*
+
+<!--
+### [Full Name] ([Occupation / Street, DG1/DG2])
+- **Thread:** Short summary of what's happening to them.
+- **First mentioned:** YYYY-MM (where)
+- **Status:** Active / Quiet / Resolved
+-->

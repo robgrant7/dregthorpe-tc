@@ -8,6 +8,7 @@ Key canonical dates so news, minutes, notices, and adverts stay consistent.
 - **1934** — Rationing / butcher diorama era depicted in Dregthorpe Mince Museum Room 2.
 - **1952** — Industrial mincer now exhibited at Dregthorpe Mince Museum manufactured.
 - **1954** — M. Swallow (Market Place Butchers) established.
+- **1962** — First annual **Slack Hill Scuttle Run** held on Easter Monday (imperial half-hundredweight haul up B6680 Slack Hill).
 - **1963** — Gallowgate Monumental Masons & House Clearances established.
 - **1968** — Old No. 3 Colliery Shaft beneath the North Ward slope sealed with a 12-foot reinforced concrete plug.
 - **1974** — Abolition of Dregthorpe Urban District Council; Dregthorpe Leisure Centre opens on Colliery Road; K. & A. Brisps Ltd. (Keith Brisps' Beef Crisps) begins frying at Unit 4, Old Foundry Yard.
