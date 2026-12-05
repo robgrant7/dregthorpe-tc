@@ -233,7 +233,7 @@ window.DREGTHORPE_NEWS = [
         "category": "police",
         "title": "Neighbourhood Policing Drop-In",
         "body": "Sgt. Craig Birkett and PCSO Hannah Osei will hold their monthly Cuppa with a Copper session outside Market Place Post Office on Saturday 12 December (10:00–11:30). Allotment holders are reminded to check shed padlocks during dark evenings.",
-        "source": "South Yorkshire Police — Dregthorpe Beat"
+        "source": "North Daleshire Constabulary — Dregthorpe Beat"
       },
       {
         "category": "travel",

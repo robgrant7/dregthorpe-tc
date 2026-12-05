@@ -16,7 +16,12 @@ Before drafting or editing news articles, council minutes, community notices, tr
 
 ## Monthly Main Update Process
 When running a monthly edition update (`YYYY-MM`):
-1. Run `python db/vitals.py simulate --month YYYY-MM` and `python db/vitals.py sync-noticeboard --month YYYY-MM` to record random monthly births and deaths in `db/dregthorpe.db` and refresh the **Births & Deaths** section in `data/noticeboard.js`.
-2. Export updated council minutes (`python db/minutes.py export`) and local news (`python db/news.py export`).
-3. Build the EmailOctopus-ready monthly dispatch (`python scripts/build_newsletter.py --month YYYY-MM`) into `editions/YYYY-MM-newsletter.html`.
-4. Log any new recurring threads or dates in `lore/THREADS.md` and `lore/TIMELINE.md`.
+1. **Vitals, Housing & Live Stats:** Run `python db/vitals.py simulate --month YYYY-MM` and `python db/vitals.py sync-noticeboard --month YYYY-MM` to record monthly births, deaths, and housing turnover (vacancies, re-occupations, occasional HMO applications) in `db/dregthorpe.db`, refresh **Births & Deaths** in `data/noticeboard.js`, and update `data/stats.js`.
+2. **Parish Map Sync:** If `planning_applications` or `employers` changed, run `python gis/export_map.py` to refresh `data/map-data.js`.
+3. **Council Minutes & Local News:** Check `lore/THREADS.md` (including Annual Parish Calendar fixtures: Easter Scuttle Run, October Feast of St. Jude) and draw at most **1 item** from `lore/IDEAS.md` Approved Queue; update and export `python db/minutes.py export` and `python db/news.py export`.
+4. **Community Noticeboard:** Rotate out expired slips and add 3–5 fresh notices across Small Ads, Lost & Found, Clubs & Events, and Services & Trades in `data/noticeboard.js`.
+5. **Neighbourhood Policing:** Refresh `data/policing.js` with the new month's occurrence log, beat figures, and next *Cuppa with a Copper* date.
+6. **What's On Reviews:** Add 1–2 understated new visitor reviews in `data/whats-on.js` (e.g. Dregthorpe Leisure Centre or Dregthorpe Mince Museum), keeping the dry, realistic tone.
+7. **Local Traders (Quarterly / As Needed):** Update the `edition` stamp in `data/traders.js` each quarter and add any newly promoted local business advert (linked via `db/link_gis.py`).
+8. **EmailOctopus Dispatch:** Run `python scripts/build_newsletter.py --month YYYY-MM` to generate `editions/YYYY-MM-newsletter.html` and `.txt`.
+9. **Update Lore Memory:** Log new threads, character developments, annual winners, or dates in `lore/THREADS.md`, `lore/PEOPLE.md`, and `lore/TIMELINE.md`, and tick off (`- [x]`) any used item in `lore/IDEAS.md`.

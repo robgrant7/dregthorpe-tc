@@ -251,7 +251,7 @@ window.DREGTHORPE_MINUTES = [
     ],
     "inAttendance": [
       "P. Bramhall (Town Clerk)",
-      "Sgt. C. Birkett (South Yorkshire Police — Licensing Liaison)",
+      "Sgt. C. Birkett (North Daleshire Constabulary — Licensing Liaison)",
       "C. Naylor (Applicant, The Cut Side Tap)",
       "M. Firth (Applicant, The Pithead Arms)"
     ],
@@ -639,7 +639,7 @@ window.DREGTHORPE_MINUTES = [
     ],
     "inAttendance": [
       "P. Bramhall (Town Clerk)",
-      "PCSO H. Osei (South Yorkshire Police)"
+      "PCSO H. Osei (North Daleshire Constabulary)"
     ],
     "items": [
       {
@@ -957,7 +957,7 @@ window.DREGTHORPE_MINUTES = [
     ],
     "inAttendance": [
       "P. Bramhall (Town Clerk)",
-      "PCSO H. Osei (South Yorkshire Police)"
+      "PCSO H. Osei (North Daleshire Constabulary)"
     ],
     "items": [
       {

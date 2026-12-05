@@ -15,7 +15,9 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import sqlite3
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "db" / "dregthorpe.db"
@@ -107,6 +109,51 @@ def build_newsletter(month: str | None, site_url: str) -> tuple[pathlib.Path, pa
         ).fetchall()
 
     conn.close()
+
+    # 6. Neighbourhood Policing summary (from data/policing.js if matching month)
+    policing_html = ""
+    policing_path = ROOT / "data" / "policing.js"
+    if policing_path.exists():
+        pdata = None
+        try:
+            proc = subprocess.run(
+                [
+                    "node",
+                    "-e",
+                    "global.window={}; require('./data/policing.js'); console.log(JSON.stringify(window.DREGTHORPE_POLICING));",
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            pdata = json.loads(proc.stdout)
+        except Exception:
+            pdata = None
+        if pdata and pdata.get("monthKey") == month:
+            di = pdata.get("nextDropIn") or {}
+            top_inc = (pdata.get("incidents") or [])[:2]
+            inc_html = "".join(
+                f"<p style=\"margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#2a2926;\">"
+                f"<strong>{esc(i.get('area'))} ({esc(i.get('category'))}):</strong> {esc(i.get('summary'))}</p>"
+                for i in top_inc
+            )
+            dropin_line = (
+                f"<p style=\"margin:6px 0 8px;font-family:Consolas,'Courier New',monospace;font-size:12px;color:#1d2d3d;\">"
+                f"<strong>Next Drop-In:</strong> {esc(di.get('when'))} &middot; {esc(di.get('where'))}</p>"
+                if di.get("when")
+                else ""
+            )
+            policing_html = f"""
+            <tr>
+              <td style="padding:16px 26px;border-bottom:1px solid #d6d1c6;">
+                <h3 style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#1d2d3d;text-transform:uppercase;letter-spacing:0.5px;">Neighbourhood Policing Beat</h3>
+                {inc_html}
+                {dropin_line}
+                <a href="{esc(base)}/policing.html" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#1d2d3d;">View full beat report &rarr;</a>
+              </td>
+            </tr>
+            """
 
     # --- Build HTML (Email-safe inline table layout for EmailOctopus Custom HTML) ---
     lead_html = ""
@@ -258,22 +305,26 @@ def build_newsletter(month: str | None, site_url: str) -> tuple[pathlib.Path, pa
           </tr>
           <!-- Births & Deaths -->
           {vitals_html}
+          <!-- Neighbourhood Policing -->
+          {policing_html}
           <!-- Weather & Travel -->
           {wx_html}
           <!-- Quick Links -->
           <tr>
             <td style="padding:14px 26px;background-color:#2a2926;color:#dedad0;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-align:center;">
-              <a href="{esc(base)}/news.html" style="color:#faf8f3;text-decoration:none;margin:0 8px;">Local News</a> &middot;
-              <a href="{esc(base)}/minutes.html" style="color:#faf8f3;text-decoration:none;margin:0 8px;">Minutes</a> &middot;
-              <a href="{esc(base)}/noticeboard.html" style="color:#faf8f3;text-decoration:none;margin:0 8px;">Noticeboard</a> &middot;
-              <a href="{esc(base)}/directory.html" style="color:#faf8f3;text-decoration:none;margin:0 8px;">Traders</a> &middot;
-              <a href="{esc(base)}/map.html" style="color:#faf8f3;text-decoration:none;margin:0 8px;">Parish Map</a>
+              <a href="{esc(base)}/news.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">News</a> &middot;
+              <a href="{esc(base)}/minutes.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">Minutes</a> &middot;
+              <a href="{esc(base)}/noticeboard.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">Noticeboard</a> &middot;
+              <a href="{esc(base)}/directory.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">Traders</a> &middot;
+              <a href="{esc(base)}/map.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">Map</a> &middot;
+              <a href="{esc(base)}/policing.html" style="color:#faf8f3;text-decoration:none;margin:0 6px;">Policing</a>
             </td>
           </tr>
           <!-- EmailOctopus Footer -->
           <tr>
             <td style="padding:14px 26px;background-color:#1b1a18;color:#a9a497;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;text-align:center;">
               <p style="margin:0 0 6px;">Dregthorpe Town Hall, Market Place, Dregthorpe, North Daleshire</p>
+              <p style="margin:0 0 6px;color:#8f8a7e;font-size:10px;">Disclaimer: Dregthorpe, Dregthorpe Town Council, and all residents, businesses, and notices in this dispatch are works of fiction and satire, not a real UK local authority or police service.</p>
               <p style="margin:0 0 6px;">{{{{SenderInfoLine}}}}</p>
               <p style="margin:0;"><a href="{{{{UnsubscribeURL}}}}" style="color:#d6d1c6;text-decoration:underline;">Unsubscribe from Dregthorpe Parish Dispatches</a></p>
             </td>

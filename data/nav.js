@@ -131,6 +131,14 @@
     '}',
     '@media print {',
     '  .council-nav { display: none !important; }',
+    '}',
+    '.council-fiction-disclaimer {',
+    '  margin-top: 0.7rem;',
+    '  padding-top: 0.65rem;',
+    '  border-top: 1px solid #35332e;',
+    '  font-size: 0.72rem;',
+    '  line-height: 1.5;',
+    '  color: #8f8a7e;',
     '}'
   ].join('\n');
 
@@ -168,5 +176,16 @@
           : '<span aria-hidden="true">&#9776;</span> Menu';
       });
     }
+  });
+
+  // Inject plain-English fictional/satire disclaimer into every page footer
+  var footers = document.querySelectorAll('footer.council-footer');
+  footers.forEach(function (footer) {
+    if (footer.querySelector('.council-fiction-disclaimer')) return;
+    var p = document.createElement('p');
+    p.className = 'council-fiction-disclaimer';
+    p.textContent =
+      'Disclaimer: Dregthorpe, North Daleshire, Dregthorpe Town Council, North Daleshire Constabulary, and all residents, councillors, businesses, notices, and reports on this website are works of fiction and satire. This is not a real UK local authority, police service, or public body; any resemblance to real persons (living or dead) or places is coincidental. Telephone numbers use Ofcom-reserved drama ranges (01632 960xxx / 07700 900xxx). On-site interactive forms do not store or transmit personal data.';
+    footer.appendChild(p);
   });
 })();

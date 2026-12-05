@@ -66,42 +66,42 @@ window.DREGTHORPE_POLICING = {
   ],
   incidents: [
     {
-      ref: "SYP/DG/26/412",
+      ref: "NDC/DG/26/412",
       date: "3 December 2026",
       area: "Calder Way Trading Estate",
       category: "Fly-Tipping",
       summary: "Two dismantled chipboard wardrobes and a cracked ceramic cistern dumped outside the gates of Calder Way Skips & Metals at 18:40. CCTV footage from Plot 3 passed to the beat team; enquiries ongoing regarding a white transit flatbed with a missing nearside indicator."
     },
     {
-      ref: "SYP/DG/26/409",
+      ref: "NDC/DG/26/409",
       date: "1 December 2026",
       area: "St. Jude's Allotments",
       category: "Outbuilding Theft",
       summary: "Padlock forced on Plot 14 shed overnight. Two part-used sacks of pelleted manure and a 1988 paraffin heater reported stolen; prize leek trench undisturbed. Allotment holders reminded to check hasps before dark."
     },
     {
-      ref: "SYP/DG/26/405",
+      ref: "NDC/DG/26/405",
       date: "29 November 2026",
       area: "B6680 Slack Hill / Old Spoil Tip",
       category: "Anti-Social Behaviour",
       summary: "Three calls regarding two unregistered scrambler bikes riding across the lower spoil tip in heavy drizzle. Riders departed toward Mire Road before patrol arrival. Section 59 warning notices remain in force."
     },
     {
-      ref: "SYP/DG/26/401",
+      ref: "NDC/DG/26/401",
       date: "27 November 2026",
       area: "Pithead View",
       category: "Licensing / Public Order",
       summary: "Minor verbal disagreement outside The Pithead Arms at 23:06 following the conclusion of a winter darts fixture. Parties dispersed on officer arrival; landlord confirmed premises cleared promptly at the 23:00 bell. No arrests."
     },
     {
-      ref: "SYP/DG/26/398",
+      ref: "NDC/DG/26/398",
       date: "25 November 2026",
       area: "Winding House Row & Inkwell Terrace",
       category: "Non-Criminal Referral",
       summary: "Further overnight calls logged between 02:15 and 03:45 regarding a low-frequency vibration beneath cellar floors. Patrol attended Winding House Row at 02:40; no suspicious vehicles or unlawful activity identified. Matter remains with Council Environmental Health and utility providers."
     },
     {
-      ref: "SYP/DG/26/394",
+      ref: "NDC/DG/26/394",
       date: "22 November 2026",
       area: "Lower Gasworks / Station Approach",
       category: "Advice Given",
