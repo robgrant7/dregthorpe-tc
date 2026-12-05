@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS people (
     last_name TEXT NOT NULL,
     date_of_birth TEXT NOT NULL CHECK (date_of_birth GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
     gender TEXT NOT NULL,
+    ethnicity TEXT NOT NULL DEFAULT 'White British',
     origin TEXT NOT NULL,
 
     -- Links (FKs for buildings and employers to be added when those tables exist)

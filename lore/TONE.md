@@ -12,6 +12,7 @@
 - Cartoonish / fantastical escalation—keep the uncanny strictly low-key, municipal, and plausible (a 02:15 hum, a bricked-up void, a warm floor by the coal chute).
 
 ## Practical & Safety Rules
+- **Ethnicity & Cultural Respect:** Demographics should roughly reflect a real former South/West Yorkshire town (ONS census proportions) with culturally coherent names and respectful funeral/family customs. **Ethnicity is never an issue, plot factor, or source of humour—it must never, ever be used in a comedy context.**
 - **Weather is NEVER good.** Dregthorpe only gets *dull, very dull, overcast, low cloud, drizzle, rain, sleet, hill mist, damp, or windy*. Never sunny, bright, pleasant, or nice—even in summer.
 - **Phone numbers MUST use Ofcom-reserved UK drama ranges** (never real area codes like `01226` or live mobile prefixes):
   - Landlines: `01632 960000` – `01632 960999` (Dregthorpe's fictional STD code: `01632`)

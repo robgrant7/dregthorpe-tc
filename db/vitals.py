@@ -39,6 +39,35 @@ GIRL_NAMES = [
     "Martha", "Beatrice", "Alice", "Mabel", "Eleanor", "Sophie", "Maisie", "Nora",
 ]
 
+BABY_NAMES_BY_ETHNICITY = {
+    "White British": {
+        "male": BOY_NAMES,
+        "female": GIRL_NAMES,
+    },
+    "Asian / British Asian": {
+        "male": ["Zain", "Ayaan", "Ibrahim", "Yusuf", "Hamza", "Rohan", "Aarav", "Adam", "Sami", "Rayyan"],
+        "female": ["Aisha", "Amira", "Zara", "Maya", "Inaya", "Anaya", "Hana", "Layla", "Sana", "Diya"],
+    },
+    "White Other": {
+        "male": ["Jakub", "Kacper", "Filip", "Oskar", "Antoni", "Jan", "Adam", "Mateusz", "Leo", "Tymon"],
+        "female": ["Zofia", "Maja", "Hanna", "Lena", "Julia", "Alicja", "Amelia", "Natalia", "Klara"],
+    },
+    "Black / Black British": {
+        "male": ["Micah", "Elijah", "Caleb", "Noah", "Joshua", "Zion", "Ethan", "Isaiah", "Samuel"],
+        "female": ["Amara", "Naomi", "Chloe", "Zara", "Maya", "Aria", "Grace", "Lydia", "Hannah"],
+    },
+    "Mixed / Multiple Ethnic Groups": {
+        "male": ["Noah", "Leo", "Kai", "Theo", "Lucas", "Isaac", "Owen", "Ethan", "Daniel", "Adam"],
+        "female": ["Maya", "Sienna", "Amara", "Layla", "Chloe", "Freya", "Zara", "Mia", "Grace"],
+    },
+}
+
+NEUTRAL_FUNERAL_ARRANGEMENTS = [
+    "Private family funeral on {date} at {time}.",
+    "Cremation at Barnsley Crematorium on {date} at {time}, followed by refreshments afterwards.",
+    "Brief service on {date} at {time}—strictly no eulogies, as requested.",
+]
+
 DEATH_PLACES_ELDERLY = [
     "at Hargreaves District Hospital",
     "at home",
@@ -174,7 +203,7 @@ def simulate_deaths(
         rows = conn.execute(
             """
             SELECT p.id, p.first_name, p.last_name, p.date_of_birth, p.gender, p.occupation, p.household_id,
-                   b.street, b.postcode
+                   b.street, b.postcode, p.ethnicity
             FROM people p
             LEFT JOIN buildings b ON p.building_id = b.id
             WHERE p.status = 'alive' AND p.notoriety_score < 60
@@ -183,7 +212,7 @@ def simulate_deaths(
         ).fetchall()
     else:
         rows = [
-            (*r, None, None)
+            (*r, None, None, "White British")
             for r in conn.execute(
                 """
                 SELECT id, first_name, last_name, date_of_birth, gender, occupation, household_id
@@ -206,6 +235,7 @@ def simulate_deaths(
             "household_id": r[6],
             "street": r[7],
             "postcode": r[8],
+            "ethnicity": r[9] or "White British",
         }
         age = age_on(person["date_of_birth"], ref_date)
         if age >= 85:
@@ -318,7 +348,11 @@ def simulate_deaths(
 
         funeral_dt = event_dt + datetime.timedelta(days=rng.randint(10, 17))
         funeral_time = times_pool[idx % len(times_pool)]
-        arrangement = arrangements_pool[idx % len(arrangements_pool)].format(
+        if p.get("ethnicity") == "Asian / British Asian":
+            arr_template = NEUTRAL_FUNERAL_ARRANGEMENTS[idx % len(NEUTRAL_FUNERAL_ARRANGEMENTS)]
+        else:
+            arr_template = arrangements_pool[idx % len(arrangements_pool)]
+        arrangement = arr_template.format(
             date=format_uk_date(funeral_dt.isoformat()),
             time=funeral_time,
         )
@@ -365,8 +399,8 @@ def simulate_births(
     couples = conn.execute(
         """
         SELECT
-            p1.id, p1.first_name, p1.last_name, p1.date_of_birth, p1.gender, p1.household_id, p1.building_id,
-            p2.id, p2.first_name, p2.last_name, p2.date_of_birth, p2.gender
+            p1.id, p1.first_name, p1.last_name, p1.date_of_birth, p1.gender, p1.household_id, p1.building_id, p1.ethnicity,
+            p2.id, p2.first_name, p2.last_name, p2.date_of_birth, p2.gender, p2.ethnicity
         FROM relationships r
         JOIN people p1 ON r.person_a_id = p1.id
         JOIN people p2 ON r.person_b_id = p2.id
@@ -381,8 +415,8 @@ def simulate_births(
 
     eligible: list[dict[str, Any]] = []
     for row in couples:
-        a = {"id": row[0], "first": row[1], "last": row[2], "dob": row[3], "gender": row[4], "hh": row[5], "bldg": row[6]}
-        b = {"id": row[7], "first": row[8], "last": row[9], "dob": row[10], "gender": row[11], "hh": row[5], "bldg": row[6]}
+        a = {"id": row[0], "first": row[1], "last": row[2], "dob": row[3], "gender": row[4], "hh": row[5], "bldg": row[6], "eth": row[7] or "White British"}
+        b = {"id": row[8], "first": row[9], "last": row[10], "dob": row[11], "gender": row[12], "hh": row[5], "bldg": row[6], "eth": row[13] or "White British"}
         if a["gender"] == b["gender"]:
             continue
         mother = a if a["gender"] == "female" else b
@@ -421,6 +455,9 @@ def simulate_births(
         birth_iso = birth_dt.isoformat()
 
         baby_gender = rng.choice(["male", "female"])
+        baby_eth = mother["eth"] if mother["eth"] == father["eth"] else "Mixed / Multiple Ethnic Groups"
+        eth_pool = BABY_NAMES_BY_ETHNICITY.get(baby_eth, BABY_NAMES_BY_ETHNICITY["White British"])
+        base_names = eth_pool["male"] if baby_gender == "male" else eth_pool["female"]
         existing_names = {
             r[0]
             for r in conn.execute(
@@ -428,24 +465,25 @@ def simulate_births(
                 (c["household_id"],),
             ).fetchall()
         }
-        name_pool = [n for n in (BOY_NAMES if baby_gender == "male" else GIRL_NAMES) if n not in existing_names]
-        baby_first = rng.choice(name_pool or (BOY_NAMES if baby_gender == "male" else GIRL_NAMES))
+        name_pool = [n for n in base_names if n not in existing_names]
+        baby_first = rng.choice(name_pool or base_names)
         baby_last = father["last"]
 
         cur = conn.execute(
             """
             INSERT INTO people (
-                first_name, last_name, date_of_birth, gender, origin,
+                first_name, last_name, date_of_birth, gender, ethnicity, origin,
                 household_id, building_id, employer_id, occupation,
                 economic_status, civic_role, personality_traits, bio,
                 notoriety_score, status
-            ) VALUES (?, ?, ?, ?, 'Born in Dregthorpe', ?, ?, NULL, 'Pre-school', 'child', NULL, '[]', ?, 0, 'alive')
+            ) VALUES (?, ?, ?, ?, ?, 'Born in Dregthorpe', ?, ?, NULL, 'Pre-school', 'child', NULL, '[]', ?, 0, 'alive')
             """,
             (
                 baby_first,
                 baby_last,
                 birth_iso,
                 baby_gender,
+                baby_eth,
                 c["household_id"],
                 c["building_id"],
                 f"Born at Hargreaves District Hospital in {MONTH_NAMES[birth_dt.month]} {birth_dt.year}.",

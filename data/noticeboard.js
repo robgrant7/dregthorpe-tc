@@ -168,8 +168,8 @@ window.DREGTHORPE_NOTICEBOARD = [
         ref: "BM/26/002",
         format: "typed",
         kicker: "BIRTH ANNOUNCEMENT",
-        title: "BIRTH: AKHTAR",
-        body: "To Laura and Ben, on 16 November at Hargreaves District Hospital, a son, Oliver (8lb 15oz). A little brother for Molly and Isaac. Both mother and baby doing well despite the radiators on Ward 4.",
+        title: "BIRTH: BIRKETT",
+        body: "To Lisa and Darren, on 16 November at Hargreaves District Hospital, a son, Harry (8lb 15oz). A little brother for Molly and Oliver. Both mother and baby doing well despite the radiators on Ward 4.",
         postedBy: "Family Notice",
         expires: "End of December 2026"
       },
@@ -177,8 +177,8 @@ window.DREGTHORPE_NOTICEBOARD = [
         ref: "BM/26/001",
         format: "typed",
         kicker: "BIRTH ANNOUNCEMENT",
-        title: "BIRTH: HEPWORTH",
-        body: "To Hayley and Karl, on 15 November at Hargreaves District Hospital, a daughter, Grace (6lb 15oz). A little sister for Sam. Mother and baby both well. Another name down for St. Jude's Primary.",
+        title: "BIRTH: O'CONNOR",
+        body: "To Michelle and Craig, on 15 November at Hargreaves District Hospital, a daughter, Grace (6lb 15oz). A little sister for Toby. Mother and baby both well. Another name down for St. Jude's Primary.",
         postedBy: "Family Notice",
         expires: "End of December 2026"
       },
@@ -186,7 +186,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         ref: "BM/26/004",
         format: "official",
         kicker: "BEREAVEMENT",
-        title: "DEATH: IQBAL, Kevin",
+        title: "DEATH: HEYWOOD, George",
         body: "Passed away on 30 November at home, aged 71. Formerly a railway worker, of Mire Avenue (DG2 3EA). Interment at St. Jude's churchyard on 11 December at 11:30. Refreshments afterwards at the Miners' Welfare (bring a coat, boiler still awaiting part). No flowers by request. Any queries regarding the allotment shed to be directed to the family, not the committee.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
@@ -195,7 +195,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         ref: "BM/26/005",
         format: "official",
         kicker: "BEREAVEMENT",
-        title: "DEATH: PATEL, Linda",
+        title: "DEATH: SPENCER, Marjorie",
         body: "On 27 November, at Bramley Park Nursing Home, aged 88. Formerly a factory worker, of Flint Street (DG1 6RD). Brief service at Barnsley Crematorium on 11 December at 10:30\u2014strictly no eulogies, as requested. Donations to Hargreaves District Hospital League of Friends. Funeral tea strictly 13:00\u201314:30.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
@@ -204,8 +204,8 @@ window.DREGTHORPE_NOTICEBOARD = [
         ref: "BM/26/003",
         format: "official",
         kicker: "BEREAVEMENT",
-        title: "DEATH: SYKES, Paul",
-        body: "Died at Hargreaves District Hospital on 20 November, aged 73. Formerly a steelworker, of Wick Road (DG1 2TU). Husband of Sylvia. Private committal on 3 December at 13:30; friends welcome afterwards at The Pithead Arms (first round on the estate, after that you are on your own). Family flowers only; donations if desired to Dregthorpe Miners' Welfare Institute. Will be missed by most of the street.",
+        title: "DEATH: BRIGGS, Albert",
+        body: "Died at Hargreaves District Hospital on 20 November, aged 73. Formerly a steelworker, of Wick Road (DG1 2TU). Husband of Judith. Private committal on 3 December at 13:30; friends welcome afterwards at The Pithead Arms (first round on the estate, after that you are on your own). Family flowers only; donations if desired to Dregthorpe Miners' Welfare Institute. Will be missed by most of the street.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
       }
