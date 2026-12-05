@@ -207,3 +207,26 @@ CREATE TABLE IF NOT EXISTS news_briefs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_news_briefs_edition ON news_briefs (edition_month);
+
+-- 9. Parish Vital Events (Monthly Births & Deaths)
+CREATE TABLE IF NOT EXISTS vital_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_month TEXT NOT NULL CHECK (
+        event_month GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+    ),
+    event_type TEXT NOT NULL CHECK (
+        event_type IN ('birth', 'death')
+    ),
+    person_id INTEGER NOT NULL REFERENCES people (id) ON DELETE CASCADE,
+    event_date TEXT NOT NULL CHECK (
+        event_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    notice_ref TEXT NOT NULL UNIQUE,
+    notice_title TEXT NOT NULL,
+    notice_body TEXT NOT NULL,
+    posted_by TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_vital_events_month ON vital_events (event_month);
+CREATE INDEX IF NOT EXISTS idx_vital_events_type ON vital_events (event_type);

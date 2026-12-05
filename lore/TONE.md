@@ -24,3 +24,8 @@
 ## Parish Trade Adverts (`directory.html` / `data/traders.js`)
 - Inspired by real Yorkshire parish magazine back pages: boxy, unpretentious, slightly cramped, mixed typography, short bullet lists, occasional colour photos.
 - Keep copy flat, practical, and slightly awkward—the way a local tradesperson actually types an advert.
+
+## Births & Deaths Notices (`db/vitals.py` / `data/noticeboard.js`)
+- Never let two notices in the same month share the same template, venue, or closing line.
+- Keep them grounded and recognisable as real parish notices, but **not too straight or grimly real**: include one small, dry, understated touch of dark or blunt Yorkshire humour per notice (e.g. a terse family caveat, a pub buffet limit, a lychgate loudhailer mention, or a quick house-clearance aside)—never slapstick or overly cruel.
+

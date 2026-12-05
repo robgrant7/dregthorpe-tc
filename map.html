@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parish Map &amp; Street Lookup &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Interactive British National Grid parish map of Dregthorpe, North Daleshire. Search DG1/DG2 postcodes, roads, civic facilities, and highways layers.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Main Civic Wrapper */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    /* Council Masthead */
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    .masthead-titles {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      color: var(--soot);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .masthead-motto {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--oxblood);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-address {
+      margin: 0.7rem 0 0;
+      padding-top: 0.6rem;
+      border-top: 1px solid #dbd6c9;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    /* Council Navigation */
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 2.25rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      color: #dedad0;
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 2rem 2.25rem 2.25rem;
+    }
+
+    .page-intro-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--slate-dark);
+    }
+
+    .page-intro-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--soot);
+    }
+
+    .crs-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+      font-weight: 700;
+    }
+
+    .page-intro p {
+      margin: 0 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--slate-mid);
+    }
+
+    /* Search & Layer Toolbar */
+    .gis-toolbar {
+      background-color: var(--parchment);
+      border: 1px solid #c9c2b2;
+      border-left: 5px solid var(--oxblood);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .gis-search-wrap {
+      position: relative;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .gis-search-input {
+      flex: 1 1 auto;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--soot);
+      background-color: var(--paper);
+      border: 1px solid #9f998c;
+      padding: 0.48rem 0.7rem;
+      border-radius: 0;
+    }
+
+    .gis-search-input:focus {
+      outline: 2px solid var(--oxblood);
+      outline-offset: 1px;
+    }
+
+    .gis-search-results {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background-color: var(--paper);
+      border: 1px solid var(--slate-dark);
+      border-top: none;
+      max-height: 230px;
+      overflow-y: auto;
+      box-shadow: 0 4px 12px rgba(27, 26, 24, 0.18);
+    }
+
+    .gis-search-results.is-open {
+      display: block;
+    }
+
+    .gis-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-bottom: 1px solid #e4dfd2;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--soot);
+      cursor: pointer;
+    }
+
+    .gis-result-item:hover {
+      background-color: #efeae0;
+    }
+
+    .gis-result-type {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      white-space: nowrap;
+    }
+
+    .gis-layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--slate-dark);
+    }
+
+    .gis-layer-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gis-layer-label input {
+      accent-color: var(--oxblood);
+      cursor: pointer;
+    }
+
+    /* Map Viewport */
+    .gis-frame {
+      position: relative;
+      border: 2px solid var(--slate-dark);
+      background-color: #ece7da;
+      box-shadow: inset 0 0 0 1px #c4bdb0;
+    }
+
+    .gis-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .gis-canvas-wrap.is-dragging {
+      cursor: grabbing;
+    }
+
+    #parish-map {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gis-zoom-controls {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 5;
+    }
+
+    .gis-zoom-btn {
+      width: 32px;
+      height: 32px;
+      background-color: var(--paper);
+      color: var(--soot);
+      border: 1px solid var(--slate-dark);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .gis-zoom-btn:hover {
+      background-color: var(--slate-dark);
+      color: #faf8f3;
+    }
+
+    .gis-zoom-btn--reset {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .gis-coords-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem 1rem;
+      padding: 0.45rem 0.85rem;
+      background-color: var(--slate-dark);
+      color: #dedad0;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+
+    /* Legend Strip */
+    .gis-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--parchment);
+      border-top: 1px solid #c9c2b2;
+      font-size: 0.75rem;
+      color: var(--slate-mid);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 8px;
+      border: 1px solid rgba(27, 26, 24, 0.35);
+    }
+
+    .swatch--a-road { background-color: #5b8259; }
+    .swatch--b-road { background-color: #b5843c; }
+    .swatch--water { background-color: #a9c3d1; }
+    .swatch--wood { background-color: #c7d1b6; }
+    .swatch--civic { background-color: #6e261d; }
+    .swatch--business { background-color: #9e8249; border-radius: 50%; width: 9px; height: 9px; }
+    .swatch--acoustic { background-color: #9e3124; border-radius: 50%; width: 9px; height: 9px; }
+
+    /* Inspector Panel */
+    .gis-inspector {
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      background-color: var(--parchment);
+      border: 1px solid #c9c2b2;
+      border-top: 3px solid var(--slate-dark);
+    }
+
+    .gis-inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .gis-inspector h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--soot);
+    }
+
+    .gis-inspector-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--oxblood);
+      font-weight: 700;
+    }
+
+    .gis-inspector p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--slate-mid);
+    }
+
+    .gis-inspector-dl {
+      margin: 0.65rem 0 0;
+      padding-top: 0.65rem;
+      border-top: 1px solid #d6cfc0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem 1.25rem;
+      font-size: 0.82rem;
+    }
+
+    .gis-inspector-dl dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+    }
+
+    .gis-inspector-dl dd {
+      margin: 0;
+      color: var(--soot);
+    }
+
+    /* Sponsor Section */
+    .sponsor-section {
+      padding: 1.5rem 2.25rem 2rem;
+      background-color: #ebe6da;
+      border-top: 1px solid var(--gritstone);
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 680px) {
+      .masthead,
+      .main-content,
+      .sponsor-section,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead h1 {
+        font-size: 1.65rem;
+      }
+
+      .gis-canvas-wrap {
+        height: 400px;
+      }
+
+      .gis-inspector-dl {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="councillors.html">Councillors</a></li>
+        <li><a href="minutes.html">Minutes</a></li>
+        <li><a href="noticeboard.html">Noticeboard</a></li>
+        <li><a href="directory.html">Traders</a></li>
+        <li><a href="map.html" aria-current="page">Map</a></li>
+        <li><a href="whats-on.html">What's On</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+
+      <div class="page-intro">
+        <div class="page-intro-header">
+          <h2>Parish Map &amp; Street Lookup</h2>
+          <span class="crs-badge">British National Grid &middot; EPSG:27700</span>
+        </div>
+        <p>Official spatial register for the parish of Dregthorpe, compiled from Council GIS holdings. Drag to pan, scroll to zoom, click any road or facility to inspect, or search any <code>DG1</code> / <code>DG2</code> postcode below.</p>
+      </div>
+
+      <section class="gis-toolbar" aria-label="Map search and layer controls">
+        <div class="gis-search-wrap">
+          <input type="search" id="gis-search" class="gis-search-input" placeholder="Search DG1/DG2 postcode, street name, or site (e.g. DG2 1NU, Slack Hill, Hospital)..." autocomplete="off" aria-label="Search parish map">
+          <div class="gis-search-results" id="gis-search-results" role="listbox"></div>
+        </div>
+        <div class="gis-layers">
+          <label class="gis-layer-label"><input type="checkbox" id="layer-buildings" checked> Buildings (7,815)</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-businesses" checked> Local Businesses</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-sites" checked> Civic &amp; Schools</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-highways" checked> Major Routes</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-acoustic"> Report-It: Acoustic Nuisance</label>
+        </div>
+      </section>
+
+      <div class="gis-frame">
+        <div class="gis-canvas-wrap" id="gis-canvas-wrap">
+          <canvas id="parish-map"></canvas>
+          <div class="gis-zoom-controls">
+            <button type="button" class="gis-zoom-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="gis-zoom-btn" id="btn-zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="gis-zoom-btn gis-zoom-btn--reset" id="btn-reset" aria-label="Reset map view">Fit</button>
+          </div>
+        </div>
+        <div class="gis-coords-bar">
+          <span id="gis-cursor-coords">BNG: Move pointer over map</span>
+          <span id="gis-scale-readout">Scale: 100%</span>
+        </div>
+        <div class="gis-legend">
+          <span class="legend-item"><span class="swatch swatch--a-road"></span>A Road (A6716 / A6903 / A6917)</span>
+          <span class="legend-item"><span class="swatch swatch--b-road"></span>B Road (B6404 / B6680)</span>
+          <span class="legend-item"><span class="swatch swatch--water"></span>Water / Canal</span>
+          <span class="legend-item"><span class="swatch swatch--wood"></span>Woodland</span>
+          <span class="legend-item"><span class="swatch swatch--civic"></span>Civic Site</span>
+          <span class="legend-item"><span class="swatch swatch--business"></span>Local Business</span>
+          <span class="legend-item"><span class="swatch swatch--acoustic"></span>Acoustic Report (02:15)</span>
+        </div>
+      </div>
+
+      <section class="gis-inspector" id="gis-inspector" aria-live="polite">
+        <div class="gis-inspector-head">
+          <h3 id="insp-title">Dregthorpe Parish Overview</h3>
+          <span class="gis-inspector-tag" id="insp-tag">GIS Register</span>
+        </div>
+        <p id="insp-desc">Click any civic facility, road, or postcode search result to view British National Grid coordinates, local refuse collection status, and parish notes.</p>
+        <dl class="gis-inspector-dl" id="insp-dl" style="display:none;"></dl>
+      </section>
+
+    </main>
+
+    <!-- Official Site Sponsor Advertisement (rendered by data/sponsor.js) -->
+    <section class="sponsor-section" aria-label="Official website sponsor advertisement"></section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/map-data.js"></script>
+  <script>
+    (function () {
+      var M = window.DREGTHORPE_MAP;
+      if (!M) return;
+
+      var wrap = document.getElementById('gis-canvas-wrap');
+      var canvas = document.getElementById('parish-map');
+      var ctx = canvas.getContext('2d');
+      var coordsEl = document.getElementById('gis-cursor-coords');
+      var scaleEl = document.getElementById('gis-scale-readout');
+
+      var cbBuildings = document.getElementById('layer-buildings');
+      var cbBusinesses = document.getElementById('layer-businesses');
+      var cbSites = document.getElementById('layer-sites');
+      var cbHighways = document.getElementById('layer-highways');
+      var cbAcoustic = document.getElementById('layer-acoustic');
+
+      var searchInput = document.getElementById('gis-search');
+      var searchResults = document.getElementById('gis-search-results');
+
+      var inspTitle = document.getElementById('insp-title');
+      var inspTag = document.getElementById('insp-tag');
+      var inspDesc = document.getElementById('insp-desc');
+      var inspDl = document.getElementById('insp-dl');
+
+      var W = M.size[0];
+      var H = M.size[1];
+      var OX = M.origin[0];
+      var OY = M.origin[1];
+
+      // Camera in map-metre coordinates (center cx, cy, zoom = CSS px per metre)
+      var cam = { cx: W * 0.5, cy: H * 0.5, zoom: 0.08 };
+      var baseZoom = 0.08;
+      var selectedPin = null; // { x, y, label }
+
+      // Deterministic 19 North Ward acoustic reports clustered on northern slope
+      var acousticPts = [];
+      for (var ai = 0; ai < 19; ai++) {
+        var ax = Math.round(W * 0.34 + ((ai * 317) % 1400));
+        var ay = Math.round(H * 0.68 + ((ai * 193) % 1150));
+        acousticPts.push({ x: ax, y: ay, ref: 'RPT-26-' + String(4102 + ai * 17) });
+      }
+
+      // Build searchable index (businesses + civic sites + postcodes + unique named roads)
+      var searchIndex = [];
+      (M.businesses || []).forEach(function (b) {
+        searchIndex.push({
+          label: b.name,
+          sub: b.cat + (b.pc ? ' · ' + b.pc : ''),
+          type: 'business',
+          x: b.x,
+          y: b.y,
+          meta: b
+        });
+      });
+      M.sites.forEach(function (s) {
+        searchIndex.push({
+          label: s.name,
+          sub: s.cls || s.theme || 'Civic Site',
+          type: 'site',
+          x: s.x,
+          y: s.y,
+          meta: s
+        });
+      });
+      M.postcodes.forEach(function (p) {
+        searchIndex.push({
+          label: p.pc + (p.st ? ' — ' + p.st : ''),
+          sub: p.n + ' properties',
+          type: 'postcode',
+          x: p.x,
+          y: p.y,
+          meta: p
+        });
+      });
+
+      var seenRoads = {};
+      M.roads.forEach(function (r) {
+        var key = (r.r ? r.r + ' ' : '') + (r.n || '');
+        key = key.trim();
+        if (!key || seenRoads[key]) return;
+        seenRoads[key] = true;
+        var mid = Math.floor(r.p.length / 4) * 2;
+        searchIndex.push({
+          label: key,
+          sub: r.k === 1 ? 'A Road' : (r.k === 2 ? 'B Road' : 'Road'),
+          type: 'road',
+          x: r.p[mid],
+          y: r.p[mid + 1],
+          meta: r
+        });
+      });
+
+      // Precompute label anchors for major A & B roads
+      var roadLabels = [];
+      var labelledNum = {};
+      M.roads.forEach(function (r) {
+        if (r.k > 2) return;
+        var lbl = r.r || r.n;
+        if (!lbl || labelledNum[lbl]) return;
+        if (r.p.length >= 4) {
+          var mid = Math.floor(r.p.length / 4) * 2;
+          roadLabels.push({ text: lbl, k: r.k, x: r.p[mid], y: r.p[mid + 1] });
+          labelledNum[lbl] = true;
+        }
+      });
+
+      function resizeCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var rect = wrap.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        baseZoom = Math.min((rect.width - 28) / W, (rect.height - 28) / H);
+        if (!canvas.dataset.inited) {
+          cam.zoom = baseZoom * 1.15;
+          cam.cx = W * 0.48;
+          cam.cy = H * 0.46;
+          canvas.dataset.inited = '1';
+        }
+        draw();
+      }
+
+      function worldToScreen(wx, wy) {
+        var rect = wrap.getBoundingClientRect();
+        return [
+          rect.width * 0.5 + (wx - cam.cx) * cam.zoom,
+          rect.height * 0.5 - (wy - cam.cy) * cam.zoom
+        ];
+      }
+
+      function screenToWorld(sx, sy) {
+        var rect = wrap.getBoundingClientRect();
+        return [
+          cam.cx + (sx - rect.width * 0.5) / cam.zoom,
+          cam.cy - (sy - rect.height * 0.5) / cam.zoom
+        ];
+      }
+
+      function drawPolyList(list, fill, stroke) {
+        ctx.beginPath();
+        for (var i = 0; i < list.length; i++) {
+          var pts = list[i];
+          if (pts.length < 6) continue;
+          var p0 = worldToScreen(pts[0], pts[1]);
+          ctx.moveTo(p0[0], p0[1]);
+          for (var j = 2; j < pts.length; j += 2) {
+            var pj = worldToScreen(pts[j], pts[j + 1]);
+            ctx.lineTo(pj[0], pj[1]);
+          }
+          ctx.closePath();
+        }
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+
+      function draw() {
+        var rect = wrap.getBoundingClientRect();
+        var cw = rect.width;
+        var ch = rect.height;
+
+        // OS-style muted parchment background
+        ctx.fillStyle = '#efeade';
+        ctx.fillRect(0, 0, cw, ch);
+
+        // 1km British National Grid lines
+        ctx.strokeStyle = 'rgba(71, 69, 64, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        var startE = Math.ceil(OX / 1000) * 1000;
+        for (var e = startE; e < OX + W; e += 1000) {
+          var sx = worldToScreen(e - OX, 0)[0];
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx, ch);
+        }
+        var startN = Math.ceil(OY / 1000) * 1000;
+        for (var n = startN; n < OY + H; n += 1000) {
+          var sy = worldToScreen(0, n - OY)[1];
+          ctx.moveTo(0, sy);
+          ctx.lineTo(cw, sy);
+        }
+        ctx.stroke();
+
+        // Woodland & Water
+        drawPolyList(M.woodland, '#cdd6bd', '#b4c0a0');
+        drawPolyList(M.waterPolys, '#b3cbd8', '#8ba8b8');
+
+        // Buildings
+        if (cbBuildings.checked) {
+          var useColors = ['#d2cab9', '#dcd6c8', '#b8b1a2', '#bfa58b', '#9e5a50'];
+          for (var u = 0; u < 5; u++) {
+            ctx.fillStyle = useColors[u];
+            for (var bi = 0; bi < M.buildings.length; bi++) {
+              var b = M.buildings[bi];
+              if (b[4] !== u) continue;
+              var sp = worldToScreen(b[0], b[1] + b[3]);
+              var sw = Math.max(1.2, b[2] * cam.zoom);
+              var sh = Math.max(1.2, b[3] * cam.zoom);
+              if (sp[0] + sw < 0 || sp[0] > cw || sp[1] + sh < 0 || sp[1] > ch) continue;
+              ctx.fillRect(sp[0], sp[1], sw, sh);
+            }
+          }
+        }
+
+        // Rail
+        ctx.strokeStyle = '#4e4d49';
+        ctx.lineWidth = Math.max(1.2, cam.zoom * 6);
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (var ri = 0; ri < M.rail.length; ri++) {
+          var rpts = M.rail[ri];
+          var rp0 = worldToScreen(rpts[0], rpts[1]);
+          ctx.moveTo(rp0[0], rp0[1]);
+          for (var rj = 2; rj < rpts.length; rj += 2) {
+            var rpj = worldToScreen(rpts[rj], rpts[rj + 1]);
+            ctx.lineTo(rpj[0], rpj[1]);
+          }
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Roads by rank (4 -> 3 -> 2 -> 1)
+        var roadStyles = {
+          4: { color: '#c4beb0', width: Math.max(0.8, cam.zoom * 5) },
+          3: { color: '#9e9788', width: Math.max(1.2, cam.zoom * 8) },
+          2: { color: cbHighways.checked ? '#b5843c' : '#857d6e', width: Math.max(2.0, cam.zoom * 12) },
+          1: { color: cbHighways.checked ? '#4e754c' : '#57534a', width: Math.max(2.8, cam.zoom * 16) }
+        };
+
+        for (var rank = 4; rank >= 1; rank--) {
+          if (rank === 4 && cam.zoom < baseZoom * 0.9) continue;
+          ctx.strokeStyle = roadStyles[rank].color;
+          ctx.lineWidth = roadStyles[rank].width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          for (var i = 0; i < M.roads.length; i++) {
+            var rd = M.roads[i];
+            if (rd.k !== rank) continue;
+            var pts = rd.p;
+            var p0 = worldToScreen(pts[0], pts[1]);
+            ctx.moveTo(p0[0], p0[1]);
+            for (var j = 2; j < pts.length; j += 2) {
+              var pj = worldToScreen(pts[j], pts[j + 1]);
+              ctx.lineTo(pj[0], pj[1]);
+            }
+          }
+          ctx.stroke();
+        }
+
+        // Major road shields
+        if (cbHighways.checked) {
+          ctx.font = 'bold 10px Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (var li = 0; li < roadLabels.length; li++) {
+            var rl = roadLabels[li];
+            var lp = worldToScreen(rl.x, rl.y);
+            if (lp[0] < 0 || lp[0] > cw || lp[1] < 0 || lp[1] > ch) continue;
+            var tw = ctx.measureText(rl.text).width + 8;
+            ctx.fillStyle = rl.k === 1 ? '#3d5e3b' : '#966b2b';
+            ctx.fillRect(lp[0] - tw / 2, lp[1] - 8, tw, 16);
+            ctx.fillStyle = '#faf8f3';
+            ctx.fillText(rl.text, lp[0], lp[1]);
+          }
+        }
+
+        // Report-It Acoustic Nuisance cluster
+        if (cbAcoustic.checked) {
+          for (var k = 0; k < acousticPts.length; k++) {
+            var ap = worldToScreen(acousticPts[k].x, acousticPts[k].y);
+            ctx.beginPath();
+            ctx.arc(ap[0], ap[1], 5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(158, 49, 36, 0.72)';
+            ctx.fill();
+            ctx.strokeStyle = '#faf8f3';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        }
+
+        // Local businesses & traders
+        if (cbBusinesses && cbBusinesses.checked && Array.isArray(M.businesses)) {
+          ctx.font = '600 10px "Segoe UI", Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          for (var bzi = 0; bzi < M.businesses.length; bzi++) {
+            var bz = M.businesses[bzi];
+            var bp = worldToScreen(bz.x, bz.y);
+            if (bp[0] < -10 || bp[0] > cw + 10 || bp[1] < -10 || bp[1] > ch + 10) continue;
+            ctx.beginPath();
+            ctx.arc(bp[0], bp[1], 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#9e8249';
+            ctx.fill();
+            ctx.strokeStyle = '#1b1a18';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+            if (cam.zoom >= baseZoom * 2.1 || bz.slug) {
+              ctx.fillStyle = '#2a2419';
+              ctx.fillText(bz.name, bp[0] + 6, bp[1]);
+            }
+          }
+        }
+
+        // Civic sites
+        if (cbSites.checked) {
+          ctx.font = '600 10px "Segoe UI", Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          for (var si = 0; si < M.sites.length; si++) {
+            var s = M.sites[si];
+            var sp = worldToScreen(s.x, s.y);
+            if (sp[0] < -10 || sp[0] > cw + 10 || sp[1] < -10 || sp[1] > ch + 10) continue;
+            ctx.fillStyle = '#6e261d';
+            ctx.fillRect(sp[0] - 4, sp[1] - 4, 8, 8);
+            ctx.strokeStyle = '#faf8f3';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(sp[0] - 4, sp[1] - 4, 8, 8);
+            if (cam.zoom >= baseZoom * 1.45 || /Hospital|Interchange/i.test(s.name)) {
+              ctx.fillStyle = '#1b1a18';
+              ctx.fillText(s.name, sp[0] + 7, sp[1]);
+            }
+          }
+        }
+
+        // Selected pin
+        if (selectedPin) {
+          var pp = worldToScreen(selectedPin.x, selectedPin.y);
+          ctx.beginPath();
+          ctx.arc(pp[0], pp[1], 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#6e261d';
+          ctx.fill();
+          ctx.strokeStyle = '#faf8f3';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = 'bold 11px "Segoe UI", Arial, sans-serif';
+          var ptw = ctx.measureText(selectedPin.label).width + 12;
+          ctx.fillStyle = '#1b1a18';
+          ctx.fillRect(pp[0] - ptw / 2, pp[1] - 26, ptw, 17);
+          ctx.fillStyle = '#faf8f3';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(selectedPin.label, pp[0], pp[1] - 17.5);
+        }
+
+        if (scaleEl) {
+          var pct = Math.round((cam.zoom / baseZoom) * 100);
+          scaleEl.textContent = 'Zoom: ' + pct + '%';
+        }
+      }
+
+      function showInspector(title, tag, desc, rows) {
+        inspTitle.textContent = title;
+        inspTag.textContent = tag;
+        inspDesc.textContent = desc;
+        if (rows && rows.length) {
+          inspDl.style.display = 'grid';
+          inspDl.innerHTML = rows.map(function (r) {
+            return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+          }).join('');
+        } else {
+          inspDl.style.display = 'none';
+        }
+      }
+
+      function focusItem(item) {
+        cam.cx = item.x;
+        cam.cy = item.y;
+        cam.zoom = Math.max(cam.zoom, baseZoom * 3.2);
+        selectedPin = { x: item.x, y: item.y, label: item.label.split(' — ')[0] };
+
+        var easting = Math.round(OX + item.x);
+        var northing = Math.round(OY + item.y);
+        var inNorthZone = (item.y > H * 0.62);
+
+        if (item.type === 'business') {
+          var bz = item.meta;
+          var rows = [
+            ['Address', (bz.addr || 'Dregthorpe') + (bz.pc ? ', ' + bz.pc : '')],
+            ['BNG Reference', 'E ' + easting + ', N ' + northing],
+            ['Sector', bz.cat || 'Local Business']
+          ];
+          if (bz.slug) {
+            rows.push(['Directory', '<a href="directory.html#' + bz.slug + '" style="color:#6e261d;font-weight:600;">View advert in Traders Directory &rarr;</a>']);
+          }
+          showInspector(
+            bz.name,
+            bz.cat || 'Local Business',
+            'Registered commercial/industrial premises in Dregthorpe GIS.',
+            rows
+          );
+        } else if (item.type === 'postcode') {
+          var p = item.meta;
+          showInspector(
+            p.pc + (p.st ? ' — ' + p.st : ''),
+            'Postcode Sector',
+            'Addressable postcode unit in Dregthorpe parish GIS register.',
+            [
+              ['BNG Reference', 'E ' + easting + ', N ' + northing],
+              ['Registered Buildings', p.n + ' properties'],
+              ['Refuse Collection', 'Black bin: Tuesdays (subject to depot rota) · Brown bin: Suspended winter'],
+              ['Acoustic Monitoring', inNorthZone ? 'Inside North Ward 02:15–04:00 log zone' : 'Outside North Ward monitoring boundary']
+            ]
+          );
+        } else if (item.type === 'site') {
+          var s = item.meta;
+          showInspector(
+            s.name,
+            s.cls || 'Civic Facility',
+            'Recorded under ' + (s.theme || 'Parish Civic Estate') + ' in Dregthorpe GIS.',
+            [
+              ['BNG Reference', 'E ' + easting + ', N ' + northing],
+              ['Classification', s.cls || 'Public Facility']
+            ]
+          );
+        } else {
+          showInspector(
+            item.label,
+            item.sub,
+            'Adopted highway recorded in Dregthorpe Town Council GIS.',
+            [
+              ['BNG Reference', 'E ' + easting + ', N ' + northing],
+              ['Maintenance Status', 'North Daleshire Highways · Routine winter grit check']
+            ]
+          );
+        }
+        draw();
+      }
+
+      // Pan, pinch-to-zoom & tap-to-inspect interactions
+      var activePointers = new Map();
+      var moved = false;
+      var lastX = 0;
+      var lastY = 0;
+      var pinchDist = 0;
+
+      function getPinchDistance() {
+        var pts = Array.from(activePointers.values());
+        if (pts.length < 2) return 0;
+        return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+
+      wrap.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.gis-zoom-controls')) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        wrap.setPointerCapture(e.pointerId);
+        if (activePointers.size === 1) {
+          moved = false;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.classList.add('is-dragging');
+        } else if (activePointers.size === 2) {
+          moved = true;
+          pinchDist = getPinchDistance();
+        }
+      });
+
+      wrap.addEventListener('pointermove', function (e) {
+        var rect = wrap.getBoundingClientRect();
+        var sx = e.clientX - rect.left;
+        var sy = e.clientY - rect.top;
+        var wpt = screenToWorld(sx, sy);
+        if (coordsEl) {
+          coordsEl.textContent = 'BNG: E ' + Math.round(OX + wpt[0]) + ', N ' + Math.round(OY + wpt[1]);
+        }
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          var newDist = getPinchDistance();
+          if (pinchDist > 0 && newDist > 0) {
+            var factor = newDist / pinchDist;
+            cam.zoom = Math.max(baseZoom * 0.75, Math.min(baseZoom * 10, cam.zoom * factor));
+            draw();
+          }
+          pinchDist = newDist;
+          return;
+        }
+
+        if (activePointers.size === 1) {
+          var dx = e.clientX - lastX;
+          var dy = e.clientY - lastY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+          cam.cx -= dx / cam.zoom;
+          cam.cy += dy / cam.zoom;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          draw();
+        }
+      });
+
+      function endPointer(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        var wasSingleTap = (activePointers.size === 1 && !moved);
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchDist = 0;
+        if (activePointers.size === 1) {
+          var remaining = Array.from(activePointers.values())[0];
+          lastX = remaining.x;
+          lastY = remaining.y;
+        }
+        if (activePointers.size === 0) {
+          wrap.classList.remove('is-dragging');
+        }
+        if (wasSingleTap) {
+          var rect = wrap.getBoundingClientRect();
+          var wpt = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+          var best = null;
+          var bestDist = Infinity;
+          searchIndex.forEach(function (it) {
+            if (it.type === 'road') return;
+            var d = Math.hypot(it.x - wpt[0], it.y - wpt[1]);
+            if (d < bestDist) {
+              bestDist = d;
+              best = it;
+            }
+          });
+          if (best && bestDist * cam.zoom < 34) {
+            focusItem(best);
+          }
+        }
+      }
+
+      wrap.addEventListener('pointerup', endPointer);
+      wrap.addEventListener('pointercancel', endPointer);
+
+      wrap.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var factor = e.deltaY < 0 ? 1.18 : 0.85;
+        cam.zoom = Math.max(baseZoom * 0.75, Math.min(baseZoom * 10, cam.zoom * factor));
+        draw();
+      }, { passive: false });
+
+      document.getElementById('btn-zoom-in').addEventListener('click', function () {
+        cam.zoom = Math.min(baseZoom * 10, cam.zoom * 1.3);
+        draw();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', function () {
+        cam.zoom = Math.max(baseZoom * 0.75, cam.zoom / 1.3);
+        draw();
+      });
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        cam.cx = W * 0.48;
+        cam.cy = H * 0.46;
+        cam.zoom = baseZoom * 1.15;
+        selectedPin = null;
+        draw();
+      });
+
+      [cbBuildings, cbBusinesses, cbSites, cbHighways, cbAcoustic].forEach(function (el) {
+        if (el) el.addEventListener('change', draw);
+      });
+
+      // Live search
+      searchInput.addEventListener('input', function () {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.remove('is-open');
+          searchResults.innerHTML = '';
+          return;
+        }
+        var hits = searchIndex.filter(function (it) {
+          return it.label.toLowerCase().indexOf(q) !== -1 || it.sub.toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 12);
+
+        if (!hits.length) {
+          searchResults.innerHTML = '<div class="gis-result-item"><span>No matching postcode, street, or site in Dregthorpe GIS</span></div>';
+          searchResults.classList.add('is-open');
+          return;
+        }
+
+        searchResults.innerHTML = hits.map(function (h, i) {
+          return (
+            '<button type="button" class="gis-result-item" data-idx="' + i + '">' +
+              '<span>' + h.label + '</span>' +
+              '<span class="gis-result-type">' + h.sub + '</span>' +
+            '</button>'
+          );
+        }).join('');
+        searchResults._hits = hits;
+        searchResults.classList.add('is-open');
+      });
+
+      searchResults.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-idx]');
+        if (!btn || !searchResults._hits) return;
+        var hit = searchResults._hits[parseInt(btn.getAttribute('data-idx'), 10)];
+        if (hit) {
+          searchInput.value = hit.label;
+          searchResults.classList.remove('is-open');
+          focusItem(hit);
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.gis-search-wrap')) {
+          searchResults.classList.remove('is-open');
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    })();
+  </script>
+
+  <script src="data/nav.js"></script>
+  <script src="data/sponsor.js"></script>
+</body>
+</html>

@@ -12,3 +12,9 @@ Before drafting or editing news articles, council minutes, community notices, tr
 ## Keeping Lore Up to Date
 - Whenever a new recurring motif, unexplained incident, historical date, or notable place detail is added to the site, log a brief entry in `lore/THREADS.md`, `lore/TIMELINE.md`, or `lore/PLACES.md`.
 - Always use **Ofcom-reserved UK drama phone ranges** (`01632 960000`–`01632 960999` for landlines, `07700 900000`–`07700 900999` for mobiles). Never use real UK area codes or mobile prefixes.
+
+## Monthly Main Update Process
+When running a monthly edition update (`YYYY-MM`):
+1. Run `python db/vitals.py simulate --month YYYY-MM` and `python db/vitals.py sync-noticeboard --month YYYY-MM` to record random monthly births and deaths in `db/dregthorpe.db` and refresh the **Births & Deaths** section in `data/noticeboard.js`.
+2. Export updated council minutes (`python db/minutes.py export`) and local news (`python db/news.py export`).
+3. Log any new recurring threads or dates in `lore/THREADS.md` and `lore/TIMELINE.md`.
