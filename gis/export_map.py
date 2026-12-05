@@ -286,8 +286,9 @@ def main() -> None:
 
     conn.close()
 
-    # 7. Canonical businesses & institutions from db/dregthorpe.db (linked via db/link_gis.py)
+    # 7. Canonical businesses & planning applications from db/dregthorpe.db (linked via db/link_gis.py)
     businesses: list[dict[str, Any]] = []
+    planning: list[dict[str, Any]] = []
     db_path = ROOT / "db" / "dregthorpe.db"
     if db_path.exists():
         db_conn = sqlite3.connect(db_path)
@@ -315,6 +316,29 @@ def main() -> None:
                             "slug": slug or "",
                         }
                     )
+            has_plan = db_conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='planning_applications'"
+            ).fetchone()
+            if has_plan:
+                for ref, addr, proposal, status, note, easting, northing in db_conn.execute(
+                    """
+                    SELECT ref, address, proposal, status, decision_note, easting, northing
+                    FROM planning_applications
+                    WHERE easting IS NOT NULL AND northing IS NOT NULL
+                    ORDER BY id
+                    """
+                ):
+                    planning.append(
+                        {
+                            "ref": ref,
+                            "addr": addr,
+                            "prop": proposal,
+                            "st": status,
+                            "note": note,
+                            "x": int(round(easting - min_x)),
+                            "y": int(round(northing - min_y)),
+                        }
+                    )
         finally:
             db_conn.close()
 
@@ -328,6 +352,7 @@ def main() -> None:
         "roads": roads,
         "sites": sites,
         "businesses": businesses,
+        "planning": planning,
         "buildings": buildings,
         "postcodes": postcodes,
     }

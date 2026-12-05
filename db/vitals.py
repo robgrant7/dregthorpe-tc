@@ -167,14 +167,32 @@ def simulate_deaths(
     ref_date = win_end
 
     # Only select non-key living residents (notoriety < 60 protects councillors & town figures)
-    rows = conn.execute(
-        """
-        SELECT id, first_name, last_name, date_of_birth, gender, occupation, household_id
-        FROM people
-        WHERE status = 'alive' AND notoriety_score < 60
-        ORDER BY id
-        """
-    ).fetchall()
+    has_buildings = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='buildings'"
+    ).fetchone()
+    if has_buildings:
+        rows = conn.execute(
+            """
+            SELECT p.id, p.first_name, p.last_name, p.date_of_birth, p.gender, p.occupation, p.household_id,
+                   b.street, b.postcode
+            FROM people p
+            LEFT JOIN buildings b ON p.building_id = b.id
+            WHERE p.status = 'alive' AND p.notoriety_score < 60
+            ORDER BY p.id
+            """
+        ).fetchall()
+    else:
+        rows = [
+            (*r, None, None)
+            for r in conn.execute(
+                """
+                SELECT id, first_name, last_name, date_of_birth, gender, occupation, household_id
+                FROM people
+                WHERE status = 'alive' AND notoriety_score < 60
+                ORDER BY id
+                """
+            ).fetchall()
+        ]
 
     candidates: list[tuple[dict[str, Any], float]] = []
     for r in rows:
@@ -186,6 +204,8 @@ def simulate_deaths(
             "gender": r[4],
             "occupation": r[5],
             "household_id": r[6],
+            "street": r[7],
+            "postcode": r[8],
         }
         age = age_on(person["date_of_birth"], ref_date)
         if age >= 85:
@@ -259,10 +279,15 @@ def simulate_deaths(
             place_phrase = DEATH_PLACES_YOUNGER[idx % len(DEATH_PLACES_YOUNGER)]
 
         occ = (p["occupation"] or "").strip()
+        street = (p.get("street") or "").strip()
+        pc = (p.get("postcode") or "").strip()
+        addr_part = f"of {street} ({pc})" if (street and pc) else (f"of {street}" if street else "in Dregthorpe")
         occ_clause = ""
         if occ and occ.lower().startswith("retired "):
             former = occ[8:].strip().lower()
-            occ_clause = f" Formerly a {former} in Dregthorpe."
+            occ_clause = f" Formerly a {former}, {addr_part}."
+        elif street:
+            occ_clause = f" Formerly {addr_part}."
 
         kin_parts: list[str] = []
         if spouse_row:

@@ -41,7 +41,7 @@ BUSINESSES = [
     (17, "Aldi Supermarket", "Retail", "Commercial / High Street", "Aldi Roundabout, Dregthorpe", None),
     (19, "Bank End Motors", "Trades & Motors", "Industrial / Warehouse", "Arches 2 & 3, Bank End Road", None),
     (20, "Calder Way Skips & Metals", "Trades & Motors", "Industrial / Warehouse", "Plot 3, Calder Way Trading Estate", "calder-way-skips"),
-    (21, "Gallowgate Monumental Masons & Clearances", "Services", "Industrial / Warehouse", "1 Gallowgate Yard, St. Jude's", None),
+    (21, "Gallowgate Monumental Masons & Clearances", "Services", "Industrial / Warehouse", "1 Gallowgate Yard, St. Jude's", "gallowgate-masons"),
     (22, "Pennine Properties & Lettings", "Services", "Commercial / High Street", "12 New Mill Parade, Dregthorpe", None),
     (23, "Hinchliffe Taxis", "Transport", "Commercial / High Street", "Station Approach Rank", None),
     (24, "Thackray Mobility & Repairs", "Trades & Motors", "Commercial / High Street", "29 Low Moor Road, Dregthorpe", None),
@@ -59,11 +59,13 @@ BUSINESSES = [
     (105, "Cut Side Pie & Crust", "Food & Drink", "Commercial / High Street", "18 Low Moor Road, Dregthorpe", None),
     (106, "Wadsworth Ironmongery", "Retail", "Commercial / High Street", "14 Market Place, Dregthorpe", None),
     (107, "Calder Valley Pharmacy", "Retail", "Commercial / High Street", "11 Market Place, Dregthorpe", None),
-    (108, "Kenyon & Co. Solicitors", "Services", "Commercial / High Street", "Above 11 Market Place, Dregthorpe", None),
+    (108, "Kenyon & Co. Solicitors", "Services", "Commercial / High Street", "Above 11 Market Place, Dregthorpe", "kenyon-solicitors"),
     (109, "Shear Elegance Hair Salon", "Retail", "Commercial / High Street", "19 Market Place, Dregthorpe", None),
     (110, "Pithead News & Off-Licence", "Retail", "Commercial / High Street", "3 Colliery Road, Dregthorpe", None),
     (111, "Station Approach Greasy Spoon", "Food & Drink", "Commercial / High Street", "4 Station Approach, Dregthorpe", None),
     (112, "Market Place Post Office", "Services", "Commercial / High Street", "Market Place, Dregthorpe", None),
+    (113, "R. Halliwell Plumbing & Heating", "Trades & Motors", "Industrial / Warehouse", "Dregthorpe", "halliwell-plumbing"),
+    (114, "P. Mahmood Electrical Services", "Trades & Motors", "Industrial / Warehouse", "Dregthorpe", "mahmood-electrical"),
 ]
 
 
@@ -236,6 +238,128 @@ def main() -> None:
         db.executemany(
             "UPDATE buildings SET postcode = COALESCE(postcode, ?), full_address = COALESCE(full_address, ?) WHERE id = ?",
             bldg_pc_updates,
+        )
+
+        # 3. Seed realistic parish Planning Applications anchored to real GIS UPRNs
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS planning_applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ref TEXT NOT NULL UNIQUE,
+                building_id INTEGER REFERENCES buildings (id) ON DELETE SET NULL,
+                address TEXT NOT NULL,
+                proposal TEXT NOT NULL,
+                status TEXT NOT NULL,
+                decision_note TEXT NOT NULL,
+                easting REAL,
+                northing REAL
+            )
+            """
+        )
+        db.execute("DELETE FROM planning_applications")
+
+        sample_res = db.execute(
+            """
+            SELECT id, full_address, easting, northing
+            FROM buildings
+            WHERE building_use IN ('Residential', 'Terraced Housing')
+              AND full_address IS NOT NULL AND easting IS NOT NULL
+            ORDER BY id
+            """
+        ).fetchall()
+
+        def pick_res(idx: int) -> tuple[int, str, float, float]:
+            return sample_res[(idx * 733) % len(sample_res)]
+
+        cut_side_emp = db.execute(
+            "SELECT building_id, address_label, postcode, easting, northing FROM employers WHERE id = 13"
+        ).fetchone()
+        leisure_emp = db.execute(
+            "SELECT building_id, address_label, postcode, easting, northing FROM employers WHERE id = 7"
+        ).fetchone()
+
+        r1 = pick_res(1)
+        r2 = pick_res(2)
+        r3 = pick_res(3)
+        r4 = pick_res(4)
+
+        planning_rows = [
+            (
+                "26/0184/FUL",
+                r1[0],
+                r1[1],
+                "Retrospective permission for 8ft timber pigeon loft and galvanised roof overhang in rear yard.",
+                "Refused",
+                "Refused on grounds of overbearing massing and loss of neighbour's coal-bunker light.",
+                r1[2],
+                r1[3],
+            ),
+            (
+                "26/0191/HMO",
+                r2[0],
+                r2[1],
+                "Change of use from 3-bed terraced dwelling to 6-bed House in Multiple Occupation (HMO).",
+                "Pending",
+                "Referred to Planning & Highways Committee; 14 neighbour objections logged regarding bin storage.",
+                r2[2],
+                r2[3],
+            ),
+            (
+                "26/0198/HOU",
+                r3[0],
+                r3[1],
+                "Replacement of timber sash frames with brown woodgrain uPVC double glazing to front elevation.",
+                "Approved",
+                "Approved with condition that trickle vents remain matte dark brown.",
+                r3[2],
+                r3[3],
+            ),
+            (
+                "26/0203/FUL",
+                r4[0],
+                r4[1],
+                "Erection of single-storey brick lean-to and concrete hardstanding for three-wheel mobility scooter.",
+                "Approved",
+                "Approved; standard surface-water drainage note attached.",
+                r4[2],
+                r4[3],
+            ),
+        ]
+
+        if cut_side_emp:
+            planning_rows.append(
+                (
+                    "26/0176/VAR",
+                    cut_side_emp[0],
+                    f"The Cut Side Tap, {cut_side_emp[1]} ({cut_side_emp[2]})",
+                    "Placement of six stained-oak benches on canal wharf and Saturday acoustic music.",
+                    "Deferred",
+                    "Deferred until May 2027 pending decibel readings and confirmation benches are chained indoors by 18:30.",
+                    cut_side_emp[3],
+                    cut_side_emp[4],
+                )
+            )
+        if leisure_emp:
+            planning_rows.append(
+                (
+                    "26/0210/LBC",
+                    leisure_emp[0],
+                    f"Dregthorpe Leisure Centre, {leisure_emp[1]} ({leisure_emp[2]})",
+                    "Roof slate replacement and structural ridge repair above 25m shallow end.",
+                    "Deferred",
+                    "Deferred pending Feasibility Review Stage IV (Full Council resolution 26/11.2).",
+                    leisure_emp[3],
+                    leisure_emp[4],
+                )
+            )
+
+        db.executemany(
+            """
+            INSERT INTO planning_applications (
+                ref, building_id, address, proposal, status, decision_note, easting, northing
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            planning_rows,
         )
         db.commit()
 

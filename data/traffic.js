@@ -264,6 +264,7 @@
     // 1. A6903 Damson Way (dual carriageway)
     if (isAmPeak || isPmPeak) {
       rows.push({
+        routeKey: 'A6903',
         route: 'A6903 Damson Way',
         badge: 'slow',
         label: 'Slow',
@@ -275,6 +276,7 @@
       });
     } else if (hashInt(t.daySeed + 41) % 3 === 0 && !isLateNight) {
       rows.push({
+        routeKey: 'A6903',
         route: 'A6903 Damson Way',
         badge: 'lights',
         label: 'Lane Closed',
@@ -285,6 +287,7 @@
       });
     } else {
       rows.push({
+        routeKey: 'A6903',
         route: 'A6903 Damson Way',
         badge: 'clear',
         label: 'Clear',
@@ -297,6 +300,7 @@
     // 2. A6716 Ironworks Road / Bridge Street
     if (hashInt(t.daySeed + 83) % 2 === 0 && !isLateNight) {
       rows.push({
+        routeKey: 'A6716',
         route: 'A6716 Bridge St',
         badge: 'lights',
         label: 'Temp Lights',
@@ -307,6 +311,7 @@
       });
     } else if (isAmPeak || isPmPeak) {
       rows.push({
+        routeKey: 'A6716',
         route: 'A6716 Ironworks Rd',
         badge: 'slow',
         label: 'Slow',
@@ -314,6 +319,7 @@
       });
     } else {
       rows.push({
+        routeKey: 'A6716',
         route: 'A6716 Bridge St',
         badge: 'clear',
         label: 'Clear',
@@ -324,6 +330,7 @@
     // 3. B6680 Slack Hill / Engine Lane
     if (wx.isMisty || wx.tempC <= 2) {
       rows.push({
+        routeKey: 'B6680',
         route: 'B6680 Slack Hill',
         badge: 'slow',
         label: 'Caution',
@@ -333,6 +340,7 @@
       });
     } else if (hashInt(t.slotSeed + 19) % 4 === 0 && !isLateNight) {
       rows.push({
+        routeKey: 'B6680',
         route: 'B6680 Engine Lane',
         badge: 'slow',
         label: 'Slow',
@@ -343,6 +351,7 @@
       });
     } else {
       rows.push({
+        routeKey: 'B6680',
         route: 'B6680 Slack Hill',
         badge: 'clear',
         label: 'Clear',
@@ -353,6 +362,7 @@
     // 4. B6404 Engine Road / Birk Road
     if (hashInt(t.daySeed + 127) % 3 === 1 && !isLateNight) {
       rows.push({
+        routeKey: 'B6404',
         route: 'B6404 Engine Rd',
         badge: 'lights',
         label: 'Roadworks',
@@ -363,6 +373,7 @@
       });
     } else {
       rows.push({
+        routeKey: 'B6404',
         route: 'B6404 Engine Rd',
         badge: 'clear',
         label: 'Clear',
@@ -373,6 +384,7 @@
     // 5. Local / Colliery Road / North Ward
     if (isLateNight) {
       rows.push({
+        routeKey: 'Colliery Road',
         route: 'Colliery Rd / North',
         badge: 'clear',
         label: 'Clear',
@@ -380,6 +392,7 @@
       });
     } else if (isFriChippy) {
       rows.push({
+        routeKey: 'Colliery Road',
         route: 'Colliery Road',
         badge: 'slow',
         label: 'Slow',
@@ -387,6 +400,7 @@
       });
     } else if (isSatMatch) {
       rows.push({
+        routeKey: 'Colliery Road',
         route: 'Colliery Road',
         badge: 'slow',
         label: 'Busy',
@@ -394,6 +408,7 @@
       });
     } else if (wx.isWet) {
       rows.push({
+        routeKey: 'Colliery Road',
         route: 'Colliery Road',
         badge: 'slow',
         label: 'Surface Water',
@@ -401,6 +416,7 @@
       });
     } else {
       rows.push({
+        routeKey: 'Colliery Road',
         route: 'Colliery Road',
         badge: 'clear',
         label: 'Clear',
@@ -470,6 +486,20 @@
       slot.innerHTML = html;
     });
   }
+
+  window.DREGTHORPE_TRAFFIC_API = {
+    getLiveStatus: function () {
+      var t = ukNow();
+      var wx = getBleakWeather(t);
+      var traffic = buildTraffic(t, wx);
+      return {
+        time: t,
+        weather: wx,
+        rows: traffic.rows,
+        busStatus: traffic.busStatus
+      };
+    }
+  };
 
   renderAll();
   window.setInterval(renderAll, 60000);

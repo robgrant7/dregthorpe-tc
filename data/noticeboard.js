@@ -187,7 +187,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "official",
         kicker: "BEREAVEMENT",
         title: "DEATH: IQBAL, Kevin",
-        body: "Passed away on 30 November at home, aged 71. Formerly a railway worker in Dregthorpe. Interment at St. Jude's churchyard on 11 December at 11:30. Refreshments afterwards at the Miners' Welfare (bring a coat, boiler still awaiting part). No flowers by request. Any queries regarding the allotment shed to be directed to the family, not the committee.",
+        body: "Passed away on 30 November at home, aged 71. Formerly a railway worker, of Mire Avenue (DG2 3EA). Interment at St. Jude's churchyard on 11 December at 11:30. Refreshments afterwards at the Miners' Welfare (bring a coat, boiler still awaiting part). No flowers by request. Any queries regarding the allotment shed to be directed to the family, not the committee.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
       },
@@ -196,7 +196,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "official",
         kicker: "BEREAVEMENT",
         title: "DEATH: PATEL, Linda",
-        body: "On 27 November, at Bramley Park Nursing Home, aged 88. Formerly a factory worker in Dregthorpe. Brief service at Barnsley Crematorium on 11 December at 10:30\u2014strictly no eulogies, as requested. Donations to Hargreaves District Hospital League of Friends. Funeral tea strictly 13:00\u201314:30.",
+        body: "On 27 November, at Bramley Park Nursing Home, aged 88. Formerly a factory worker, of Flint Street (DG1 6RD). Brief service at Barnsley Crematorium on 11 December at 10:30\u2014strictly no eulogies, as requested. Donations to Hargreaves District Hospital League of Friends. Funeral tea strictly 13:00\u201314:30.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
       },
@@ -205,7 +205,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "official",
         kicker: "BEREAVEMENT",
         title: "DEATH: SYKES, Paul",
-        body: "Died at Hargreaves District Hospital on 20 November, aged 73. Formerly a steelworker in Dregthorpe. Husband of Sylvia. Private committal on 3 December at 13:30; friends welcome afterwards at The Pithead Arms (first round on the estate, after that you are on your own). Family flowers only; donations if desired to Dregthorpe Miners' Welfare Institute. Will be missed by most of the street.",
+        body: "Died at Hargreaves District Hospital on 20 November, aged 73. Formerly a steelworker, of Wick Road (DG1 2TU). Husband of Sylvia. Private committal on 3 December at 13:30; friends welcome afterwards at The Pithead Arms (first round on the estate, after that you are on your own). Family flowers only; donations if desired to Dregthorpe Miners' Welfare Institute. Will be missed by most of the street.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
       }

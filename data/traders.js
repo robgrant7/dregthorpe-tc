@@ -73,6 +73,66 @@ window.DREGTHORPE_TRADERS = {
       phone: "01632 960142 / 07700 900142",
       address: "Plot 3, Calder Way Trading Estate, Dregthorpe",
       smallprint: "Licensed waste carrier. Strictly no tipping outside the gates after 5pm (cameras on)."
+    },
+    {
+      id: "gallowgate-masons",
+      category: "services",
+      size: "half",
+      layout: "washed-bg",
+      name: "GALLOWGATE & SON",
+      formerly: "Incorporating H. Gallowgate (Masons) — Established 1963",
+      subhead: "Monumental Masons & Discreet House Clearances",
+      image: "images/home/st-judes-terraces.jpg",
+      imageAlt: "Overcast Yorkshire hillside and St. Jude's terraces",
+      note: "Quiet, unsentimental service across Dregthorpe and North Daleshire. All enquiries treated in confidence.",
+      bullets: [
+        "Yorkshire gritstone & granite headstones carved and re-leaded",
+        "Additional inscriptions cut on site",
+        "Full bereavement & sudden-departure house clearances (4-hour turnaround)",
+        "Furniture, correspondence & outbuildings cleared without fuss"
+      ],
+      phone: "01632 960103",
+      address: "1 Gallowgate Yard, St. Jude's, Dregthorpe",
+      smallprint: "Cash paid for pre-1970 workshop tools. Closed Sunday mornings."
+    },
+    {
+      id: "kenyon-solicitors",
+      category: "services",
+      size: "quarter",
+      layout: "plain-box",
+      name: "KENYON & CO.",
+      subhead: "Solicitors · Market Place",
+      note: "Specialising in Wills, Probate, Lasting Power of Attorney & Residential Boundary Disputes.",
+      formerly: "A. Kenyon LLB · Regulated by the SRA",
+      phone: "01632 960900",
+      address: "First Floor, Above Calder Valley Pharmacy, Market Place",
+      smallprint: "By appointment Mon–Fri 09:00–17:00. Stairs only (no lift)."
+    },
+    {
+      id: "halliwell-plumbing",
+      category: "trades",
+      size: "quarter",
+      layout: "dark-header",
+      name: "R. HALLIWELL PLUMBING",
+      subhead: "Boilers · Radiators · Burst Pipes",
+      note: "Gas Safe registered. Landlord certificates, cold radiators bled, outside taps & bathroom repairs. No job too small within 5 miles of Dregthorpe.",
+      formerly: "(No weekend call-outs unless water is coming through a ceiling)",
+      phone: "01632 960341 / 07700 900341",
+      address: "Dregthorpe, DG2",
+      smallprint: "Free written estimates. Parts paid on delivery."
+    },
+    {
+      id: "mahmood-electrical",
+      category: "trades",
+      size: "quarter",
+      layout: "plain-box",
+      name: "P. MAHMOOD ELECTRICAL",
+      subhead: "Domestic & Commercial Electrician",
+      note: "Consumer unit upgrades, EICR landlord safety certificates, rewires, security lighting & fault finding. Part P registered.",
+      formerly: "Covering Dregthorpe, Low Moor & Barnsley",
+      phone: "07700 900518",
+      address: "Dregthorpe, DG1",
+      smallprint: "Text or leave voicemail during working hours."
     }
   ]
 };

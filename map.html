@@ -412,6 +412,8 @@
     .swatch--wood { background-color: #c7d1b6; }
     .swatch--civic { background-color: #6e261d; }
     .swatch--business { background-color: #9e8249; border-radius: 50%; width: 9px; height: 9px; }
+    .swatch--planning { background-color: #2c5270; width: 9px; height: 9px; transform: rotate(45deg); }
+    .swatch--traffic { background-color: #c24628; }
     .swatch--acoustic { background-color: #9e3124; border-radius: 50%; width: 9px; height: 9px; }
 
     /* Inspector Panel */
@@ -585,8 +587,9 @@
         <div class="gis-layers">
           <label class="gis-layer-label"><input type="checkbox" id="layer-buildings" checked> Buildings (7,815)</label>
           <label class="gis-layer-label"><input type="checkbox" id="layer-businesses" checked> Local Businesses</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-planning" checked> Planning Apps</label>
           <label class="gis-layer-label"><input type="checkbox" id="layer-sites" checked> Civic &amp; Schools</label>
-          <label class="gis-layer-label"><input type="checkbox" id="layer-highways" checked> Major Routes</label>
+          <label class="gis-layer-label"><input type="checkbox" id="layer-highways" checked> Live Highways</label>
           <label class="gis-layer-label"><input type="checkbox" id="layer-acoustic"> Report-It: Acoustic Nuisance</label>
         </div>
       </section>
@@ -611,6 +614,8 @@
           <span class="legend-item"><span class="swatch swatch--wood"></span>Woodland</span>
           <span class="legend-item"><span class="swatch swatch--civic"></span>Civic Site</span>
           <span class="legend-item"><span class="swatch swatch--business"></span>Local Business</span>
+          <span class="legend-item"><span class="swatch swatch--planning"></span>Planning App</span>
+          <span class="legend-item"><span class="swatch swatch--traffic"></span>Live Delay / Works</span>
           <span class="legend-item"><span class="swatch swatch--acoustic"></span>Acoustic Report (02:15)</span>
         </div>
       </div>
@@ -636,6 +641,7 @@
   </div>
 
   <script src="data/map-data.js"></script>
+  <script src="data/traffic.js"></script>
   <script>
     (function () {
       var M = window.DREGTHORPE_MAP;
@@ -649,6 +655,7 @@
 
       var cbBuildings = document.getElementById('layer-buildings');
       var cbBusinesses = document.getElementById('layer-businesses');
+      var cbPlanning = document.getElementById('layer-planning');
       var cbSites = document.getElementById('layer-sites');
       var cbHighways = document.getElementById('layer-highways');
       var cbAcoustic = document.getElementById('layer-acoustic');
@@ -679,8 +686,18 @@
         acousticPts.push({ x: ax, y: ay, ref: 'RPT-26-' + String(4102 + ai * 17) });
       }
 
-      // Build searchable index (businesses + civic sites + postcodes + unique named roads)
+      // Build searchable index (planning + businesses + civic sites + postcodes + unique named roads)
       var searchIndex = [];
+      (M.planning || []).forEach(function (pl) {
+        searchIndex.push({
+          label: pl.ref + ' — ' + pl.addr,
+          sub: 'Planning (' + pl.st + ')',
+          type: 'planning',
+          x: pl.x,
+          y: pl.y,
+          meta: pl
+        });
+      });
       (M.businesses || []).forEach(function (b) {
         searchIndex.push({
           label: b.name,
@@ -799,6 +816,16 @@
         }
       }
 
+      function getLiveTrafficMap() {
+        var map = {};
+        if (!window.DREGTHORPE_TRAFFIC_API) return map;
+        var live = window.DREGTHORPE_TRAFFIC_API.getLiveStatus();
+        (live.rows || []).forEach(function (r) {
+          if (r.routeKey) map[r.routeKey] = r;
+        });
+        return map;
+      }
+
       function draw() {
         var rect = wrap.getBoundingClientRect();
         var cw = rect.width;
@@ -893,6 +920,29 @@
           ctx.stroke();
         }
 
+        // Live Traffic Overlay on affected GIS road segments
+        if (cbHighways.checked) {
+          var liveMap = getLiveTrafficMap();
+          for (var ti = 0; ti < M.roads.length; ti++) {
+            var trd = M.roads[ti];
+            var tInfo = (trd.r && liveMap[trd.r]) || (trd.n && liveMap[trd.n]);
+            if (!tInfo || tInfo.badge === 'clear') continue;
+            var tpts = trd.p;
+            ctx.strokeStyle = (tInfo.badge === 'lights' || tInfo.badge === 'delay') ? '#c24628' : '#d08c24';
+            ctx.lineWidth = Math.max(3.2, cam.zoom * 19);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            var tp0 = worldToScreen(tpts[0], tpts[1]);
+            ctx.moveTo(tp0[0], tp0[1]);
+            for (var tj = 2; tj < tpts.length; tj += 2) {
+              var tpj = worldToScreen(tpts[tj], tpts[tj + 1]);
+              ctx.lineTo(tpj[0], tpj[1]);
+            }
+            ctx.stroke();
+          }
+        }
+
         // Major road shields
         if (cbHighways.checked) {
           ctx.font = 'bold 10px Consolas, monospace';
@@ -943,6 +993,31 @@
             if (cam.zoom >= baseZoom * 2.1 || bz.slug) {
               ctx.fillStyle = '#2a2419';
               ctx.fillText(bz.name, bp[0] + 6, bp[1]);
+            }
+          }
+        }
+
+        // Planning Applications (blue-slate diamond markers)
+        if (cbPlanning && cbPlanning.checked && Array.isArray(M.planning)) {
+          ctx.font = '600 10px Consolas, monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          for (var pli = 0; pli < M.planning.length; pli++) {
+            var pl = M.planning[pli];
+            var plp = worldToScreen(pl.x, pl.y);
+            if (plp[0] < -12 || plp[0] > cw + 12 || plp[1] < -12 || plp[1] > ch + 12) continue;
+            ctx.save();
+            ctx.translate(plp[0], plp[1]);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = '#2c5270';
+            ctx.fillRect(-4.5, -4.5, 9, 9);
+            ctx.strokeStyle = '#faf8f3';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(-4.5, -4.5, 9, 9);
+            ctx.restore();
+            if (cam.zoom >= baseZoom * 1.4) {
+              ctx.fillStyle = '#1f3b52';
+              ctx.fillText(pl.ref, plp[0] + 8, plp[1]);
             }
           }
         }
@@ -1019,7 +1094,19 @@
         var northing = Math.round(OY + item.y);
         var inNorthZone = (item.y > H * 0.62);
 
-        if (item.type === 'business') {
+        if (item.type === 'planning') {
+          var pl = item.meta;
+          showInspector(
+            'Planning Ref ' + pl.ref,
+            'Status: ' + pl.st,
+            pl.prop,
+            [
+              ['Site Address', pl.addr],
+              ['BNG Reference', 'E ' + easting + ', N ' + northing],
+              ['Decision / Note', pl.note]
+            ]
+          );
+        } else if (item.type === 'business') {
           var bz = item.meta;
           var rows = [
             ['Address', (bz.addr || 'Dregthorpe') + (bz.pc ? ', ' + bz.pc : '')],
@@ -1060,14 +1147,18 @@
             ]
           );
         } else {
+          var liveMap = getLiveTrafficMap();
+          var rd = item.meta || {};
+          var tInfo = (rd.r && liveMap[rd.r]) || (rd.n && liveMap[rd.n]);
+          var roadRows = [
+            ['BNG Reference', 'E ' + easting + ', N ' + northing],
+            ['Live Highways', tInfo ? (tInfo.label + ' — ' + tInfo.note) : 'Clear · No reported disruption']
+          ];
           showInspector(
             item.label,
-            item.sub,
+            tInfo && tInfo.badge !== 'clear' ? ('Live: ' + tInfo.label) : item.sub,
             'Adopted highway recorded in Dregthorpe Town Council GIS.',
-            [
-              ['BNG Reference', 'E ' + easting + ', N ' + northing],
-              ['Maintenance Status', 'North Daleshire Highways · Routine winter grit check']
-            ]
+            roadRows
           );
         }
         draw();
@@ -1193,9 +1284,10 @@
         draw();
       });
 
-      [cbBuildings, cbBusinesses, cbSites, cbHighways, cbAcoustic].forEach(function (el) {
+      [cbBuildings, cbBusinesses, cbPlanning, cbSites, cbHighways, cbAcoustic].forEach(function (el) {
         if (el) el.addEventListener('change', draw);
       });
+      window.setInterval(draw, 60000);
 
       // Live search
       searchInput.addEventListener('input', function () {
