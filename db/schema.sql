@@ -252,3 +252,84 @@ CREATE TABLE IF NOT EXISTS housing_events (
 
 CREATE INDEX IF NOT EXISTS idx_housing_events_month ON housing_events (event_month);
 CREATE INDEX IF NOT EXISTS idx_housing_events_bldg ON housing_events (building_id);
+
+-- 11. Community Noticeboard Slips (SQLite-backed with expiry dates)
+CREATE TABLE IF NOT EXISTS noticeboard_slips (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ref TEXT NOT NULL UNIQUE,
+    section_id TEXT NOT NULL CHECK (
+        section_id IN ('small-ads', 'lost-found', 'clubs-events', 'services-trades')
+    ),
+    format TEXT NOT NULL DEFAULT 'typed' CHECK (
+        format IN ('postcard', 'typed', 'flyer', 'trade', 'official')
+    ),
+    kicker TEXT,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    posted_by TEXT NOT NULL DEFAULT 'Clerk',
+    expires_label TEXT NOT NULL DEFAULT 'Indefinite',
+    expires_on TEXT CHECK (
+        expires_on IS NULL OR expires_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    posted_date TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d', 'now')),
+    person_id INTEGER REFERENCES people (id) ON DELETE SET NULL,
+    status TEXT NOT NULL DEFAULT 'active' CHECK (
+        status IN ('active', 'expired', 'archived')
+    ),
+    sort_order INTEGER NOT NULL DEFAULT 100,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_noticeboard_slips_section ON noticeboard_slips (section_id, status);
+CREATE INDEX IF NOT EXISTS idx_noticeboard_slips_expires ON noticeboard_slips (expires_on);
+
+-- 12. Discrete-Event Simulation Queue
+CREATE TABLE IF NOT EXISTS sim_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_key TEXT UNIQUE,
+    scheduled_date TEXT NOT NULL CHECK (
+        scheduled_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    event_type TEXT NOT NULL,
+    tier TEXT NOT NULL DEFAULT 'auto' CHECK (
+        tier IN ('auto', 'editorial', 'signoff')
+    ),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (
+        status IN ('pending', 'drafted', 'done', 'skipped')
+    ),
+    parent_event_id INTEGER REFERENCES sim_events (id) ON DELETE SET NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}' CHECK (
+        json_valid(payload_json) AND json_type(payload_json) = 'object'
+    ),
+    result_note TEXT,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    processed_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_sim_events_sched ON sim_events (scheduled_date, status);
+CREATE INDEX IF NOT EXISTS idx_sim_events_type ON sim_events (event_type, status);
+
+-- 13. Discrete-Event Simulation Key-Value State
+CREATE TABLE IF NOT EXISTS sim_state (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+-- 14. Structured Lore Thread Tracker (Cooldowns & Guardrails)
+CREATE TABLE IF NOT EXISTS sim_threads (
+    slug TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL CHECK (
+        category IN ('uncanny', 'civic', 'annual', 'character')
+    ),
+    status TEXT NOT NULL DEFAULT 'active' CHECK (
+        status IN ('active', 'dormant', 'resolved')
+    ),
+    last_touched_date TEXT CHECK (
+        last_touched_date IS NULL OR last_touched_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    cooldown_days INTEGER NOT NULL DEFAULT 28,
+    never_explain INTEGER NOT NULL DEFAULT 0 CHECK (never_explain IN (0, 1)),
+    notes TEXT
+);

@@ -1,0 +1,133 @@
+name: Dregthorpe Daily Tick
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC (06:00 GMT / 07:00 BST)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional override date (YYYY-MM-DD, defaults to UK today)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run only (do not commit or open PR)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dregthorpe-daily-tick
+  cancel-in-progress: false
+
+jobs:
+  daily-tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run daily discrete-event tick
+        id: tick
+        run: |
+          ARGS="--json-out /tmp/tick-summary.json"
+          if [ -n "${{ inputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ inputs.date }}"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python scripts/tick.py $ARGS
+
+          python - <<'PY'
+          import json, os
+          with open("/tmp/tick-summary.json", encoding="utf-8") as f:
+              s = json.load(f)
+          signoff = len(s.get("signoff_due", [])) > 0
+          ym = s["date"][:7]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"tick_date={s['date']}\n")
+              out.write(f"tick_month={ym}\n")
+              out.write(f"needs_signoff={'true' if signoff else 'false'}\n")
+          PY
+
+      - name: Run canon & tone guardrail linter
+        run: python scripts/lint_canon.py
+
+      - name: Check for repository changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Monthly Sign-Off PR (1st-of-month main run)
+        id: signoff_pr
+        if: ${{ inputs.dry_run != true && steps.changes.outputs.has_changes == 'true' && steps.tick.outputs.needs_signoff == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MONTH="${{ steps.tick.outputs.tick_month }}"
+          BRANCH="monthly/${MONTH}"
+          git config user.name "Dregthorpe Town Clerk (Bot)"
+          git config user.email "clerk-bot@dregthorpe.invalid"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "edition(${MONTH}): monthly main run & newsletter sign-off"
+          git push --force origin "$BRANCH"
+
+          BODY_FILE="sim/pending/${MONTH}-monthly-signoff.md"
+          if [ ! -f "$BODY_FILE" ]; then
+            echo "Monthly main run for ${MONTH}. Review and merge before dispatching newsletter." > /tmp/pr-body.md
+            BODY_FILE="/tmp/pr-body.md"
+          fi
+
+          if gh pr view "$BRANCH" >/dev/null 2>&1; then
+            gh pr edit "$BRANCH" --body-file "$BODY_FILE"
+            PR_URL=$(gh pr view "$BRANCH" --json url -q .url)
+          else
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Monthly Edition & Newsletter Sign-Off: ${MONTH}" \
+              --body-file "$BODY_FILE")
+          fi
+          echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Auto-commit regular daily tick to main
+        id: auto_commit
+        if: ${{ inputs.dry_run != true && steps.changes.outputs.has_changes == 'true' && steps.tick.outputs.needs_signoff != 'true' }}
+        run: |
+          DATE="${{ steps.tick.outputs.tick_date }}"
+          git config user.name "Dregthorpe Town Clerk (Bot)"
+          git config user.email "clerk-bot@dregthorpe.invalid"
+          git add -A
+          git commit -m "chore(sim): daily parish tick ${DATE}"
+          git push origin main
+          SHA=$(git rev-parse HEAD)
+          echo "commit_url=${{ github.server_url }}/${{ github.repository }}/commit/${SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Send daily parish digest email
+        if: ${{ inputs.dry_run != true }}
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          DIGEST_TO: robgrant7@gmail.com
+          PR_URL: ${{ steps.signoff_pr.outputs.pr_url }}
+          COMMIT_URL: ${{ steps.auto_commit.outputs.commit_url }}
+        run: python scripts/send_daily_digest.py --summary /tmp/tick-summary.json

@@ -25,3 +25,11 @@ When running a monthly edition update (`YYYY-MM`):
 7. **Local Traders (Quarterly / As Needed):** Update the `edition` stamp in `data/traders.js` each quarter and add any newly promoted local business advert (linked via `db/link_gis.py`).
 8. **EmailOctopus Dispatch:** Run `python scripts/build_newsletter.py --month YYYY-MM` to generate `editions/YYYY-MM-newsletter.html` and `.txt`.
 9. **Update Lore Memory:** Log new threads, character developments, annual winners, or dates in `lore/THREADS.md`, `lore/PEOPLE.md`, and `lore/TIMELINE.md`, and tick off (`- [x]`) any used item in `lore/IDEAS.md`.
+
+## Daily Discrete-Event Simulation (DES) & Guardrails
+Dregthorpe runs in real time via a hidden discrete-event queue (`sim_events`, `sim_state`, `sim_threads`, `noticeboard_slips`) in `db/dregthorpe.db`, driven daily at 06:00 UTC by `.github/workflows/daily-tick.yml`:
+- **Daily runner:** `python scripts/tick.py` (supports `--date YYYY-MM-DD`, `--dry-run`, `--status`, `--complete ID --thread SLUG`).
+- **Automated daily updates:** Expires noticeboard slips (`db/noticeboard.py`), publishes date-gated births/deaths (`db/vitals.py --as-of`), advances *Cuppa with a Copper* after the 2nd Saturday, runs quarterly demographics (`scripts/demographics.py`), and records 2nd Tuesday Full Council meetings (causally queuing +2 day minutes and +3 day council news).
+- **Manual sign-off gate:** On the 1st of each month (`monthly_signoff_prep`), the GitHub Action opens a **Pull Request** (`monthly/YYYY-MM`) with the checklist in `sim/pending/YYYY-MM-monthly-signoff.md` so the monthly main run and newsletter are manually signed off before merge/dispatch.
+- **Canon & tone guardrails:** Always run `python scripts/lint_canon.py` before committing. It enforces the weather rule, Ofcom drama phone ranges, vitals closing-line uniqueness, DB foreign-key/stats integrity, and mystery tripwires.
+- **Census promotion:** Use `python scripts/census_picker.py pick --preset <preset>` to draw plausible residents from `db/dregthorpe.db` and `promote --person-id ID` when ordinary residents enter canon.

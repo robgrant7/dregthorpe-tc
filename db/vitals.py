@@ -902,17 +902,29 @@ def cmd_sync_noticeboard(args: argparse.Namespace) -> None:
         year, month = parse_month(target_month)
         month_label = f"{MONTH_NAMES[month]} {year}"
 
-        rows = conn.execute(
-            """
-            SELECT event_type, notice_ref, notice_title, notice_body, posted_by
-            FROM vital_events
-            WHERE event_month = ?
-            ORDER BY CASE event_type WHEN 'birth' THEN 0 ELSE 1 END, event_date DESC, id ASC
-            """,
-            (target_month,),
-        ).fetchall()
+        as_of = getattr(args, "as_of", None)
+        if as_of:
+            rows = conn.execute(
+                """
+                SELECT event_type, notice_ref, notice_title, notice_body, posted_by
+                FROM vital_events
+                WHERE event_month = ? AND event_date <= ?
+                ORDER BY CASE event_type WHEN 'birth' THEN 0 ELSE 1 END, event_date DESC, id ASC
+                """,
+                (target_month, as_of),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                """
+                SELECT event_type, notice_ref, notice_title, notice_body, posted_by
+                FROM vital_events
+                WHERE event_month = ?
+                ORDER BY CASE event_type WHEN 'birth' THEN 0 ELSE 1 END, event_date DESC, id ASC
+                """,
+                (target_month,),
+            ).fetchall()
 
-        if not rows:
+        if not rows and not as_of:
             raise SystemExit(f"No vital events recorded for {target_month}.")
 
         notices = []
@@ -1059,6 +1071,7 @@ def main() -> None:
 
     p_sync = sub.add_parser("sync-noticeboard", help="Sync Births & Deaths section into data/noticeboard.js")
     p_sync.add_argument("--month", default=None, help="Target month (defaults to latest in DB)")
+    p_sync.add_argument("--as-of", default=None, help="Only publish vital events with event_date <= YYYY-MM-DD")
     p_sync.set_defaults(func=cmd_sync_noticeboard)
 
     p_list = sub.add_parser("list", help="List recorded vital events")
