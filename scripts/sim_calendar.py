@@ -316,32 +316,18 @@ def seed_month_events(
         },
     )
 
-    # 5. Mid-month noticeboard rotation (15th)
-    add(
-        f"{ym}:noticeboard_rotate",
-        datetime.date(year, month, 15),
-        "noticeboard_rotate",
-        "editorial",
-        {"month": ym, "target_new_slips": 2},
-    )
-
-    # 6. Seasonal local sport results (2nd & 4th Sundays)
-    sport_type = "cricket" if 5 <= month <= 8 else "football"
-    team = "Dregthorpe Cricket Club" if sport_type == "cricket" else "Dregthorpe Albion FC"
-    for nth in (2, 4):
-        sun = nth_weekday_of_month(year, month, calendar.SUNDAY, nth)
-        add(
-            f"{ym}:sport_result:{nth}",
-            sun,
-            "sport_result",
-            "editorial",
-            {
-                "month": ym,
-                "sport": sport_type,
-                "team": team,
-                "match_date": (sun - datetime.timedelta(days=1)).isoformat(),
-            },
-        )
+    # 5. Weekly Thursday Noticeboard update (Small Ads rotation + Birthdays This Week + Births & Deaths sync)
+    _, days_in_month = calendar.monthrange(year, month)
+    for day_num in range(1, days_in_month + 1):
+        d = datetime.date(year, month, day_num)
+        if d.weekday() == calendar.THURSDAY:
+            add(
+                f"{d.isoformat()}:thursday_noticeboard",
+                d,
+                "thursday_noticeboard",
+                "auto",
+                {"month": ym, "new_small_ads": 1},
+            )
 
     # 7. Annual Parish Calendar fixtures
     em = easter_monday(year)

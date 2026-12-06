@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dregthorpe-lore-explorer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-03-01",
+  "vars": {
+    "ALLOWED_EMAIL": "robgrant7@gmail.com",
+    "GITHUB_OWNER": "robgrant7",
+    "GITHUB_REPO": "dregthorpe-tc",
+    "GITHUB_BRANCH": "main"
+  }
+}

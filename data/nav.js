@@ -7,6 +7,9 @@
  */
 
 (function () {
+  // Update this single URL after deploying `lore-explorer/` with `npx wrangler deploy`
+  var LORE_EXPLORER_URL = 'https://dregthorpe-lore-explorer.workers.dev';
+
   var navItems = [
     { href: 'index.html', label: 'Home', fullLabel: 'Home', match: ['index.html', ''] },
     { href: 'news.html', label: 'News', fullLabel: 'Local News', match: ['news.html'] },
@@ -139,6 +142,20 @@
     '  font-size: 0.72rem;',
     '  line-height: 1.5;',
     '  color: #8f8a7e;',
+    '}',
+    '.council-clerk-link {',
+    '  margin-top: 0.4rem;',
+    '  font-size: 0.7rem;',
+    '  color: #7c776c;',
+    '}',
+    '.council-clerk-link a {',
+    '  color: #9f9a8d;',
+    '  text-decoration: none;',
+    '  border-bottom: 1px dotted #5a564d;',
+    '}',
+    '.council-clerk-link a:hover {',
+    '  color: #dedad0;',
+    '  border-bottom-color: #dedad0;',
     '}'
   ].join('\n');
 
@@ -178,7 +195,7 @@
     }
   });
 
-  // Inject plain-English fictional/satire disclaimer into every page footer
+  // Inject plain-English fictional/satire disclaimer & quiet Clerk's Portal link into every page footer
   var footers = document.querySelectorAll('footer.council-footer');
   footers.forEach(function (footer) {
     if (footer.querySelector('.council-fiction-disclaimer')) return;
@@ -187,5 +204,17 @@
     p.textContent =
       'Disclaimer: Dregthorpe, North Daleshire, Dregthorpe Town Council, North Daleshire Constabulary, and all residents, councillors, businesses, notices, and reports on this website are works of fiction and satire. This is not a real UK local authority, police service, or public body; any resemblance to real persons (living or dead) or places is coincidental. Telephone numbers use Ofcom-reserved drama ranges (01632 960xxx / 07700 900xxx). On-site interactive forms do not store or transmit personal data.';
     footer.appendChild(p);
+
+    if (LORE_EXPLORER_URL) {
+      var clerkP = document.createElement('p');
+      clerkP.className = 'council-clerk-link';
+      var a = document.createElement('a');
+      a.href = LORE_EXPLORER_URL;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = "Town Clerk's Portal (Authorised Sign-In)";
+      clerkP.appendChild(a);
+      footer.appendChild(clerkP);
+    }
   });
 })();

@@ -39,6 +39,7 @@ import census_picker  # noqa: E402
 import demographics  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
 import sim_calendar  # noqa: E402
+import thursday_notices  # noqa: E402
 
 DEFAULT_DB = ROOT / "db" / "dregthorpe.db"
 SCHEMA_PATH = ROOT / "db" / "schema.sql"
@@ -361,6 +362,17 @@ def run_tick(
                     need_noticeboard_export = True
                     need_stats_export = True
                     note = f"Published vital event {ev['payload'].get('notice_ref')} ({ev['payload'].get('notice_title')})."
+
+                elif etype == "thursday_noticeboard":
+                    thu_date = datetime.date.fromisoformat(ev["scheduled_date"])
+                    added_ads = thursday_notices.rotate_thursday_small_ads(
+                        conn, thu_date, count=int(ev["payload"].get("new_small_ads", 1))
+                    )
+                    bdays = thursday_notices.get_birthdays_this_week(conn, thu_date, max_notices=4)
+                    need_noticeboard_export = True
+                    need_stats_export = True
+                    ads_txt = "; ".join(added_ads) if added_ads else "no new small ads needed"
+                    note = f"Thursday noticeboard refresh ({ads_txt}; {len(bdays)} weekly birthdays; Births & Deaths synced)."
 
                 else:
                     note = f"Processed auto event {etype}."

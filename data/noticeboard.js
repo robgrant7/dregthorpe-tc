@@ -1,18 +1,6 @@
 /*
  * DREGTHORPE TOWN COUNCIL — COMMUNITY NOTICEBOARD DATA
- *
- * HOW TO ADD A NEW NOTICE:
- * 1. Find the section below (small-ads, lost-found, clubs-events, or services-trades).
- * 2. Paste a new object into its notices array:
- *    {
- *      ref: "NB/26/069",       // optional — auto-generated if omitted
- *      title: "Notice Heading",
- *      body: "Notice wording...",
- *      format: "postcard",     // optional: "postcard" | "typed" | "flyer" | "trade" | "official"
- *      postedBy: "Clerk",      // optional — defaults to "Clerk"
- *      expires: "Indefinite"   // optional — defaults to "Indefinite"
- *    }
- * 3. Save and commit — noticeboard.html updates the notices and counts automatically.
+ * Auto-exported from db/dregthorpe.db via db/noticeboard.py
  */
 
 window.DREGTHORPE_NOTICEBOARD = [
@@ -159,7 +147,51 @@ window.DREGTHORPE_NOTICEBOARD = [
       }
     ]
   },
-  // BEGIN_VITALS_SECTION (auto-managed by db/vitals.py)
+  // BEGIN_BIRTHDAYS_SECTION (auto-updated Thursdays from db/dregthorpe.db)
+  {
+    id: "birthdays",
+    title: "Birthdays This Week",
+    notices: [
+      {
+        ref: "BD/26/491",
+        format: "postcard",
+        kicker: "80TH BIRTHDAY",
+        title: "Joyce Ibbotson — 80 on 3 December",
+        body: "Of Pebble Walk, celebrating their 80th birthday on 3 December. Still insists on walking down to Market Place for the paper.",
+        postedBy: "Family & Friends",
+        expires: "9 Dec 2026"
+      },
+      {
+        ref: "BD/26/492",
+        format: "postcard",
+        kicker: "88TH BIRTHDAY",
+        title: "Glenda Pilling — 88 on 4 December",
+        body: "Of Garth Road, celebrating their 88th birthday on 4 December. Quiet tea and Battenberg planned with family.",
+        postedBy: "Family & Friends",
+        expires: "9 Dec 2026"
+      },
+      {
+        ref: "BD/26/493",
+        format: "postcard",
+        kicker: "85TH BIRTHDAY",
+        title: "Clive Butterfield — 85 on 6 December",
+        body: "Of Blackthorn Way, celebrating their 85th birthday on 6 December. Refreshments at the Miners' Welfare on Saturday afternoon.",
+        postedBy: "Family & Friends",
+        expires: "9 Dec 2026"
+      },
+      {
+        ref: "BD/26/494",
+        format: "postcard",
+        kicker: "88TH BIRTHDAY",
+        title: "Susan Senior — 88 on 9 December",
+        body: "Of Gorse Street, celebrating their 88th birthday on 9 December. Cards welcome; no surprise parties by strict request.",
+        postedBy: "Family & Friends",
+        expires: "9 Dec 2026"
+      }
+    ]
+  },
+  // END_BIRTHDAYS_SECTION
+  // BEGIN_VITALS_SECTION (auto-managed by db/vitals.py & db/noticeboard.py)
   {
     id: "births-deaths",
     title: "Births & Deaths",
@@ -196,7 +228,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "official",
         kicker: "BEREAVEMENT",
         title: "DEATH: SPENCER, Marjorie",
-        body: "On 27 November, at Bramley Park Nursing Home, aged 88. Formerly a factory worker, of Flint Street (DG1 6RD). Brief service at Barnsley Crematorium on 11 December at 10:30\u2014strictly no eulogies, as requested. Donations to Hargreaves District Hospital League of Friends. Funeral tea strictly 13:00\u201314:30.",
+        body: "On 27 November, at Bramley Park Nursing Home, aged 88. Formerly a factory worker, of Flint Street (DG1 6RD). Brief service at Barnsley Crematorium on 11 December at 10:30—strictly no eulogies, as requested. Donations to Hargreaves District Hospital League of Friends. Funeral tea strictly 13:00–14:30.",
         postedBy: "Parish Register",
         expires: "End of December 2026"
       },

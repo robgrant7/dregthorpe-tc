@@ -21,9 +21,13 @@ import json
 import pathlib
 import re
 import sqlite3
+import sys
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import thursday_notices  # noqa: E402
 DB_PATH = ROOT / "db" / "dregthorpe.db"
 SCHEMA_PATH = ROOT / "db" / "schema.sql"
 NOTICEBOARD_JS_PATH = ROOT / "data" / "noticeboard.js"
@@ -241,6 +245,35 @@ def export_noticeboard_js(
             lines.extend(block)
             total_slips += 1
         lines.extend(["    ]", "  },"])
+
+    # Birthdays This Week section (anchored to most recent Thursday <= as_of)
+    ref_date = datetime.date.fromisoformat(as_of) if as_of else datetime.date.today()
+    days_since_thu = (ref_date.weekday() - 3) % 7
+    week_thu = ref_date - datetime.timedelta(days=days_since_thu)
+    bday_notices = thursday_notices.get_birthdays_this_week(conn, week_thu, max_notices=4)
+    if bday_notices:
+        lines.extend(
+            [
+                "  // BEGIN_BIRTHDAYS_SECTION (auto-updated Thursdays from db/dregthorpe.db)",
+                "  {",
+                '    id: "birthdays",',
+                '    title: "Birthdays This Week",',
+                "    notices: [",
+            ]
+        )
+        for idx, n_dict in enumerate(bday_notices):
+            block = _format_notice_js(n_dict)
+            if idx < len(bday_notices) - 1:
+                block[-1] += ","
+            lines.extend(block)
+            total_slips += 1
+        lines.extend(
+            [
+                "    ]",
+                "  },",
+                "  // END_BIRTHDAYS_SECTION",
+            ]
+        )
 
     # Births & Deaths section (date-gated when as_of is set)
     if as_of:
