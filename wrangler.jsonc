@@ -1,0 +1,16 @@
+{
+  "name": "dregthorpe-tc",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/clerk", "/clerk/*"]
+  },
+  "vars": {
+    "ALLOWED_EMAIL": "robgrant7@gmail.com",
+    "GITHUB_OWNER": "robgrant7",
+    "GITHUB_REPO": "dregthorpe-tc",
+    "GITHUB_BRANCH": "main"
+  }
+}

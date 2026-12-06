@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+worker.js
+db
+gis
+scripts
+lore
+lore-explorer
+editions
+tc-minutes
+AGENTS.md
+README.md
+USER_GUIDE.md
