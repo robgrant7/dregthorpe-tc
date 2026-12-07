@@ -2,8 +2,8 @@ name: Dregthorpe Daily Tick
 
 on:
   schedule:
-    # Runs daily at 06:00 UTC (06:00 GMT / 07:00 BST)
-    - cron: "0 6 * * *"
+    # Runs daily at 06:17 UTC (06:17 GMT / 07:17 BST) — off-peak minute to avoid GitHub :00 cron drops
+    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       date:
