@@ -39,6 +39,15 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Freezes solid to the lid within twenty minutes and emits a low hum that we originally blamed on the North Ward. Slight dent from moving it off Winding House Row. £30 ONO, buyer to bring two strong lads and a sack barrow.",
         postedBy: "Annexe Slot",
         expires: "14 days"
+      },
+      {
+        ref: "NB/26/069",
+        format: "typed",
+        kicker: "FOR SALE",
+        title: "Dimplex Oil-Filled Radiator (2kW, On Castors)",
+        body: "Clicks loudly when heating up but warms a front room well enough. Plug recently checked. £14 cash, collect from Elderberry Walk.",
+        postedBy: "S. Gledhill",
+        expires: "24 Dec 2026"
       }
     ]
   },
@@ -153,40 +162,40 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Birthdays This Week",
     notices: [
       {
-        ref: "BD/26/491",
+        ref: "BD/26/501",
         format: "postcard",
-        kicker: "80TH BIRTHDAY",
-        title: "Joyce Ibbotson — 80 on 3 December",
-        body: "Of Pebble Walk, celebrating their 80th birthday on 3 December. Still insists on walking down to Market Place for the paper.",
+        kicker: "PARISH BIRTHDAY",
+        title: "Gavin Walker — 50 on 13 December",
+        body: "Of Linen Avenue, celebrating their 50th birthday on 13 December. A pint waiting behind the bar at The Pithead Arms.",
         postedBy: "Family & Friends",
-        expires: "9 Dec 2026"
+        expires: "16 Dec 2026"
       },
       {
-        ref: "BD/26/492",
+        ref: "BD/26/502",
         format: "postcard",
         kicker: "88TH BIRTHDAY",
-        title: "Glenda Pilling — 88 on 4 December",
-        body: "Of Garth Road, celebrating their 88th birthday on 4 December. Quiet tea and Battenberg planned with family.",
+        title: "Denise Hargreaves — 88 on 15 December",
+        body: "Of Quarry Street, celebrating their 88th birthday on 15 December. Cards welcome; no surprise parties by strict request.",
         postedBy: "Family & Friends",
-        expires: "9 Dec 2026"
+        expires: "16 Dec 2026"
       },
       {
-        ref: "BD/26/493",
+        ref: "BD/26/503",
         format: "postcard",
         kicker: "85TH BIRTHDAY",
-        title: "Clive Butterfield — 85 on 6 December",
-        body: "Of Blackthorn Way, celebrating their 85th birthday on 6 December. Refreshments at the Miners' Welfare on Saturday afternoon.",
+        title: "Sandra Holroyd — 85 on 16 December",
+        body: "Of Rush Close, celebrating their 85th birthday on 16 December. Quiet tea and Battenberg planned with family.",
         postedBy: "Family & Friends",
-        expires: "9 Dec 2026"
+        expires: "16 Dec 2026"
       },
       {
-        ref: "BD/26/494",
+        ref: "BD/26/504",
         format: "postcard",
-        kicker: "88TH BIRTHDAY",
-        title: "Susan Senior — 88 on 9 December",
-        body: "Of Gorse Street, celebrating their 88th birthday on 9 December. Cards welcome; no surprise parties by strict request.",
+        kicker: "PARISH BIRTHDAY",
+        title: "Rukhsana Patel — 30 on 16 December",
+        body: "Of Blackthorn Road, celebrating their 30th birthday on 16 December. Best wishes from family and friends on Blackthorn Road.",
         postedBy: "Family & Friends",
-        expires: "9 Dec 2026"
+        expires: "16 Dec 2026"
       }
     ]
   },
