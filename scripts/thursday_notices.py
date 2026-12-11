@@ -246,7 +246,7 @@ def get_birthdays_this_week(
     if has_buildings:
         sql = f"""
             SELECT p.id, p.first_name, p.last_name, p.date_of_birth,
-                   p.notoriety_score, b.full_address
+                   p.gender, p.notoriety_score, b.full_address
             FROM people p
             LEFT JOIN buildings b ON b.id = p.building_id
             WHERE p.status = 'alive'
@@ -256,7 +256,7 @@ def get_birthdays_this_week(
     else:
         sql = f"""
             SELECT p.id, p.first_name, p.last_name, p.date_of_birth,
-                   p.notoriety_score, NULL AS full_address
+                   p.gender, p.notoriety_score, NULL AS full_address
             FROM people p
             WHERE p.status = 'alive'
               AND substr(p.date_of_birth, 6, 5) IN ({placeholders})
@@ -264,7 +264,7 @@ def get_birthdays_this_week(
         """
 
     candidates: list[dict[str, Any]] = []
-    for pid, fn, ln, dob, notoriety, full_addr in conn.execute(sql, list(mm_dd_map.keys())).fetchall():
+    for pid, fn, ln, dob, gender, notoriety, full_addr in conn.execute(sql, list(mm_dd_map.keys())).fetchall():
         mm_dd = dob[5:10]
         bday = mm_dd_map[mm_dd]
         birth_year = int(dob[:4])
@@ -276,6 +276,7 @@ def get_birthdays_this_week(
                 "id": pid,
                 "first_name": fn,
                 "last_name": ln,
+                "gender": (gender or "").lower(),
                 "bday": bday,
                 "age": turning_age,
                 "is_milestone": turning_age in MILESTONE_AGES or turning_age >= 85,
@@ -317,13 +318,13 @@ def get_birthdays_this_week(
             raw_note = rng.choice(pool_notes)
             used_notes.add(raw_note)
             note = raw_note.format(street=street, age=age)
-            kicker = f"{age}TH BIRTHDAY"
+            kicker = f"{_ordinal(age).upper()} BIRTHDAY"
         elif age in (18, 21):
             pool_notes = [n for n in BIRTHDAY_NOTES_YOUNG if n not in used_notes] or BIRTHDAY_NOTES_YOUNG
             raw_note = rng.choice(pool_notes)
             used_notes.add(raw_note)
             note = raw_note.format(street=street, age=age)
-            kicker = f"{age}TH BIRTHDAY" if age == 18 else "21ST BIRTHDAY"
+            kicker = f"{_ordinal(age).upper()} BIRTHDAY"
         else:
             pool_notes = [n for n in BIRTHDAY_NOTES_ADULT if n not in used_notes] or BIRTHDAY_NOTES_ADULT
             raw_note = rng.choice(pool_notes)
@@ -331,13 +332,14 @@ def get_birthdays_this_week(
             note = raw_note.format(street=street, age=age)
             kicker = "PARISH BIRTHDAY"
 
+        poss = "his" if c["gender"] == "male" else ("her" if c["gender"] == "female" else "their")
         notices.append(
             {
                 "ref": f"BD/{str(as_of.year)[2:]}/{as_of.isocalendar().week:02d}{idx}",
                 "format": "postcard",
                 "kicker": kicker,
                 "title": f"{c['first_name']} {c['last_name']} — {age} on {day_str}",
-                "body": f"Of {street}, celebrating their {_ordinal(age)} birthday on {day_str}. {note}",
+                "body": f"Of {street}, celebrating {poss} {_ordinal(age)} birthday on {day_str}. {note}",
                 "postedBy": "Family & Friends",
                 "expires": expires_label,
             }

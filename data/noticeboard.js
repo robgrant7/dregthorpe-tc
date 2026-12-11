@@ -166,7 +166,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "postcard",
         kicker: "PARISH BIRTHDAY",
         title: "Gavin Walker — 50 on 13 December",
-        body: "Of Linen Avenue, celebrating their 50th birthday on 13 December. A pint waiting behind the bar at The Pithead Arms.",
+        body: "Of Linen Avenue, celebrating his 50th birthday on 13 December. A pint waiting behind the bar at The Pithead Arms.",
         postedBy: "Family & Friends",
         expires: "16 Dec 2026"
       },
@@ -175,7 +175,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "postcard",
         kicker: "88TH BIRTHDAY",
         title: "Denise Hargreaves — 88 on 15 December",
-        body: "Of Quarry Street, celebrating their 88th birthday on 15 December. Cards welcome; no surprise parties by strict request.",
+        body: "Of Quarry Street, celebrating her 88th birthday on 15 December. Cards welcome; no surprise parties by strict request.",
         postedBy: "Family & Friends",
         expires: "16 Dec 2026"
       },
@@ -184,7 +184,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "postcard",
         kicker: "85TH BIRTHDAY",
         title: "Sandra Holroyd — 85 on 16 December",
-        body: "Of Rush Close, celebrating their 85th birthday on 16 December. Quiet tea and Battenberg planned with family.",
+        body: "Of Rush Close, celebrating her 85th birthday on 16 December. Quiet tea and Battenberg planned with family.",
         postedBy: "Family & Friends",
         expires: "16 Dec 2026"
       },
@@ -193,7 +193,7 @@ window.DREGTHORPE_NOTICEBOARD = [
         format: "postcard",
         kicker: "PARISH BIRTHDAY",
         title: "Rukhsana Patel — 30 on 16 December",
-        body: "Of Blackthorn Road, celebrating their 30th birthday on 16 December. Best wishes from family and friends on Blackthorn Road.",
+        body: "Of Blackthorn Road, celebrating her 30th birthday on 16 December. Best wishes from family and friends on Blackthorn Road.",
         postedBy: "Family & Friends",
         expires: "16 Dec 2026"
       }
