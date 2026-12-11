@@ -10,6 +10,100 @@
 
 window.DREGTHORPE_MINUTES = [
   {
+    "ref": "DTC/26/12",
+    "committeeId": "full-council",
+    "committee": "Full Council",
+    "title": "Ordinary Meeting of Dregthorpe Town Council",
+    "date": "8 December 2026",
+    "isoDate": "2026-12-08",
+    "monthKey": "2026-12",
+    "monthLabel": "December 2026",
+    "time": "19:00 – 20:38",
+    "venue": "Council Chamber, Dregthorpe Town Hall",
+    "status": "Draft — Pending Confirmation",
+    "chair": "Cllr. Barry Hepworth (Leader of the Council)",
+    "clerk": "P. Bramhall (Town Clerk)",
+    "present": [
+      "Cllr. B. Hepworth (Chair)",
+      "Cllr. M. Baines",
+      "Cllr. V. Butterfield",
+      "Cllr. N. Craddock",
+      "Cllr. B. Gaskell",
+      "Cllr. T. Hinchliffe",
+      "Cllr. D. Kerr",
+      "Cllr. K. Pendlebury",
+      "Cllr. S. Pilling",
+      "Cllr. R. Thackray",
+      "Cllr. G. Wigglesworth"
+    ],
+    "apologies": [
+      "Cllr. S. Pickles (seasonal cold)"
+    ],
+    "inAttendance": [
+      "P. Bramhall (Town Clerk)",
+      "F. Maddox (The Dregthorpe Chronicle — public gallery)",
+      "1 member of the public (remained in overcoat throughout)"
+    ],
+    "items": [
+      {
+        "number": "26/12.1",
+        "heading": "Confirmation of Minutes (DTC/26/11) & Apologies for Absence",
+        "body": "Apologies were received from Cllr. S. Pickles due to a seasonal cold. The minutes of the Ordinary Meeting held on 19 November 2026 (DTC/26/11) were presented as a true record. The Clerk noted that the replacement igniter valve for the Council Chamber boiler remained on supplier backorder and confirmed two borrowed oil-filled radiators had been positioned behind the public bench. Cllr. Thackray abstained on the confirmation vote, noting that the circulated minutes had been printed on A4 stock rather than foolscap.",
+        "outcome": "APPROVED",
+        "resolution": "Minutes of meeting DTC/26/11 signed by the Chair as a correct record.",
+        "vote": {
+          "for": 10,
+          "against": 0,
+          "abstain": 1
+        }
+      },
+      {
+        "number": "26/12.2",
+        "heading": "Town Hall Heating & Winter Grit Bin Inspections",
+        "body": "The Clerk reported that parish grit bins on Slack Hill, Colliery Road, and St. Jude's Lane were inspected on 4 December and found roughly two-thirds full, though the yellow lid near the Pithead View turn-off had a cracked hinge and was currently weighted down with a house brick. North Daleshire Highways had confirmed a routine salt top-up prior to Christmas.",
+        "outcome": "RESOLVED",
+        "resolution": "Clerk authorised to source one replacement grit-bin hinge pin and confirm December salt replenishment with North Daleshire Highways; temporary electric radiators retained in the Chamber pending boiler repair.",
+        "vote": {
+          "for": 11,
+          "against": 0,
+          "abstain": 0
+        }
+      },
+      {
+        "number": "26/12.3",
+        "heading": "2027/28 Parish Precept & Draft Budget Timetable",
+        "body": "The Clerk tabled the procedural schedule for preparing the 2027/28 parish precept ahead of the statutory district deadline. Cllr. Pendlebury requested that photocopier toner and paper be itemised separately from General Stationery in the draft papers so members could track year-on-year consumption. Cllr. Wigglesworth noted stationery costs would decline once digital agendas commenced in February, though Cllr. Thackray reminded the Chamber that his single printed copy remained ring-fenced by resolution.",
+        "outcome": "RESOLVED",
+        "resolution": "Draft 2027/28 budget papers to be circulated seven clear days before the 12 January 2027 sitting, with photocopier consumables shown as a separate line item.",
+        "vote": {
+          "for": 10,
+          "against": 0,
+          "abstain": 1
+        }
+      },
+      {
+        "number": "26/12.4",
+        "heading": "Market Place Festive Lighting & Civic Office Holiday Hours",
+        "body": "The Clerk confirmed that all fourteen Market Place lamp-post motifs had been switched on without incident on 2 December, save for column No. 3 outside Wadsworth Ironmongery, which flickered intermittently in drizzle and had been logged with the electrical contractor. Members noted that the Civic Office counter at the Town Hall Annexe would close at 12:30 on 24 December and reopen at 09:00 on Monday 4 January 2027.",
+        "outcome": "NOTED",
+        "resolution": "Holiday opening hours to be pinned to the Town Hall noticeboard and Annexe window; contractor chased regarding Market Place lamp column No. 3."
+      },
+      {
+        "number": "26/12.5",
+        "heading": "Schedule of Routine Accounts for Payment (November–December 2026)",
+        "body": "Members reviewed the monthly schedule of routine parish accounts totalling £1,842.60, covering Town Hall electricity, grounds maintenance, waste collection, and £13.80 reimbursed to Wadsworth Ironmongery on receipt.",
+        "outcome": "APPROVED",
+        "resolution": "Payment schedule totalling £1,842.60 approved for signature by two authorised signatories.",
+        "vote": {
+          "for": 11,
+          "against": 0,
+          "abstain": 0
+        }
+      }
+    ],
+    "nextMeeting": "Tuesday 12 January 2027 at 19:00, Council Chamber, Dregthorpe Town Hall."
+  },
+  {
     "ref": "DTC/26/11",
     "committeeId": "full-council",
     "committee": "Full Council",

@@ -30,6 +30,24 @@ window.DREGTHORPE_NEWS = [
         "isLead": true
       },
       {
+        "slug": "december-council-sitting-boiler-grit-precept-dec-2026",
+        "section": "council",
+        "headline": "Councillors Sit in Overcoats as Routine December Meeting Sets 2027/28 Budget Timetable",
+        "standfirst": "With the Town Hall boiler igniter still on supplier backorder, Tuesday's brisk sitting dealt with grit bins, festive lamp columns, and January's precept schedule in just over ninety minutes.",
+        "body": [
+          "Dregthorpe Town Council completed its final Full Council sitting of the year in just over ninety minutes on Tuesday evening, with councillors and the lone member of the public gallery keeping their overcoats on while the Town Hall boiler awaits a replacement igniter valve.",
+          "Two borrowed oil-filled radiators were positioned behind the public bench for the December meeting (DTC/26/12), which dealt largely with routine winter housekeeping. Town Clerk Philip Bramhall reported that grit bins along Slack Hill, Colliery Road, and St. Jude's Lane were roughly two-thirds full ahead of a scheduled Highways top-up, though the yellow lid near the Pithead View turn-off had a cracked hinge and was currently being held down with a house brick.",
+          "Members also set the timetable for the 2027/28 parish precept, with draft budget papers to be circulated seven clear days before the 12 January sitting. Cllr. Keith Pendlebury secured agreement that photocopier toner and paper be broken out as a separate budget line rather than absorbed under General Stationery, prompting a brief reminder from Cllr. Roy Thackray that his single printed agenda copy remains ring-fenced when digital agendas begin in February.",
+          "Before closing, the Clerk noted that thirteen of Market Place's fourteen festive lamp-post motifs were working steadily, while column No. 3 outside Wadsworth Ironmongery continued to flicker in drizzle and had been logged with the electrical contractor. The Civic Office counter at the Town Hall Annexe closes at 12:30 on Christmas Eve and reopens at 09:00 on Monday 4 January."
+        ],
+        "byline": "Fiona Maddox, Editor",
+        "date": "11 December 2026",
+        "isoDate": "2026-12-11",
+        "image": null,
+        "imageCaption": null,
+        "isLead": false
+      },
+      {
         "slug": "north-ward-low-hum-third-winter-dec-2026",
         "section": "local",
         "headline": "Early-Hours Hum Beneath North Ward Returns for Third Winter",
