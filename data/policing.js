@@ -39,7 +39,7 @@ window.DREGTHORPE_POLICING = {
   ],
   nextDropIn: {
     title: "Cuppa with a Copper — Monthly Beat Drop-In",
-    when: "Saturday 12 December 2026, 10:00–11:30",
+    when: "Saturday 9 January 2027, 10:00–11:30",
     where: "Outside Market Place Post Office, Dregthorpe",
     note: "No appointment required. Please do not bring 12-digit Council Report-It slips; officers have no access to the Council cloud ledger."
   },
