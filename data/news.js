@@ -27,8 +27,8 @@ window.DREGTHORPE_NEWS = [
         "byline": "Fiona Maddox, Editor",
         "date": "15 December 2026",
         "isoDate": "2026-12-15",
-        "image": "images/home/town-hall-market-place.jpg",
-        "imageCaption": "Market Place and Dregthorpe Town Hall, where the 18-foot spruce is currently lit by a borrowed 110-volt halogen site lamp pending an engineer from Wakefield.",
+        "image": "images/news/christmas-lights-switch-on-2026.jpg",
+        "imageCaption": "Michael Stringer beside the hired ceremonial plunger on Market Place after Saturday evening's outage, with the unlit spruce illuminated by Norman Wadsworth's twin-head halogen site lamp and Cllr. Roy Thackray's red bicycle rear light.",
         "isLead": true
       },
       {
