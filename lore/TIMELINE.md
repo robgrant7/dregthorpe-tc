@@ -12,6 +12,7 @@ Key canonical dates so news, minutes, notices, and adverts stay consistent.
 - **1963** — Gallowgate Monumental Masons & House Clearances established.
 - **1968** — Old No. 3 Colliery Shaft beneath the North Ward slope sealed with a 12-foot reinforced concrete plug.
 - **1974** — Abolition of Dregthorpe Urban District Council; Dregthorpe Leisure Centre opens on Colliery Road; K. & A. Brisps Ltd. (Keith Brisps' Beef Crisps) begins frying at Unit 4, Old Foundry Yard.
+- **1976** — Dregthorpe resident Michael Stringer (Sidings Drive) wins the Yorkshire regional heat of BBC's *It's a Knockout* with the Barnsley & District team.
 - **1979** — Wadsworth Ironmongery opens on Market Place.
 - **1981** — Original entrance signage installed at Dregthorpe Leisure Centre.
 - **1983** — Dregthorpe Cricket Club's motor roller purchased (still in service, clutch seized Nov 2026).

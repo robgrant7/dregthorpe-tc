@@ -73,6 +73,10 @@ Use this file to track ongoing stories, unresolved mysteries, and running counci
 - **Status:** Unexplained reference
 - **Details:** Albion's away minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers "following October's incident at Mexborough."
 
+### Market Place Christmas Lights Feeder Fault (Dec 2026)
+- **Status:** Awaiting Wakefield contractor engineer (Dec 2026)
+- **Details:** At Saturday 12 December's switch-on, guest of honour Michael Stringer (78, Sidings Drive; 1976 *It's a Knockout* Yorkshire regional heat winner) pressed the £185 hired ceremonial plunger and tripped the sealed three-phase feeder cabinet outside the Town Hall Annexe, knocking out the 18ft spruce, all 14 lamp-post motifs (including flickering column No. 3), and the Annexe porch light. Local electrician Parvez Mahmood was barred by warranty terms from opening the housing; Wakefield contractor logged it as a *Priority B Seasonal Fault*. In the meantime, Norman Wadsworth's 110V yellow halogen site floodlight (run from the Post Office vestibule) and Cllr. Roy Thackray's red bicycle rear lamp illuminate the tree from 16:00 to 21:00. Cllr. Keith Pendlebury has queried whether the £185 plunger hire fee is refundable.
+
 ---
 
 ## Annual Parish Calendar (Recurring Yearly Fixtures)

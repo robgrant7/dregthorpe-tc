@@ -50,6 +50,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 ## Emerging / Resident Stories (Add New Ones Here)
 *(Template for adding new residents or micro-arcs from `db/dregthorpe.db`)*
 
+### Michael Stringer (Retired Factory Worker, 16 Sidings Drive, DG1 7DF)
+- **Thread:** Age 78 (`id=1532` in `db/dregthorpe.db`). Member of the six-strong Barnsley & District team that won the 1976 Yorkshire regional heat of BBC's *It's a Knockout*; still keeps his framed 1976 BBC studio pass in a polythene wallet. Invited to switch on Dregthorpe's December 2026 Christmas lights in exchange for a lift and a £20 M. Swallow Butchers voucher, inadvertently tripping the Town Hall Annexe feeder cabinet and blacking out all 14 Market Place motifs.
+- **First mentioned:** 2026-12 (*Local News* lead story)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

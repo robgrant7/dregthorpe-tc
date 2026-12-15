@@ -12,21 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
-        "slug": "leisure-centre-roof-fourth-survey-dec-2026",
-        "section": "council",
-        "headline": "Fourth Roof Survey Ordered for Leisure Centre as Shallow-End Damp Patch Widens",
-        "standfirst": "Councillors deferred capital repairs once again at November's sitting, authorising two galvanised buckets from Wadsworth Ironmongery as an interim measure.",
+        "slug": "christmas-lights-switch-on-site-lamp-dec-2026",
+        "section": "local",
+        "headline": "Market Place Tree Lit by Borrowed Site Lamp After 1976 It's a Knockout Winner Trips Festive Circuit",
+        "standfirst": "Retired factory worker Michael Stringer depressed the ceremonial plunger on Saturday evening, plunging all fourteen lamp-post motifs into darkness while Dregthorpe awaits a Wakefield engineer.",
         "body": [
-          "Dregthorpe Town Council has commissioned a fourth independent feasibility review into the roof of Dregthorpe Leisure Centre on Colliery Road, five years after leaks were first noted above the shallow end.",
-          "Duty Manager Stuart Peacock informed members that the brown damp patch near the shallow-end steps had widened by four inches since October. Leader of the Opposition Cllr. Keith Pendlebury argued that discrepancies in the 2021 slate-count estimate remained unresolved and moved that capital spending be held back pending a fourth survey.",
-          "The motion passed by seven votes to four, with Cllr. Maureen Baines noting that trimming thirty minutes off evening lane swimming would offset bucket-emptying overtime. Two additional galvanised buckets have been approved from Wadsworth Ironmongery up to a ceiling of £14, receipts to be submitted to the Clerk.",
-          "Morning lane swimmers questioned outside the Colliery Road car park expressed little surprise. 'The water's been 26.5 degrees since September so nobody lingers at the ends chatting anyway,' said one Pithead regular, adding that Locker 14 had again retained his 20p."
+          "Dregthorpe's annual Christmas lights switch-on ended three seconds after it began on Saturday evening when the hired ceremonial plunger tripped the main Town Hall feeder pillar, leaving the Market Place spruce illuminated by a borrowed 110-volt halogen site lamp.",
+          "Guest of honour Michael Stringer, 78, of Sidings Drive—who was a member of the six-strong Barnsley and District team that won the 1976 Yorkshire regional heat of BBC's It's a Knockout—had been invited to perform the duties after the Council's two earlier enquiries to regional television presenters went unanswered. Mr. Stringer, who brought his framed 1976 BBC studio pass in a polythene wallet, accepted on condition of a lift to Market Place and a £20 voucher for M. Swallow Butchers.",
+          "Following a brief welcome in light drizzle from Council Leader Cllr. Barry Hepworth, Mr. Stringer pressed the red plunger mounted on a folding trestle table outside the Town Hall steps at 16:45. A muffled clack sounded from the iron feeder cabinet beside the Annexe, extinguishing not only the 18-foot spruce but all thirteen lamp-post motifs that had been operating steadily since early December, the flickering motif on column No. 3 outside Wadsworth Ironmongery, and the porch light above the Annexe iron notice slot.",
+          "Town Clerk Philip Bramhall confirmed on Monday that the fault lies inside the sealed three-phase council housing, meaning local electrician Parvez Mahmood—who was standing in the crowd outside Calder Valley Pharmacy—was barred under contractor warranty terms from opening the cabinet. The Wakefield-based festive lighting contractor has logged the outage as a Priority B Seasonal Fault and indicated that an approved engineer is pencilled in for the back end of the week, weather permitting.",
+          "Rather than disperse the crowd of roughly ninety residents in near-darkness, Norman Wadsworth fetched a twin-head yellow halogen work lamp and an orange cable reel from Wadsworth Ironmongery, running the lead from the Post Office vestibule with Sub-Postmaster Pamela Sutcliffe's consent. Cllr. Roy Thackray also clipped a battery-operated red bicycle rear lamp onto a lower bough so the tree would retain, in his words, 'a bit of seasonal colour.'",
+          "The site floodlight has since been switched on manually between 16:00 and 21:00 each evening, casting what one Market Place shopper described as 'an inspection-pit glare across the cobbles.' Mr. Stringer took the setback in stride, remarking that he had endured worse during the greasy-pole round at Pontefract in 1976 'and at least nobody tipped wet foam down my collar.' Cllr. Keith Pendlebury has submitted a written question to the Clerk asking whether the £185 ceremonial plunger hire fee is recoverable if the device did not, strictly speaking, switch anything on."
         ],
         "byline": "Fiona Maddox, Editor",
-        "date": "1 December 2026",
-        "isoDate": "2026-12-01",
-        "image": "images/reviews/leisure-centre1.jpg",
-        "imageCaption": "Dregthorpe Leisure Centre on Colliery Road, where a fourth roof feasibility review is now underway.",
+        "date": "15 December 2026",
+        "isoDate": "2026-12-15",
+        "image": "images/home/town-hall-market-place.jpg",
+        "imageCaption": "Market Place and Dregthorpe Town Hall, where the 18-foot spruce is currently lit by a borrowed 110-volt halogen site lamp pending an engineer from Wakefield.",
         "isLead": true
       },
       {
@@ -45,6 +47,24 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-11",
         "image": null,
         "imageCaption": null,
+        "isLead": false
+      },
+      {
+        "slug": "leisure-centre-roof-fourth-survey-dec-2026",
+        "section": "council",
+        "headline": "Fourth Roof Survey Ordered for Leisure Centre as Shallow-End Damp Patch Widens",
+        "standfirst": "Councillors deferred capital repairs once again at November's sitting, authorising two galvanised buckets from Wadsworth Ironmongery as an interim measure.",
+        "body": [
+          "Dregthorpe Town Council has commissioned a fourth independent feasibility review into the roof of Dregthorpe Leisure Centre on Colliery Road, five years after leaks were first noted above the shallow end.",
+          "Duty Manager Stuart Peacock informed members that the brown damp patch near the shallow-end steps had widened by four inches since October. Leader of the Opposition Cllr. Keith Pendlebury argued that discrepancies in the 2021 slate-count estimate remained unresolved and moved that capital spending be held back pending a fourth survey.",
+          "The motion passed by seven votes to four, with Cllr. Maureen Baines noting that trimming thirty minutes off evening lane swimming would offset bucket-emptying overtime. Two additional galvanised buckets have been approved from Wadsworth Ironmongery up to a ceiling of £14, receipts to be submitted to the Clerk.",
+          "Morning lane swimmers questioned outside the Colliery Road car park expressed little surprise. 'The water's been 26.5 degrees since September so nobody lingers at the ends chatting anyway,' said one Pithead regular, adding that Locker 14 had again retained his 20p."
+        ],
+        "byline": "Fiona Maddox, Editor",
+        "date": "1 December 2026",
+        "isoDate": "2026-12-01",
+        "image": "images/reviews/leisure-centre1.jpg",
+        "imageCaption": "Dregthorpe Leisure Centre on Colliery Road, where a fourth roof feasibility review is now underway.",
         "isLead": false
       },
       {
