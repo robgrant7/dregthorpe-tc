@@ -113,14 +113,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Paper sheets remain on the counter at Market Place Post Office, Swallow's Butchers, and Calder Valley Pharmacy. Residents holding twelve-digit Report-It reference slips they cannot open \"in the cloud\" may continue to queue on Tuesday mornings.",
         postedBy: "P. Sutcliffe, Sub-Postmaster",
         expires: "15 Dec 2026"
-      },
-      {
-        ref: "NB/26/065",
-        format: "typed",
-        title: "St. Jude’s Allotment Society — Winter Shed & Glazing Clinic",
-        body: "Sunday 13 December, 10:30 by the top water butt. Chairman Dennis Ibbotson will demonstrate how to keep shed eaves strictly within the 7ft 2in Environment Committee tape measure. Bring your own spirit level and thermos.",
-        postedBy: "Allotment Cttee",
-        expires: "13 Dec 2026"
       }
     ]
   },
