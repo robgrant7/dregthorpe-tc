@@ -62,6 +62,7 @@ import lint_canon  # noqa: E402
 import minutes as minutes_mod  # noqa: E402
 import news as news_mod  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
+import report_it_sim  # noqa: E402
 import weather_sim  # noqa: E402
 
 DEFAULT_DB = ROOT / "db" / "dregthorpe.db"
@@ -1038,6 +1039,7 @@ def handle_daily_news(
 
     residents = census_picker.pick_residents(conn, "letter_writer", pub_d, count=3, seed_key=f"daily-news:{pub_date}")
     live_weather = weather_sim.format_weather_for_prompt(weather_sim.load_weather_state(conn))
+    recent_faults = report_it_sim.format_recent_faults_for_prompt(conn, limit=4)
 
     if use_lore:
         angle_block = (
@@ -1059,6 +1061,8 @@ Draft ONE fresh daily news article for the *Dregthorpe Chronicle* published on `
 
 {live_weather}
 (Weave today's actual weather, canal/pitch state, frost closure, or hill mist naturally where relevant—never contradict it.)
+
+{recent_faults}
 
 Real living census residents from `db/dregthorpe.db` you may quote or feature:
 {json.dumps(residents, indent=2)}

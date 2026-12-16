@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / "db"))
 import census_picker  # noqa: E402
 import demographics  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
+import report_it_sim  # noqa: E402
 import sim_calendar  # noqa: E402
 import thursday_notices  # noqa: E402
 import weather_sim  # noqa: E402
@@ -280,11 +281,16 @@ def run_tick(
                 sim_calendar.seed_month_events(conn, ny, nm, daily_news_from=datetime.date(ny, nm, 1))
             )
 
-        # 1. Daily housekeeping: advance stateful weather & expire noticeboard slips
+        # 1. Daily housekeeping: advance stateful weather, Report-It ledger & expire noticeboard slips
         weather_state = weather_sim.advance_daily_weather(
             conn, as_of, dry_run=dry_run, export_files=export_files
         )
         summary["weather"] = weather_state
+        report_changes = report_it_sim.advance_report_it(
+            conn, as_of, weather_state=weather_state, dry_run=dry_run, export_files=export_files
+        )
+        for rc in report_changes:
+            summary["auto_changes"].append(f"[{as_of.isoformat()}] report_it: {rc}")
         expired_slips = nb_mod.expire_slips(conn, as_of.isoformat())
         need_noticeboard_export = False
         need_stats_export = False

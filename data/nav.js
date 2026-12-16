@@ -18,6 +18,7 @@
     { href: 'noticeboard.html', label: 'Noticeboard', fullLabel: 'Community Noticeboard', match: ['noticeboard.html'] },
     { href: 'directory.html', label: 'Traders', fullLabel: 'Local Traders Directory', match: ['directory.html'] },
     { href: 'map.html', label: 'Map', fullLabel: 'Parish Map', match: ['map.html'] },
+    { href: 'report-it.html', label: 'Report-It', fullLabel: 'Report-It Fault Ledger', match: ['report-it.html'] },
     { href: 'policing.html', label: 'Policing', fullLabel: 'Neighbourhood Policing', match: ['policing.html'] },
     {
       href: 'whats-on.html',

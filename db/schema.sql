@@ -333,3 +333,29 @@ CREATE TABLE IF NOT EXISTS sim_threads (
     never_explain INTEGER NOT NULL DEFAULT 0 CHECK (never_explain IN (0, 1)),
     notes TEXT
 );
+
+-- 15. Report-It Municipal Fault Ledger
+CREATE TABLE IF NOT EXISTS report_it_faults (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ref TEXT NOT NULL UNIQUE,
+    logged_date TEXT NOT NULL CHECK (
+        logged_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    updated_date TEXT NOT NULL CHECK (
+        updated_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    ward TEXT NOT NULL,
+    location TEXT NOT NULL,
+    category TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    status TEXT NOT NULL,
+    priority TEXT NOT NULL DEFAULT 'Priority C',
+    assigned_to TEXT NOT NULL DEFAULT 'North Daleshire Highways',
+    clerk_note TEXT,
+    reporter_person_id INTEGER REFERENCES people (id) ON DELETE SET NULL,
+    is_canonical INTEGER NOT NULL DEFAULT 0 CHECK (is_canonical IN (0, 1)),
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_report_it_status ON report_it_faults (status);
+CREATE INDEX IF NOT EXISTS idx_report_it_logged ON report_it_faults (logged_date DESC);

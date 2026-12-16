@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report-It Fault Ledger &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Public Report-It municipal fault ledger for Dregthorpe Town Council, North Daleshire. Track 12-digit parish fault reference slips, highways referrals, and status updates.">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --baize: #2c382f;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { font-size: 16px; background-color: #d8d4ca; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .masthead-titles h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.15;
+      color: var(--soot);
+    }
+
+    .masthead-motto {
+      margin: 0.3rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--oxblood);
+    }
+
+    .masthead-address {
+      margin: 0.35rem 0 0;
+      font-size: 0.82rem;
+      color: var(--slate-muted);
+    }
+
+    .main-content {
+      padding: 1.9rem 2.25rem 2.4rem;
+    }
+
+    .page-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--oxblood);
+      margin-bottom: 0.3rem;
+    }
+
+    .page-title {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--soot);
+    }
+
+    .notice-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-left: 4px solid var(--oxblood);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--slate-mid);
+      margin: 1rem 0 1.4rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .kpi-card {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .kpi-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--soot);
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--slate-muted);
+      margin-top: 0.1rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0.8rem 0.95rem;
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+    }
+
+    .controls-bar input[type="search"] {
+      flex: 1 1 220px;
+      padding: 0.45rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      border: 1px solid #b8b2a4;
+      background-color: var(--paper);
+      color: var(--soot);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .filter-pill {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+      border: 1px solid #b8b2a4;
+      background-color: var(--paper);
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background-color: var(--slate-dark);
+      color: var(--paper);
+      border-color: var(--slate-dark);
+      font-weight: 600;
+    }
+
+    .fault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .fault-card {
+      background-color: var(--paper);
+      border: 1px solid var(--gritstone);
+      border-left: 4px solid var(--slate-mid);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .fault-card.status-closed { border-left-color: var(--baize); opacity: 0.9; }
+    .fault-card.status-contractor { border-left-color: var(--oxblood); }
+    .fault-card.status-deferred { border-left-color: var(--brass); }
+
+    .fault-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .fault-ref {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--soot);
+      background-color: #ece7db;
+      padding: 0.12rem 0.45rem;
+      border: 1px solid var(--gritstone);
+    }
+
+    .fault-status {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.16rem 0.48rem;
+      border: 1px solid var(--gritstone);
+      background-color: var(--parchment);
+      color: var(--slate-dark);
+    }
+
+    .fault-status.st-contractor { background-color: #f3e0dc; color: var(--oxblood-dark); border-color: #cfa49d; }
+    .fault-status.st-closed { background-color: #e4ece2; color: #243620; border-color: #b5c6b0; }
+    .fault-status.st-deferred { background-color: #f4edd9; color: #5b481b; border-color: #d4c49a; }
+
+    .fault-location {
+      margin: 0.2rem 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--soot);
+    }
+
+    .fault-meta {
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .fault-summary {
+      margin: 0 0 0.5rem;
+      font-size: 0.88rem;
+      color: var(--soot);
+    }
+
+    .fault-note {
+      margin: 0;
+      padding: 0.45rem 0.65rem;
+      background-color: var(--parchment);
+      border-top: 1px dashed var(--gritstone);
+      font-size: 0.8rem;
+      color: var(--slate-mid);
+    }
+
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--slate-mid);
+    }
+
+    .council-footer p { margin: 0; }
+
+    @media (max-width: 640px) {
+      .masthead, .main-content, .council-footer { padding-left: 1.15rem; padding-right: 1.15rem; }
+      .masthead-inner { flex-direction: column; text-align: center; gap: 0.8rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="report-it.html" aria-current="page">Report-It</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-kicker">North Daleshire Cloud Portal &middot; Public Fault Register</div>
+      <h2 class="page-title">Report-It Municipal Fault Ledger</h2>
+
+      <div class="notice-box">
+        <strong>Notice to Residents:</strong> All parish highways, lighting, drainage, and environmental faults logged via the Report-It portal are issued a 12-digit reference slip. <strong>Please do not bring 12-digit slips to Market Place Post Office</strong>; Sub-Postmaster staff have no access to the Council cloud ledger and cannot expedite Wakefield contractor call-outs.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-open">&mdash;</span>
+          <span class="kpi-label">Open / Pending Faults</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-closed">&mdash;</span>
+          <span class="kpi-label">Closed / Patched</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-updated">&mdash;</span>
+          <span class="kpi-label">Ledger Last Synced</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <input type="search" id="fault-search" placeholder="Search 12-digit ref, street, ward, or category...">
+        <div class="filter-pills" role="group" aria-label="Filter by status">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="open">Open / Pending</button>
+          <button type="button" class="filter-pill" data-filter="closed">Closed / Patched</button>
+        </div>
+      </div>
+
+      <div id="fault-list" class="fault-list" aria-live="polite"></div>
+    </main>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Town Hall, Market Place, Dregthorpe &middot; Enquiries: 01632 960100</p>
+    </footer>
+  </div>
+
+  <script src="data/report-it.js"></script>
+  <script>
+    (function () {
+      var data = window.DREGTHORPE_REPORT_IT;
+      if (!data) return;
+
+      document.getElementById('kpi-open').textContent = data.openCount;
+      document.getElementById('kpi-closed').textContent = data.closedCount;
+      document.getElementById('kpi-updated').textContent = data.updatedDate;
+
+      var listEl = document.getElementById('fault-list');
+      var searchEl = document.getElementById('fault-search');
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var activeFilter = 'all';
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function isClosed(st) {
+        return /^Closed|^Resolved/i.test(st || '');
+      }
+
+      function render() {
+        var q = (searchEl.value || '').trim().toLowerCase();
+        var items = (data.faults || []).filter(function (f) {
+          if (activeFilter === 'open' && isClosed(f.status)) return false;
+          if (activeFilter === 'closed' && !isClosed(f.status)) return false;
+          if (!q) return true;
+          var hay = [f.ref, f.ward, f.location, f.category, f.summary, f.status, f.clerkNote].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (!items.length) {
+          listEl.innerHTML = '<p style="color:#66635c;font-size:0.9rem;">No matching Report-It slips found on the ledger.</p>';
+          return;
+        }
+
+        listEl.innerHTML = items.map(function (f) {
+          var closed = isClosed(f.status);
+          var cardCls = 'fault-card';
+          var stCls = 'fault-status';
+          if (closed) {
+            cardCls += ' status-closed';
+            stCls += ' st-closed';
+          } else if (/Contractor|Awaiting/i.test(f.status)) {
+            cardCls += ' status-contractor';
+            stCls += ' st-contractor';
+          } else if (/Deferred/i.test(f.status)) {
+            cardCls += ' status-deferred';
+            stCls += ' st-deferred';
+          }
+
+          return (
+            '<article class="' + cardCls + '">' +
+              '<div class="fault-top">' +
+                '<span class="fault-ref">REF: ' + esc(f.ref) + '</span>' +
+                '<span class="' + stCls + '">' + esc(f.status) + '</span>' +
+              '</div>' +
+              '<h3 class="fault-location">' + esc(f.location) + '</h3>' +
+              '<div class="fault-meta">' +
+                '<strong>' + esc(f.category) + '</strong> &middot; ' + esc(f.ward) +
+                ' &middot; Logged ' + esc(f.loggedDate) + ' (Updated ' + esc(f.updatedDate) + ')' +
+                ' &middot; ' + esc(f.priority) + ' &middot; Assigned: ' + esc(f.assignedTo) +
+              '</div>' +
+              '<p class="fault-summary">' + esc(f.summary) + '</p>' +
+              (f.clerkNote ? '<p class="fault-note"><strong>Clerk / Portal Note:</strong> ' + esc(f.clerkNote) + '</p>' : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      searchEl.addEventListener('input', render);
+      pills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+  <script src="data/traffic.js"></script>
+  <script src="data/nav.js"></script>
+  <script src="data/sponsor.js"></script>
+</body>
+</html>

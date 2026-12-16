@@ -60,7 +60,7 @@ def is_ofcom_drama_number(prefix: str, subscriber: str) -> bool:
 
 def lint_content_files(errors: list[str], warnings: list[str]) -> None:
     targets: list[pathlib.Path] = []
-    for name in ("news.js", "noticeboard.js", "policing.js", "traders.js", "whats-on.js", "minutes.js", "weather.js"):
+    for name in ("news.js", "noticeboard.js", "policing.js", "traders.js", "whats-on.js", "minutes.js", "weather.js", "report-it.js"):
         p = ROOT / "data" / name
         if p.exists():
             targets.append(p)
