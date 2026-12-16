@@ -33,14 +33,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "While stocks last"
       },
       {
-        ref: "NB/26/058",
-        format: "typed",
-        title: "Chest Freezer (Beko, White) — Works Too Well",
-        body: "Freezes solid to the lid within twenty minutes and emits a low hum that we originally blamed on the North Ward. Slight dent from moving it off Winding House Row. £30 ONO, buyer to bring two strong lads and a sack barrow.",
-        postedBy: "Annexe Slot",
-        expires: "14 days"
-      },
-      {
         ref: "NB/26/069",
         format: "typed",
         kicker: "FOR SALE",
@@ -104,15 +96,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Monday 18 January, 19:30 in the back room of The Canal Basin Inn. Agenda includes the 1983 motor roller clutch fund, sandbag allocation for skylark-compliant sightscreens, and tea-rota volunteers. Pie and peas for paid-up members only.",
         postedBy: "G. Stones, Hon. Sec.",
         expires: "18 Jan 2027"
-      },
-      {
-        ref: "NB/26/064",
-        format: "official",
-        kicker: "CIVIC NOTICE",
-        title: "Post Office Cash-Access Petition — Final Week for Signatures",
-        body: "Paper sheets remain on the counter at Market Place Post Office, Swallow's Butchers, and Calder Valley Pharmacy. Residents holding twelve-digit Report-It reference slips they cannot open \"in the cloud\" may continue to queue on Tuesday mornings.",
-        postedBy: "P. Sutcliffe, Sub-Postmaster",
-        expires: "15 Dec 2026"
       }
     ]
   },
