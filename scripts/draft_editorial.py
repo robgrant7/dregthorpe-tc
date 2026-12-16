@@ -335,6 +335,59 @@ def update_whats_on_js(new_reviews: list[dict[str, Any]]) -> None:
 # DB Persistence Helpers (News, Minutes, Noticeboard)
 # ---------------------------------------------------------------------------
 
+def _norm_section(val: str | None) -> str:
+    s = (val or "").strip().lower()
+    if s in ("local", "council", "sport", "community", "letters"):
+        return s
+    if "council" in s or "civic" in s:
+        return "council"
+    if "sport" in s or "football" in s or "cricket" in s:
+        return "sport"
+    if "letter" in s:
+        return "letters"
+    if "communit" in s or "parish" in s:
+        return "community"
+    return "local"
+
+
+def _norm_sport(val: str | None) -> str:
+    s = (val or "").strip().lower()
+    if s in ("football", "cricket", "bowls", "darts", "other"):
+        return s
+    for k in ("football", "cricket", "bowls", "darts"):
+        if k in s:
+            return k
+    return "other"
+
+
+def _norm_brief_cat(val: str | None) -> str:
+    s = (val or "").strip().lower()
+    if s in ("police", "travel", "community", "letters"):
+        return s
+    if "polic" in s:
+        return "police"
+    if "travel" in s or "highway" in s or "road" in s or "bus" in s:
+        return "travel"
+    if "letter" in s:
+        return "letters"
+    return "community"
+
+
+def _norm_slip_format(val: str | None) -> str:
+    s = (val or "").strip().lower()
+    if s in ("postcard", "typed", "flyer", "trade", "official"):
+        return s
+    if "formal" in s or "official" in s:
+        return "official"
+    if "card" in s:
+        return "postcard"
+    if "flyer" in s:
+        return "flyer"
+    if "trade" in s:
+        return "trade"
+    return "typed"
+
+
 def insert_news_bundle(conn: sqlite3.Connection, edition_month: str, bundle: dict[str, Any]) -> None:
     news_mod.ensure_tables(conn)
     articles = bundle.get("articles") or []
@@ -353,7 +406,7 @@ def insert_news_bundle(conn: sqlite3.Connection, edition_month: str, bundle: dic
             """,
             (
                 a["slug"],
-                a.get("section", "Local News"),
+                _norm_section(a.get("section")),
                 a["headline"],
                 a["standfirst"],
                 json.dumps(a["body"], ensure_ascii=False),
@@ -400,7 +453,7 @@ def insert_news_bundle(conn: sqlite3.Connection, edition_month: str, bundle: dic
                 """,
                 (
                     edition_month,
-                    sp["sport"],
+                    _norm_sport(sp.get("sport")),
                     sp["team"],
                     sp["competition"],
                     sp["match_date"],
@@ -423,7 +476,7 @@ def insert_news_bundle(conn: sqlite3.Connection, edition_month: str, bundle: dic
                 """,
                 (
                     edition_month,
-                    br.get("category", "Parish Brief"),
+                    _norm_brief_cat(br.get("category")),
                     br["title"],
                     br["body"],
                     br.get("source", "Dregthorpe Town Hall"),
@@ -530,23 +583,26 @@ def insert_noticeboard_slips(
         days = max(7, min(60, int(s.get("duration_days", 28))))
         exp = as_of + datetime.timedelta(days=days)
         ref = s.get("ref") or f"ED-{ym_tag}-{idx:02d}"
+        body = s["body"].strip()
+        contact = (s.get("contact") or "").strip()
+        if contact and contact not in body:
+            body = f"{body} Contact: {contact}"
         conn.execute(
             """
             INSERT OR IGNORE INTO noticeboard_slips (
                 ref, section_id, format, kicker, title, body, posted_by,
-                contact, posted_date, expires_label, expires_on, status, sort_order
+                posted_date, expires_label, expires_on, status, sort_order
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 15)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 15)
             """,
             (
                 ref,
                 sec,
-                s.get("format", "typed"),
+                _norm_slip_format(s.get("format")),
                 s.get("kicker") or None,
                 s["title"],
-                s["body"],
+                body,
                 s.get("posted_by", "Town Hall Notice Slot"),
-                s.get("contact") or None,
                 as_of.isoformat(),
                 f"{exp.day} {MONTH_NAMES[exp.month][:3]} {exp.year}",
                 exp.isoformat(),
