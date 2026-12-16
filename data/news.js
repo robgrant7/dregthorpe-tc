@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-16-albion-pitch-drainage-appeal",
+        "section": "sport",
+        "headline": "Albion Groundstaff Hopeful That Nine Tonnes of Grit Will Save Boxing Day Fixture After Canal-End Sump Fails",
+        "standfirst": "Club volunteers spent Tuesday morning clearing three inches of standing silt from the lower goalmouth beneath persistent low hill mist.",
+        "body": [
+          "Dregthorpe Albion's hopes of hosting the annual Boxing Day derby against Wold Lane Athletic rest entirely upon nine tonnes of coarse limestone grit delivered to the Colliery Road gates by Calder Way Skips on Tuesday morning. Recent heavy downpours combined with the pitch's characteristic three-foot slope toward the canal boundary have left the southern goalmouth resembling a ploughland, prompting emergency drainage measures from club stalwarts.",
+          "Bus driver Robert Firth (49), a committee member who spent his Tuesday roster break knee-deep in red clinker clearing the blocked culvert behind the perimeter fence, noted that the water had finally stopped rising after volunteers cleared a clump of rotting willow branches from the main outlet pipe. NHS staff nurse Andrew Marshall (41), who doubles as the club's part-time touchline linesman, spent his morning shift patching the torn weatherproofing on the substitutes' dugout with heavy-duty tarpaulin and cable ties.",
+          "The club confirmed that the tea hut's bottled gas supply has been secured against the damp, though supporters are advised that standing water in the visitors' car park will require wellies regardless of overnight conditions. Referee inspection is scheduled for 09:00 on Saturday, provided the mist does not freeze over into black ice across the open shale."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "16 December 2026",
+        "isoDate": "2026-12-16",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "christmas-lights-switch-on-site-lamp-dec-2026",
         "section": "local",
         "headline": "Market Place Tree Lit by Borrowed Site Lamp After 1976 It's a Knockout Winner Trips Festive Circuit",
@@ -29,7 +46,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-15",
         "image": "images/news/christmas-lights-switch-on-2026.jpg",
         "imageCaption": "Michael Stringer beside the hired ceremonial plunger on Market Place after Saturday evening's outage, with the unlit spruce illuminated by Norman Wadsworth's twin-head halogen site lamp and Cllr. Roy Thackray's red bicycle rear light.",
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "december-council-sitting-boiler-grit-precept-dec-2026",
