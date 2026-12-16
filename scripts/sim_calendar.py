@@ -361,6 +361,16 @@ def seed_month_events(
                 {"month": ym, "date": d.isoformat()},
             )
 
+        # 6b. Twice-weekly Letters to the Editor (Wednesdays & Sundays) reacting to recent news & Report-It faults
+        if d >= min_daily and d.weekday() in (calendar.WEDNESDAY, calendar.SUNDAY):
+            add(
+                f"{d.isoformat()}:letters_publish",
+                d,
+                "letters_publish",
+                "editorial",
+                {"month": ym, "date": d.isoformat()},
+            )
+
     # 7. Annual Parish Calendar fixtures
     if em.month == month:
         add(

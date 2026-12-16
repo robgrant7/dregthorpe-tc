@@ -1098,6 +1098,90 @@ STRICT RULES:
     return data.get("advanced_thread_slugs") or []
 
 
+def handle_letters_publish(
+    conn: sqlite3.Connection,
+    ev: dict[str, Any],
+    as_of: datetime.date,
+    api_key: str,
+    model: str,
+    lore_ctx: str,
+) -> list[str]:
+    pub_date = ev["payload"].get("date", ev["scheduled_date"])
+    ym = ev["payload"].get("month", pub_date[:7])
+    pub_d = datetime.date.fromisoformat(pub_date)
+    date_tag = f"{pub_d.day} {MONTH_NAMES[pub_d.month][:3]} {pub_d.year}"
+
+    # Avoid duplicate letter for the same date
+    already = conn.execute(
+        "SELECT 1 FROM news_briefs WHERE edition_month = ? AND category = 'letters' AND source LIKE ? LIMIT 1",
+        (ym, f"%({date_tag})%"),
+    ).fetchone()
+    if already:
+        print(f"[draft_editorial] Letter already exists for {pub_date}; skipping.")
+        return []
+
+    recent_articles = [
+        dict(r)
+        for r in conn.execute(
+            "SELECT published_date, headline, standfirst FROM news_articles ORDER BY published_date DESC, id DESC LIMIT 4"
+        ).fetchall()
+    ]
+    existing_letters = [
+        r["title"]
+        for r in conn.execute(
+            "SELECT title FROM news_briefs WHERE category = 'letters' ORDER BY id DESC LIMIT 10"
+        ).fetchall()
+    ]
+    recent_faults = report_it_sim.format_recent_faults_for_prompt(conn, limit=4)
+    live_weather = weather_sim.format_weather_for_prompt(weather_sim.load_weather_state(conn))
+    residents = census_picker.pick_residents(conn, "letter_writer", pub_d, count=2, seed_key=f"letter:{pub_date}")
+
+    prompt = f"""
+Draft ONE short, testy, deadpan **Letter to the Editor** for the *Dregthorpe Chronicle* on `{pub_date}` (edition `{ym}`).
+
+Pick ONE of these real living census residents from `db/dregthorpe.db` as the letter writer (use their real initial + surname and their real street):
+{json.dumps(residents, indent=2)}
+
+The letter MUST react directly to ONE real recent *Chronicle* story OR ONE open Report-It fault below (referencing the real detail, street, or 12-digit ref naturally):
+
+Recent *Chronicle* articles:
+{json.dumps(recent_articles, indent=2)}
+
+{recent_faults}
+
+{live_weather}
+
+Existing letter headlines (DO NOT repeat):
+{json.dumps(existing_letters, indent=2)}
+
+Return ONLY valid JSON matching this exact schema:
+{{
+  "briefs": [
+    {{
+      "category": "letters",
+      "title": "Short dry letter heading (e.g. 'Regarding the Canal-End Grit')",
+      "body": "3 to 4 crisp, slightly exasperated Yorkshire parish sentences without opening 'Dear Sir' or closing signature (the page adds quotes and attribution automatically).",
+      "source": "Initial. Surname, Street Name ({date_tag})"
+    }}
+  ]
+}}
+STRICT RULES:
+- Weather is NEVER sunny/bright/pleasant.
+- Any phone number MUST be Ofcom drama range (`01632 960xxx` or `07700 900xxx`).
+- NEVER explain mysteries or use overt spy/thriller words (Soviet, KGB, sleeper cell, mind control, etc.).
+- Keep `source` ending with `({date_tag})`.
+"""
+    data = call_gemini_validated(api_key, model, lore_ctx, prompt)
+    # Enforce date_tag in source so daily digest can reliably display today's letters
+    for br in data.get("briefs") or []:
+        br["category"] = "letters"
+        src = (br.get("source") or "Parish Resident").strip()
+        if f"({date_tag})" not in src:
+            br["source"] = f"{src} ({date_tag})"
+    insert_news_bundle(conn, ym, data)
+    return []
+
+
 def cleanup_fulfilled_briefs(conn: sqlite3.Connection) -> None:
     """Remove sim/pending/*.md briefs once all their events are marked done."""
     if not PENDING_DIR.exists():
@@ -1168,6 +1252,8 @@ def run_editorial(as_of: datetime.date, db_path: pathlib.Path, dry_run: bool, mo
                     touched = handle_council_news(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype == "daily_news":
                     touched = handle_daily_news(conn, ev, as_of, api_key, model, lore_ctx)
+                elif etype == "letters_publish":
+                    touched = handle_letters_publish(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype in ("annual_scuttle_run", "annual_feast_st_jude"):
                     touched = handle_annual_fixture(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype == "monthly_signoff_prep":

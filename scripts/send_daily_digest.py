@@ -105,12 +105,34 @@ def load_parish_snapshot(db_path: pathlib.Path, as_of_iso: str) -> dict[str, Any
                 except Exception:
                     weather = None
 
+        todays_letters: list[dict[str, Any]] = []
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='news_briefs'").fetchone():
+            mon_abbr = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+            date_tag = f"({as_of.day} {mon_abbr[as_of.month]} {as_of.year})"
+            for lr in conn.execute(
+                """
+                SELECT title, body, source
+                FROM news_briefs
+                WHERE category = 'letters' AND source LIKE ?
+                ORDER BY id DESC
+                """,
+                (f"%{date_tag}%",),
+            ).fetchall():
+                todays_letters.append(
+                    {
+                        "title": lr["title"],
+                        "body": lr["body"],
+                        "source": lr["source"],
+                    }
+                )
+
         return {
             "living": living,
             "households": households,
             "active_slips": active_slips,
             "upcoming": upcoming,
             "todays_news": todays_news,
+            "todays_letters": todays_letters,
             "weather": weather,
         }
     finally:
@@ -131,8 +153,9 @@ def build_digest(
     brief_paths: list[str] = summary.get("brief_paths", [])
 
     todays_news: list[dict[str, Any]] = snapshot.get("todays_news", [])
+    todays_letters: list[dict[str, Any]] = snapshot.get("todays_letters", [])
     weather: dict[str, Any] | None = summary.get("weather") or snapshot.get("weather")
-    total_events = len(auto_changes) + len(editorial_due) + len(signoff_due) + len(todays_news)
+    total_events = len(auto_changes) + len(editorial_due) + len(signoff_due) + len(todays_news) + len(todays_letters)
     if signoff_due:
         subject = f"[Dregthorpe] Monthly Edition Published — {date_str[:7]}"
     elif todays_news:
@@ -185,6 +208,16 @@ def build_digest(
                 txt.append("")
             if art.get("byline"):
                 txt.append(f"— {art['byline']}")
+            txt.append("")
+
+    if todays_letters:
+        txt.append("LETTERS TO THE EDITOR")
+        txt.append("-" * 40)
+        for ltr in todays_letters:
+            txt.append(f"{ltr['title']}")
+            txt.append(f"\"{ltr['body']}\"")
+            if ltr.get("source"):
+                txt.append(f"— {ltr['source']}")
             txt.append("")
 
     txt.append("TODAY'S AUTOMATED UPDATES")
@@ -265,6 +298,16 @@ def build_digest(
                 html_parts.append(f"<p style='margin:0 0 8px 0;font-size:13px;line-height:1.5;'>{esc(para)}</p>")
             if art.get("byline"):
                 html_parts.append(f"<p style='margin:6px 0 0 0;font-size:11px;color:#6b665c;'>&mdash; {esc(art['byline'])}</p>")
+            html_parts.append("</div>")
+
+    if todays_letters:
+        html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Letters to the Editor</h3>")
+        for ltr in todays_letters:
+            html_parts.append("<div style='background:#f6f3ea;border:1px solid #d9d3c5;border-left:3px solid #6e261d;padding:10px 14px;margin:8px 0 12px 0;'>")
+            html_parts.append(f"<h4 style='margin:0 0 5px 0;font-size:14px;color:#1b1a18;'>{esc(ltr['title'])}</h4>")
+            html_parts.append(f"<p style='margin:0 0 6px 0;font-size:13px;line-height:1.5;'>&ldquo;{esc(ltr['body'])}&rdquo;</p>")
+            if ltr.get("source"):
+                html_parts.append(f"<p style='margin:0;font-size:11px;color:#6b665c;'>&mdash; {esc(ltr['source'])}</p>")
             html_parts.append("</div>")
 
     html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Today's Automated Updates</h3>")

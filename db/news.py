@@ -145,7 +145,7 @@ def export_js(conn: sqlite3.Connection) -> int:
             """
             SELECT * FROM news_briefs
             WHERE edition_month = ?
-            ORDER BY id ASC
+            ORDER BY id DESC
             """,
             (mkey,),
         ).fetchall()
