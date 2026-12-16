@@ -66,7 +66,9 @@ import noticeboard as nb_mod  # noqa: E402
 DEFAULT_DB = ROOT / "db" / "dregthorpe.db"
 POLICING_JS = ROOT / "data" / "policing.js"
 WHATS_ON_JS = ROOT / "data" / "whats-on.js"
+TRADERS_JS = ROOT / "data" / "traders.js"
 IDEAS_MD = ROOT / "lore" / "IDEAS.md"
+TIMELINE_MD = ROOT / "lore" / "TIMELINE.md"
 PENDING_DIR = ROOT / "sim" / "pending"
 
 DEFAULT_MODEL = "gemini-2.5-flash"
@@ -331,6 +333,43 @@ def update_whats_on_js(new_reviews: list[dict[str, Any]]) -> None:
         )
 
 
+def update_traders_edition(as_of: datetime.date) -> bool:
+    """Keep the seasonal edition stamp in data/traders.js current."""
+    if not TRADERS_JS.exists():
+        return False
+    m, y = as_of.month, as_of.year
+    if m == 12:
+        season = f"Winter {y}\u2013{str(y + 1)[2:]}"
+    elif m in (1, 2):
+        season = f"Winter {y - 1}\u2013{str(y)[2:]}"
+    elif m in (3, 4, 5):
+        season = f"Spring {y}"
+    elif m in (6, 7, 8):
+        season = f"Summer {y}"
+    else:
+        season = f"Autumn {y}"
+    text = TRADERS_JS.read_text(encoding="utf-8")
+    new_text, n = re.subn(r'(edition\s*:\s*")([^"]+)(")', rf'\g<1>{season}\g<3>', text, count=1)
+    if n and new_text != text:
+        TRADERS_JS.write_text(new_text, encoding="utf-8")
+        return True
+    return False
+
+
+def append_timeline_entry(date_label: str, entry: str) -> bool:
+    """Append a concise one-line canon record to lore/TIMELINE.md (idempotent)."""
+    clean = (entry or "").strip().lstrip("-").strip()
+    if not clean or not TIMELINE_MD.exists():
+        return False
+    existing = TIMELINE_MD.read_text(encoding="utf-8")
+    bullet = f"- **{date_label}** \u2014 {clean}"
+    if clean[:45].lower() in existing.lower():
+        return False
+    sep = "" if existing.endswith("\n") else "\n"
+    TIMELINE_MD.write_text(existing + sep + bullet + "\n", encoding="utf-8")
+    return True
+
+
 # ---------------------------------------------------------------------------
 # DB Persistence Helpers (News, Minutes, Noticeboard)
 # ---------------------------------------------------------------------------
@@ -493,6 +532,18 @@ def insert_minutes_meeting(conn: sqlite3.Connection, meeting: dict[str, Any]) ->
     if existing:
         conn.execute("DELETE FROM minute_items WHERE meeting_id = ?", (existing["id"],))
         conn.execute("DELETE FROM council_meetings WHERE id = ?", (existing["id"],))
+
+    # Auto-approve prior draft Full Council meetings (as confirmed at this meeting)
+    conn.execute(
+        """
+        UPDATE council_meetings
+        SET status = 'approved'
+        WHERE committee_id = 'full-council'
+          AND status = 'draft'
+          AND meeting_date < ?
+        """,
+        (meeting["meeting_date"],),
+    )
 
     defaults = minutes_mod.COMMITTEE_DEFAULTS["full-council"]
     chair_label = meeting.get("chair_label") or defaults["chair_label"]
@@ -762,10 +813,11 @@ Eligible real residents from `db/dregthorpe.db` (pick winner/participants ONLY f
 
 Return ONLY valid JSON:
 {{
+  "timeline_entry": "One concise factual sentence recording the winner/outcome for lore/TIMELINE.md.",
   "articles": [
     {{
       "slug": "{ym}-{etype.replace('_', '-')}",
-      "section": "Parish Life",
+      "section": "community",
       "headline": "Understated Yorkshire headline",
       "standfirst": "One dry sentence.",
       "body": ["Paragraph 1.", "Paragraph 2.", "Paragraph 3.", "Paragraph 4."],
@@ -779,6 +831,8 @@ Rules: Dreary/wet/windy weather only. Never invent non-Ofcom phone numbers.
 """
     data = call_gemini_validated(api_key, model, lore_ctx, prompt)
     insert_news_bundle(conn, ym, data)
+    if data.get("timeline_entry"):
+        append_timeline_entry(f"{MONTH_NAMES[as_of.month]} {as_of.year}", data["timeline_entry"])
     return []
 
 
@@ -814,6 +868,7 @@ Real census residents you may reference:
 Return ONLY valid JSON matching this exact schema:
 {{
   "advanced_thread_slugs": ["optional-slug"],
+  "timeline_entry": "One concise factual sentence summarising this month's key parish development for lore/TIMELINE.md.",
   "news": {{
     "articles": [
       {{
@@ -915,6 +970,17 @@ STRICT RULES: Weather is NEVER good. Phone numbers ONLY 01632 960xxx or 07700 90
 
     if chosen_idea:
         tick_off_idea(chosen_idea["line_index"])
+    if data.get("timeline_entry"):
+        append_timeline_entry(month_label, data["timeline_entry"])
+
+    # Keep seasonal Traders Directory edition stamp current
+    update_traders_edition(as_of)
+
+    # Re-export Parish Map data (pure Python, zero external deps)
+    export_map = ROOT / "gis" / "export_map.py"
+    gpkg = ROOT / "gis" / "dregthorpe.gpkg"
+    if export_map.exists() and gpkg.exists():
+        subprocess.run([sys.executable, str(export_map)], check=False)
 
     # Rebuild monthly newsletter HTML/TXT
     build_script = ROOT / "scripts" / "build_newsletter.py"
