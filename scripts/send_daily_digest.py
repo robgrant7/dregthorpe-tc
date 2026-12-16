@@ -70,11 +70,38 @@ def load_parish_snapshot(db_path: pathlib.Path, as_of_iso: str) -> dict[str, Any
                 (as_of_iso, horizon),
             ).fetchall()
         ]
+        todays_news: list[dict[str, Any]] = []
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='news_articles'").fetchone():
+            for nr in conn.execute(
+                """
+                SELECT section, headline, standfirst, body_json, byline, published_date
+                FROM news_articles
+                WHERE published_date = ?
+                ORDER BY is_lead DESC, id ASC
+                """,
+                (as_of_iso,),
+            ).fetchall():
+                try:
+                    body_paras = json.loads(nr["body_json"] or "[]")
+                except Exception:
+                    body_paras = []
+                todays_news.append(
+                    {
+                        "section": nr["section"],
+                        "headline": nr["headline"],
+                        "standfirst": nr["standfirst"],
+                        "body": body_paras,
+                        "byline": nr["byline"],
+                        "published_date": nr["published_date"],
+                    }
+                )
+
         return {
             "living": living,
             "households": households,
             "active_slips": active_slips,
             "upcoming": upcoming,
+            "todays_news": todays_news,
         }
     finally:
         conn.close()
@@ -93,15 +120,18 @@ def build_digest(
     signoff_due: list[dict[str, Any]] = summary.get("signoff_due", [])
     brief_paths: list[str] = summary.get("brief_paths", [])
 
-    total_events = len(auto_changes) + len(editorial_due) + len(signoff_due)
+    todays_news: list[dict[str, Any]] = snapshot.get("todays_news", [])
+    total_events = len(auto_changes) + len(editorial_due) + len(signoff_due) + len(todays_news)
     if signoff_due:
-        subject = f"[Dregthorpe] ACTION REQUIRED: Monthly Sign-Off — {date_str[:7]}"
+        subject = f"[Dregthorpe] Monthly Edition Published — {date_str[:7]}"
+    elif todays_news:
+        subject = f"[Dregthorpe] {todays_news[0]['headline']} ({date_str})"
     elif total_events > 0:
         subject = f"[Dregthorpe] Daily Parish Update — {date_str} ({total_events} update{'s' if total_events != 1 else ''})"
     else:
         subject = f"[Dregthorpe] Daily Parish Update — {date_str} (Quiet day)"
 
-    # Load any generated markdown briefs for reading right in the email
+    # Load any remaining unfulfilled markdown briefs
     brief_contents: list[tuple[str, str]] = []
     for rel in brief_paths:
         p = ROOT / rel
@@ -117,12 +147,25 @@ def build_digest(
     ]
 
     if signoff_due:
-        txt.append("MONTHLY MAIN RUN SIGN-OFF REQUIRED")
+        txt.append("MONTHLY EDITION PUBLISHED")
         txt.append("-" * 40)
-        txt.append("The 1st-of-month main run and newsletter draft are ready for manual sign-off.")
-        if pr_url:
-            txt.append(f"Review & merge PR: {pr_url}")
+        txt.append(f"The automated monthly parish edition & newsletter for {date_str[:7]} have been published to main.")
         txt.append("")
+
+    if todays_news:
+        txt.append("TODAY'S DREGTHORPE CHRONICLE")
+        txt.append("-" * 40)
+        for art in todays_news:
+            txt.append(f"[{art['section']}] {art['headline']}")
+            if art.get("standfirst"):
+                txt.append(art["standfirst"])
+            txt.append("")
+            for para in art.get("body") or []:
+                txt.append(para)
+                txt.append("")
+            if art.get("byline"):
+                txt.append(f"— {art['byline']}")
+            txt.append("")
 
     txt.append("TODAY'S AUTOMATED UPDATES")
     txt.append("-" * 40)
@@ -130,11 +173,11 @@ def build_digest(
         for item in auto_changes:
             txt.append(f"  * {item}")
     else:
-        txt.append("  No automated changes today (quiet parish day).")
+        txt.append("  No mechanical/vitals changes today.")
     txt.append("")
 
     if editorial_due:
-        txt.append("EDITORIAL ITEMS QUEUED TODAY")
+        txt.append("EDITORIAL ITEMS PROCESSED TODAY")
         txt.append("-" * 40)
         for ev in editorial_due:
             txt.append(f"  * #{ev['id']} {ev['event_type']} ({ev['scheduled_date']})")
@@ -142,7 +185,7 @@ def build_digest(
 
     if brief_contents:
         for rel, content in brief_contents:
-            txt.append(f"BRIEF: {rel}")
+            txt.append(f"UNFULFILLED BRIEF: {rel}")
             txt.append("-" * 40)
             txt.append(content)
             txt.append("")
@@ -173,11 +216,24 @@ def build_digest(
 
     if signoff_due:
         html_parts.append(
-            "<div style='background:#f3e0dc;border:1px solid #b67067;padding:12px 14px;margin-bottom:16px;'>"
-            "<strong style='color:#5f1c14;'>Monthly Sign-Off Required:</strong> The monthly main run and newsletter draft are ready for your review."
-            + (f" <a href='{esc(pr_url)}' style='color:#5f1c14;font-weight:bold;'>Open Sign-Off PR &rarr;</a>" if pr_url else "")
-            + "</div>"
+            "<div style='background:#e7ece4;border:1px solid #8ea088;padding:12px 14px;margin-bottom:16px;font-size:13px;'>"
+            f"<strong style='color:#283d23;'>Monthly Edition Published:</strong> The automated monthly parish edition, policing log, reviews, and newsletter for <code>{esc(date_str[:7])}</code> have been published directly to <code>main</code>."
+            "</div>"
         )
+
+    if todays_news:
+        html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Today's Dregthorpe Chronicle</h3>")
+        for art in todays_news:
+            html_parts.append("<div style='background:#f3efe4;border-left:3px solid #2a2926;padding:12px 14px;margin:10px 0 14px 0;'>")
+            html_parts.append(f"<div style='font-family:Consolas,monospace;font-size:11px;text-transform:uppercase;color:#6e261d;margin-bottom:4px;'>{esc(art['section'])}</div>")
+            html_parts.append(f"<h4 style='margin:0 0 6px 0;font-size:16px;color:#1b1a18;'>{esc(art['headline'])}</h4>")
+            if art.get("standfirst"):
+                html_parts.append(f"<p style='margin:0 0 10px 0;font-size:13px;font-style:italic;color:#4a463f;'>{esc(art['standfirst'])}</p>")
+            for para in art.get("body") or []:
+                html_parts.append(f"<p style='margin:0 0 8px 0;font-size:13px;line-height:1.5;'>{esc(para)}</p>")
+            if art.get("byline"):
+                html_parts.append(f"<p style='margin:6px 0 0 0;font-size:11px;color:#6b665c;'>&mdash; {esc(art['byline'])}</p>")
+            html_parts.append("</div>")
 
     html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Today's Automated Updates</h3>")
     if auto_changes:
@@ -186,17 +242,17 @@ def build_digest(
             html_parts.append(f"<li style='margin-bottom:4px;font-size:13px;'>{esc(item)}</li>")
         html_parts.append("</ul>")
     else:
-        html_parts.append("<p style='font-size:13px;color:#5c584f;'>No automated changes today (quiet parish day).</p>")
+        html_parts.append("<p style='font-size:13px;color:#5c584f;'>No mechanical/vitals changes today.</p>")
 
     if editorial_due:
-        html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Editorial Items Queued Today</h3><ul style='padding-left:18px;'>")
+        html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Editorial Items Processed Today</h3><ul style='padding-left:18px;'>")
         for ev in editorial_due:
             html_parts.append(f"<li style='font-size:13px;'><code>#{ev['id']}</code> <strong>{esc(ev['event_type'])}</strong> ({esc(ev['scheduled_date'])})</li>")
         html_parts.append("</ul>")
 
     if brief_contents:
         for rel, content in brief_contents:
-            html_parts.append(f"<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Brief: {esc(rel)}</h3>")
+            html_parts.append(f"<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Unfulfilled Brief: {esc(rel)}</h3>")
             html_parts.append(f"<pre style='background:#efebe0;border:1px solid #d2cab9;padding:10px;font-size:12px;white-space:pre-wrap;font-family:Consolas,monospace;'>{esc(content)}</pre>")
 
     html_parts.append("<h3 style='font-size:14px;border-bottom:1px solid #d9d3c5;padding-bottom:4px;'>Next 7 Days on the Parish Calendar</h3>")
