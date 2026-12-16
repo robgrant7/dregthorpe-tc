@@ -96,12 +96,22 @@ def load_parish_snapshot(db_path: pathlib.Path, as_of_iso: str) -> dict[str, Any
                     }
                 )
 
+        weather = None
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='sim_state'").fetchone():
+            wrow = conn.execute("SELECT value FROM sim_state WHERE key = 'weather_state'").fetchone()
+            if wrow:
+                try:
+                    weather = json.loads(wrow[0])
+                except Exception:
+                    weather = None
+
         return {
             "living": living,
             "households": households,
             "active_slips": active_slips,
             "upcoming": upcoming,
             "todays_news": todays_news,
+            "weather": weather,
         }
     finally:
         conn.close()
@@ -121,6 +131,7 @@ def build_digest(
     brief_paths: list[str] = summary.get("brief_paths", [])
 
     todays_news: list[dict[str, Any]] = snapshot.get("todays_news", [])
+    weather: dict[str, Any] | None = summary.get("weather") or snapshot.get("weather")
     total_events = len(auto_changes) + len(editorial_due) + len(signoff_due) + len(todays_news)
     if signoff_due:
         subject = f"[Dregthorpe] Monthly Edition Published — {date_str[:7]}"
@@ -150,6 +161,15 @@ def build_digest(
         txt.append("MONTHLY EDITION PUBLISHED")
         txt.append("-" * 40)
         txt.append(f"The automated monthly parish edition & newsletter for {date_str[:7]} have been published to main.")
+        txt.append("")
+
+    if weather:
+        txt.append("PARISH WEATHER & GROUND CONDITIONS")
+        txt.append("-" * 40)
+        txt.append(f"  * {weather.get('summary', '')}")
+        txt.append(f"  * Canal / Bank End Lock: {weather.get('canalLevel', '')}")
+        txt.append(f"  * Albion Pitch: {weather.get('albionPitch', '')}")
+        txt.append(f"  * B6680 Slack Hill: {weather.get('slackHillVisibility', '')} | Pool: {weather.get('poolTempC', 26.5)}°C")
         txt.append("")
 
     if todays_news:
@@ -218,6 +238,18 @@ def build_digest(
         html_parts.append(
             "<div style='background:#e7ece4;border:1px solid #8ea088;padding:12px 14px;margin-bottom:16px;font-size:13px;'>"
             f"<strong style='color:#283d23;'>Monthly Edition Published:</strong> The automated monthly parish edition, policing log, reviews, and newsletter for <code>{esc(date_str[:7])}</code> have been published directly to <code>main</code>."
+            "</div>"
+        )
+
+    if weather:
+        html_parts.append(
+            "<div style='background:#efebe0;border:1px solid #cfc8b8;padding:10px 14px;margin-bottom:16px;font-size:12px;line-height:1.5;'>"
+            "<strong style='font-family:Consolas,monospace;text-transform:uppercase;color:#474540;'>Parish Weather &amp; Ground Conditions</strong><br>"
+            f"{esc(weather.get('summary', ''))}<br>"
+            f"<span style='color:#5c584f;'><strong>Canal:</strong> {esc(weather.get('canalLevel', ''))} &middot; "
+            f"<strong>Albion Pitch:</strong> {esc(weather.get('albionPitch', ''))} &middot; "
+            f"<strong>Slack Hill:</strong> {esc(weather.get('slackHillVisibility', ''))} &middot; "
+            f"<strong>Pool:</strong> {esc(str(weather.get('poolTempC', 26.5)))}&deg;C</span>"
             "</div>"
         )
 

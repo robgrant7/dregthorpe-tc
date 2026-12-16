@@ -40,6 +40,7 @@ import demographics  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
 import sim_calendar  # noqa: E402
 import thursday_notices  # noqa: E402
+import weather_sim  # noqa: E402
 
 DEFAULT_DB = ROOT / "db" / "dregthorpe.db"
 SCHEMA_PATH = ROOT / "db" / "schema.sql"
@@ -279,7 +280,11 @@ def run_tick(
                 sim_calendar.seed_month_events(conn, ny, nm, daily_news_from=datetime.date(ny, nm, 1))
             )
 
-        # 1. Daily housekeeping: expire any noticeboard slips with expires_on < as_of
+        # 1. Daily housekeeping: advance stateful weather & expire noticeboard slips
+        weather_state = weather_sim.advance_daily_weather(
+            conn, as_of, dry_run=dry_run, export_files=export_files
+        )
+        summary["weather"] = weather_state
         expired_slips = nb_mod.expire_slips(conn, as_of.isoformat())
         need_noticeboard_export = False
         need_stats_export = False

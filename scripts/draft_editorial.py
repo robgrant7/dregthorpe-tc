@@ -62,6 +62,7 @@ import lint_canon  # noqa: E402
 import minutes as minutes_mod  # noqa: E402
 import news as news_mod  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
+import weather_sim  # noqa: E402
 
 DEFAULT_DB = ROOT / "db" / "dregthorpe.db"
 POLICING_JS = ROOT / "data" / "policing.js"
@@ -852,9 +853,12 @@ def handle_monthly_signoff(
     chosen_idea = approved_items[0] if approved_items else None
     threads = eligible_threads(conn, as_of, limit=3)
     residents = census_picker.pick_residents(conn, "letter_writer", as_of, count=3, seed_key=ev["event_key"])
+    live_weather = weather_sim.format_weather_for_prompt(weather_sim.load_weather_state(conn))
 
     prompt = f"""
 Generate the complete monthly parish edition for Dregthorpe for **{month_label}** (`{ym}`, date `{as_of.isoformat()}`).
+
+{live_weather}
 
 Approved Queue storyline to weave in naturally (if provided; treat as 1 subtle story/notice/policing thread — NEVER over-explain):
 {json.dumps(chosen_idea['text'] if chosen_idea else 'None — keep strictly mundane parish life')}
@@ -1033,6 +1037,7 @@ def handle_daily_news(
     beat = DAILY_NEWS_BEATS[pub_d.toordinal() % len(DAILY_NEWS_BEATS)]
 
     residents = census_picker.pick_residents(conn, "letter_writer", pub_d, count=3, seed_key=f"daily-news:{pub_date}")
+    live_weather = weather_sim.format_weather_for_prompt(weather_sim.load_weather_state(conn))
 
     if use_lore:
         angle_block = (
@@ -1051,6 +1056,9 @@ def handle_daily_news(
 Draft ONE fresh daily news article for the *Dregthorpe Chronicle* published on `{pub_date}` (edition `{ym}`).
 
 {angle_block}
+
+{live_weather}
+(Weave today's actual weather, canal/pitch state, frost closure, or hill mist naturally where relevant—never contradict it.)
 
 Real living census residents from `db/dregthorpe.db` you may quote or feature:
 {json.dumps(residents, indent=2)}

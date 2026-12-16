@@ -758,6 +758,12 @@
             <span class="stat-label">Town Council Charter</span>
           </div>
         </div>
+
+        <div id="parish-weather-bar" style="margin-top:1rem;padding:0.75rem 1rem;background:var(--parchment);border:1px solid var(--gritstone);border-left:3px solid var(--slate-dark);font-size:0.82rem;line-height:1.5;display:none;" aria-label="Live parish weather and ground conditions">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--oxblood);margin-bottom:0.25rem;" id="weather-bar-head">Parish Weather &amp; Ground Conditions</div>
+          <div id="weather-bar-summary" style="font-weight:600;color:var(--soot);"></div>
+          <div id="weather-bar-ground" style="color:var(--slate-mid);margin-top:0.2rem;"></div>
+        </div>
       </section>
 
       <h2 class="section-heading">Council Services &amp; Public Records</h2>
@@ -932,9 +938,35 @@
   </div>
 
   <script src="data/stats.js"></script>
+  <script src="data/weather.js"></script>
   <script src="data/minutes.js"></script>
   <script>
     (function () {
+      if (window.DREGTHORPE_WEATHER) {
+        var w = window.DREGTHORPE_WEATHER;
+        var wBar = document.getElementById('parish-weather-bar');
+        var wHead = document.getElementById('weather-bar-head');
+        var wSum = document.getElementById('weather-bar-summary');
+        var wGnd = document.getElementById('weather-bar-ground');
+        if (wBar && wSum && wGnd) {
+          if (wHead && w.date) {
+            wHead.textContent = 'Parish Weather & Ground Conditions (' + w.date + ')';
+          }
+          wSum.textContent = w.summary || '';
+          var bits = [
+            'Canal: ' + (w.canalLevel || 'Steady'),
+            'Albion Pitch: ' + (w.albionPitch || 'Damp'),
+            'B6680 Slack Hill: ' + (w.slackHillVisibility || 'Overcast'),
+            'Pool: ' + (w.poolTempC || 26.5) + '°C'
+          ];
+          if (w.minceMuseumFrostClosed) {
+            bits.push('Mince Museum: Frost Closure Advisory');
+          }
+          wGnd.textContent = bits.join(' · ');
+          wBar.style.display = 'block';
+        }
+      }
+
       if (window.DREGTHORPE_STATS) {
         var resEl = document.getElementById('stat-residents');
         var lblEl = document.getElementById('stat-residents-label');
