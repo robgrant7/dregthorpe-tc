@@ -38,6 +38,16 @@ CANONICAL_THREADS: list[dict[str, Any]] = [
         "notes": "Albert Crump refuses all work at No. 14 Slag Heap Lane. NEVER explain what he saw or heard.",
     },
     {
+        "slug": "unverified-parish-infrastructure",
+        "title": "Unverified Parish Infrastructure & 'Persons Unknown'",
+        "category": "uncanny",
+        "status": "active",
+        "last_touched_date": "2026-12-01",
+        "cooldown_days": 60,
+        "never_explain": 1,
+        "notes": "Unclaimed Slack Hill hatch (strimmed/oiled), self-paying Locker 6 (£18.50 cash since 1983), Bank End Lock loose brick, quarterly AA Book small ad, lychgate tone bleed. NEVER confirm Cold War/hum link or use spy vocabulary.",
+    },
+    {
         "slug": "leisure-centre-roof",
         "title": "Leisure Centre Roof — Feasibility Review Stage IV",
         "category": "civic",

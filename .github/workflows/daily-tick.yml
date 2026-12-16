@@ -62,6 +62,14 @@ jobs:
               out.write(f"needs_signoff={'true' if signoff else 'false'}\n")
           PY
 
+      - name: Draft & publish editorial content (Gemini API)
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          python scripts/draft_editorial.py --date "${{ steps.tick.outputs.tick_date }}"
+
       - name: Run canon & tone guardrail linter
         run: python scripts/lint_canon.py
 

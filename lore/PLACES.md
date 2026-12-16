@@ -19,7 +19,7 @@ Spatial geography also lives in `gis/dregthorpe.gpkg` / `gis/dregthorpe.qgz`. Th
 - **Station Approach** — Station Approach Greasy Spoon, betting shops, Hinchliffe Taxis rank, No. 47 bus stop to Barnsley (17:12 service routinely loses 7 minutes here).
 - **Slag Heap Lane** — North Ward; No. 14 is explicitly off-limits to A. J. Crump.
 - **Aldi Roundabout** — Site of the £9,500 stainless-steel textile heritage sculpture.
-- **Old Spoil Tip** — Off-road bikes; skylark habitat cited to refuse Cricket Club sightscreen sockets.
+- **Old Spoil Tip** — Off-road bikes; skylark habitat cited to refuse Cricket Club sightscreen sockets; unmarked battleship-grey steel hatch near the adjacent B6680 Slack Hill verge (disowned by all utilities, yet kept strimmed and oiled by persons unknown).
 
 ## Canonical GIS Road Network (`gis/dregthorpe.gpkg`)
 - **A6716** — Bridge Street, Ironworks Road, Station Street, Wold Lane

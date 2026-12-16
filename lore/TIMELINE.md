@@ -15,7 +15,8 @@ Key canonical dates so news, minutes, notices, and adverts stay consistent.
 - **1976** — Dregthorpe resident Michael Stringer (Sidings Drive) wins the Yorkshire regional heat of BBC's *It's a Knockout* with the Barnsley & District team.
 - **1979** — Wadsworth Ironmongery opens on Market Place.
 - **1981** — Original entrance signage installed at Dregthorpe Leisure Centre.
-- **1983** — Dregthorpe Cricket Club's motor roller purchased (still in service, clutch seized Nov 2026).
+- **1982** — Earliest unattributed parish maintenance record noting the unmarked steel hatch near the B6680 Slack Hill verge.
+- **1983** — Dregthorpe Cricket Club's motor roller purchased (still in service, clutch seized Nov 2026); first £18.50 annual cash receipt logged for *Locker 6, Town Hall Annexe Basement* (*Sundry Historic Receipts — Unverified*).
 - **1989** — Bank End Motors opens under the railway arches.
 - **1991** — Calder Way Skips & Metals founded.
 - **1994** — Cllr. Roy Thackray first elected (longest-serving councillor).

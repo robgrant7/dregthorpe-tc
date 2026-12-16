@@ -34,7 +34,12 @@ FORBIDDEN_WEATHER_RE = re.compile(
 UK_PHONE_RE = re.compile(r"\b(01\d{3}|02\d{2}|07\d{3})[\s\-]?(\d{6})\b")
 
 NEVER_EXPLAIN_RE = re.compile(
-    r"(14\s+slag\s+heap\s+lane|mexborough|02:15[^.\n]{0,80}hum).{0,120}\b(because|caused\s+by|revealed\s+to\s+be|turned\s+out\s+to\s+be|secretly)\b",
+    r"(14\s+slag\s+heap\s+lane|mexborough|02:15[^.\n]{0,80}hum|slack\s+hill\s+hatch|locker\s+6|bank\s+end\s+lock[^.\n]{0,60}brick).{0,120}\b(because|caused\s+by|revealed\s+to\s+be|turned\s+out\s+to\s+be|secretly)\b",
+    re.IGNORECASE,
+)
+
+FORBIDDEN_SPY_VOCAB_RE = re.compile(
+    r"\b(kgb|soviet|sleeper\s+cell|mind\s+control|brainwashing|russian\s+(?:agent|spy|spies))\b",
     re.IGNORECASE,
 )
 
@@ -78,9 +83,11 @@ def lint_content_files(errors: list[str], warnings: list[str]) -> None:
             if not is_ofcom_drama_number(prefix, sub):
                 errors.append(f"[phone] {rel}: non-Ofcom UK phone number '{m.group(0)}' (use 01632 960xxx or 07700 900xxx)")
 
-        # 3. Mystery tripwire (warning)
+        # 3. Mystery tripwire (warning) & forbidden overt spy vocabulary (error)
         for m in NEVER_EXPLAIN_RE.finditer(body):
             warnings.append(f"[mystery] {rel}: possible explanation near never-explain motif: '{m.group(0)[:90]}...'")
+        for m in FORBIDDEN_SPY_VOCAB_RE.finditer(body):
+            errors.append(f"[mystery] {rel}: overt spy/thriller term '{m.group(0)}' violates deadpan parish rule")
 
 
 def lint_database(db_path: pathlib.Path, errors: list[str], warnings: list[str]) -> None:
