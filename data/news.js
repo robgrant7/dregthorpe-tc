@@ -285,28 +285,16 @@ window.DREGTHORPE_NEWS = [
     ],
     "briefs": [
       {
-        "category": "police",
-        "title": "Neighbourhood Policing Drop-In",
-        "body": "Sgt. Craig Birkett and PCSO Hannah Osei will hold their monthly Cuppa with a Copper session outside Market Place Post Office on Saturday 12 December (10:00–11:30). Allotment holders are reminded to check shed padlocks during dark evenings.",
-        "source": "North Daleshire Constabulary — Dregthorpe Beat"
-      },
-      {
-        "category": "travel",
-        "title": "Calder Way Kerb Works & No. 47 Bus",
-        "body": "Temporary two-way traffic lights remain on Calder Way Trading Estate until Friday for Phase II kerb edging. The No. 47 bus to Barnsley is operating to its winter timetable; passengers are advised that the 17:12 service routinely loses seven minutes past the Station Approach betting shops.",
-        "source": "Local Highways & Bus Depot"
-      },
-      {
-        "category": "community",
-        "title": "St. Jude's Church Bells Update",
-        "body": "Recorded chimes from the lychgate loudhailer have been turned down from setting 8 to 6 following feedback from St. Jude's Lane while belfry structural repairs remain under diocesan review.",
-        "source": "Rev. A. Pemberton, St. Jude's Parish"
+        "category": "letters",
+        "title": "A Floodlight Is Not a Tree Light",
+        "body": "It takes a very special sort of civic management to turn on a Christmas tree by plugging in a yellow builder's floodlight that blinds everyone waiting for the No. 47 bus. If Michael Stringer could manage to win It's a Knockout fifty years ago without blacking out Barnsley, I fail to see why Market Place needs to look like an open-cast quarry just because a Wakefield contractor is on a waiting list. We have fourteen dark lamp-posts and a tree that resembles a wet chimney sweep, and quite frankly no amount of festive spirit is going to dry my socks in this sleet.",
+        "source": "H. Broadbent, Wold Way (16 Dec 2026)"
       },
       {
         "category": "letters",
-        "title": "Thank You to Pigeon Watchers",
-        "body": "May I thank the residents of Lower Gasworks and Bank End who kept an eye on the cooling-tower ridge for my blue chequer cock Norman. No sighting yet, though someone did try to return a damp woodpigeon on Tuesday.",
-        "source": "B. Sutcliffe, Lower Gasworks"
+        "title": "Keep Paper Agendas Available",
+        "body": "I was relieved to read that at least one printed copy of Full Council papers will remain at the Town Hall Annexe. Not every ratepayer wishes to navigate a twelve-digit web portal to learn when their verge will not be cut.",
+        "source": "E. Bramwell, Bank End"
       },
       {
         "category": "letters",
@@ -316,9 +304,27 @@ window.DREGTHORPE_NEWS = [
       },
       {
         "category": "letters",
-        "title": "Keep Paper Agendas Available",
-        "body": "I was relieved to read that at least one printed copy of Full Council papers will remain at the Town Hall Annexe. Not every ratepayer wishes to navigate a twelve-digit web portal to learn when their verge will not be cut.",
-        "source": "E. Bramwell, Bank End"
+        "title": "Thank You to Pigeon Watchers",
+        "body": "May I thank the residents of Lower Gasworks and Bank End who kept an eye on the cooling-tower ridge for my blue chequer cock Norman. No sighting yet, though someone did try to return a damp woodpigeon on Tuesday.",
+        "source": "B. Sutcliffe, Lower Gasworks"
+      },
+      {
+        "category": "community",
+        "title": "St. Jude's Church Bells Update",
+        "body": "Recorded chimes from the lychgate loudhailer have been turned down from setting 8 to 6 following feedback from St. Jude's Lane while belfry structural repairs remain under diocesan review.",
+        "source": "Rev. A. Pemberton, St. Jude's Parish"
+      },
+      {
+        "category": "travel",
+        "title": "Calder Way Kerb Works & No. 47 Bus",
+        "body": "Temporary two-way traffic lights remain on Calder Way Trading Estate until Friday for Phase II kerb edging. The No. 47 bus to Barnsley is operating to its winter timetable; passengers are advised that the 17:12 service routinely loses seven minutes past the Station Approach betting shops.",
+        "source": "Local Highways & Bus Depot"
+      },
+      {
+        "category": "police",
+        "title": "Neighbourhood Policing Drop-In",
+        "body": "Sgt. Craig Birkett and PCSO Hannah Osei will hold their monthly Cuppa with a Copper session outside Market Place Post Office on Saturday 12 December (10:00–11:30). Allotment holders are reminded to check shed padlocks during dark evenings.",
+        "source": "North Daleshire Constabulary — Dregthorpe Beat"
       }
     ]
   }
