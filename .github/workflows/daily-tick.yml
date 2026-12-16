@@ -82,48 +82,20 @@ jobs:
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Open Monthly Sign-Off PR (1st-of-month main run)
-        id: signoff_pr
-        if: ${{ inputs.dry_run != true && steps.changes.outputs.has_changes == 'true' && steps.tick.outputs.needs_signoff == 'true' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          MONTH="${{ steps.tick.outputs.tick_month }}"
-          BRANCH="monthly/${MONTH}"
-          git config user.name "Dregthorpe Town Clerk (Bot)"
-          git config user.email "clerk-bot@dregthorpe.invalid"
-          git checkout -B "$BRANCH"
-          git add -A
-          git commit -m "edition(${MONTH}): monthly main run & newsletter sign-off"
-          git push --force origin "$BRANCH"
-
-          BODY_FILE="sim/pending/${MONTH}-monthly-signoff.md"
-          if [ ! -f "$BODY_FILE" ]; then
-            echo "Monthly main run for ${MONTH}. Review and merge before dispatching newsletter." > /tmp/pr-body.md
-            BODY_FILE="/tmp/pr-body.md"
-          fi
-
-          if gh pr view "$BRANCH" >/dev/null 2>&1; then
-            gh pr edit "$BRANCH" --body-file "$BODY_FILE"
-            PR_URL=$(gh pr view "$BRANCH" --json url -q .url)
-          else
-            PR_URL=$(gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "Monthly Edition & Newsletter Sign-Off: ${MONTH}" \
-              --body-file "$BODY_FILE")
-          fi
-          echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
-
-      - name: Auto-commit regular daily tick to main
+      - name: Auto-commit daily tick & editorial updates to main
         id: auto_commit
-        if: ${{ inputs.dry_run != true && steps.changes.outputs.has_changes == 'true' && steps.tick.outputs.needs_signoff != 'true' }}
+        if: ${{ inputs.dry_run != true && steps.changes.outputs.has_changes == 'true' }}
         run: |
           DATE="${{ steps.tick.outputs.tick_date }}"
+          MONTH="${{ steps.tick.outputs.tick_month }}"
           git config user.name "Dregthorpe Town Clerk (Bot)"
           git config user.email "clerk-bot@dregthorpe.invalid"
           git add -A
-          git commit -m "chore(sim): daily parish tick ${DATE}"
+          if [ "${{ steps.tick.outputs.needs_signoff }}" = "true" ]; then
+            git commit -m "edition(${MONTH}): automated monthly edition & parish tick ${DATE}"
+          else
+            git commit -m "chore(sim): daily parish tick ${DATE}"
+          fi
           git push origin main
           SHA=$(git rev-parse HEAD)
           echo "commit_url=${{ github.server_url }}/${{ github.repository }}/commit/${SHA}" >> "$GITHUB_OUTPUT"
@@ -136,6 +108,5 @@ jobs:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           DIGEST_TO: robgrant7@gmail.com
-          PR_URL: ${{ steps.signoff_pr.outputs.pr_url }}
           COMMIT_URL: ${{ steps.auto_commit.outputs.commit_url }}
         run: python scripts/send_daily_digest.py --summary /tmp/tick-summary.json

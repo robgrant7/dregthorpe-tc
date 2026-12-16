@@ -866,10 +866,10 @@ STRICT RULES: Weather is NEVER good. Phone numbers ONLY 01632 960xxx or 07700 90
 
 
 def cleanup_fulfilled_briefs(conn: sqlite3.Connection) -> None:
-    """Remove non-monthly sim/pending/*-brief.md files once all their events are done."""
+    """Remove sim/pending/*.md briefs once all their events are marked done."""
     if not PENDING_DIR.exists():
         return
-    for p in PENDING_DIR.glob("*-brief.md"):
+    for p in PENDING_DIR.glob("*.md"):
         text = p.read_text(encoding="utf-8", errors="replace")
         ids = [int(m) for m in re.findall(r"--complete\s+(\d+)", text)]
         if not ids:
