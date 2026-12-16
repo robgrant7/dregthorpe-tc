@@ -337,7 +337,10 @@ def update_whats_on_js(new_reviews: list[dict[str, Any]]) -> None:
 
 def insert_news_bundle(conn: sqlite3.Connection, edition_month: str, bundle: dict[str, Any]) -> None:
     news_mod.ensure_tables(conn)
-    for a in bundle.get("articles") or []:
+    articles = bundle.get("articles") or []
+    if any(a.get("is_lead") for a in articles):
+        conn.execute("UPDATE news_articles SET is_lead = 0 WHERE edition_month = ?", (edition_month,))
+    for a in articles:
         author_id = news_mod.find_person_id(conn, a.get("author_name"))
         conn.execute(
             """
@@ -865,6 +868,102 @@ STRICT RULES: Weather is NEVER good. Phone numbers ONLY 01632 960xxx or 07700 90
     return data.get("advanced_thread_slugs") or []
 
 
+DAILY_NEWS_BEATS = [
+    "Highways, potholes, temporary traffic lights, or bus route No. 47 delays",
+    "Ordinary town-centre trade, shopfront shutters, or Market Place footfall",
+    "Allotments, prize vegetables, shed disputes, or canal towpath maintenance",
+    "Local clubs, darts/dominoes/bingo, library trolley, or Miners' Welfare tea urn",
+    "Local amateur sport (Dregthorpe Albion FC, Cricket Club, bowling green)",
+    "Dry resident complaint, lost property, or petty municipal bureaucracy",
+]
+
+
+def handle_daily_news(
+    conn: sqlite3.Connection,
+    ev: dict[str, Any],
+    as_of: datetime.date,
+    api_key: str,
+    model: str,
+    lore_ctx: str,
+) -> list[str]:
+    pub_date = ev["payload"].get("date", ev["scheduled_date"])
+    ym = ev["payload"].get("month", pub_date[:7])
+    pub_d = datetime.date.fromisoformat(pub_date)
+
+    # Avoid double-publishing if another event (e.g. council_news) already published today
+    already = conn.execute(
+        "SELECT 1 FROM news_articles WHERE published_date = ? LIMIT 1",
+        (pub_date,),
+    ).fetchone()
+    if already:
+        print(f"[draft_editorial] Article already exists for {pub_date}; skipping duplicate daily_news.")
+        return []
+
+    recent_rows = conn.execute(
+        "SELECT published_date, headline FROM news_articles ORDER BY published_date DESC, id DESC LIMIT 12"
+    ).fetchall()
+    recent_headlines = [f"{r['published_date']}: {r['headline']}" for r in recent_rows]
+
+    threads = eligible_threads(conn, pub_d, limit=2)
+    # Deterministic mix: ~40% lore-linked (when cooled-down threads exist), ~60% random mundane parish story
+    day_hash = sum(ord(c) for c in pub_date) % 5
+    use_lore = bool(threads) and day_hash in (1, 3)
+    beat = DAILY_NEWS_BEATS[pub_d.toordinal() % len(DAILY_NEWS_BEATS)]
+
+    residents = census_picker.pick_residents(conn, "letter_writer", pub_d, count=3, seed_key=f"daily-news:{pub_date}")
+
+    if use_lore:
+        angle_block = (
+            "STORY MODE: **LORE-LINKED** — Lightly touch ONE of these cooled-down canonical threads "
+            "(advance it by one tiny, deadpan inch without resolving or explaining it; strictly obey [NEVER EXPLAIN] rules):\n"
+            + json.dumps(threads, indent=2)
+        )
+    else:
+        angle_block = (
+            f"STORY MODE: **RANDOM MUNDANE PARISH STORY** — Invent a fresh, completely grounded everyday "
+            f"Dregthorpe local-paper story in this beat: **{beat}**. "
+            "Anchor it in 1–2 of the real census residents below and canonical streets from `lore/PLACES.md`."
+        )
+
+    prompt = f"""
+Draft ONE fresh daily news article for the *Dregthorpe Chronicle* published on `{pub_date}` (edition `{ym}`).
+
+{angle_block}
+
+Real living census residents from `db/dregthorpe.db` you may quote or feature:
+{json.dumps(residents, indent=2)}
+
+Recent headlines (DO NOT repeat these topics, headlines, or angles):
+{json.dumps(recent_headlines, indent=2)}
+
+Return ONLY valid JSON matching this exact schema:
+{{
+  "advanced_thread_slugs": ["slug-only-if-you-touched-a-cooled-down-thread"],
+  "articles": [
+    {{
+      "slug": "{pub_date}-short-unique-slug",
+      "section": "Local News | Parish Life | Highways & Works | Community | Sport",
+      "headline": "Dry, realistic Yorkshire local-paper headline",
+      "standfirst": "One understated sentence.",
+      "body": ["Paragraph 1 (2-3 sentences).", "Paragraph 2 (2-3 sentences).", "Paragraph 3 (2-3 sentences)."],
+      "byline": "Dregthorpe Chronicle Staff",
+      "published_date": "{pub_date}",
+      "is_lead": true
+    }}
+  ],
+  "briefs": []
+}}
+STRICT RULES:
+- Weather is NEVER sunny, bright, or pleasant (only dull, overcast, drizzle, rain, mist, damp, sleet, or windy).
+- Any phone number MUST be Ofcom drama range (`01632 960xxx` or `07700 900xxx`).
+- NEVER explain mysteries or use overt spy/thriller words (Soviet, KGB, sleeper cell, mind control, etc.).
+- Keep it dry, mundane, deadpan Northern English parish realism — never cartoonish.
+"""
+    data = call_gemini_validated(api_key, model, lore_ctx, prompt)
+    insert_news_bundle(conn, ym, data)
+    return data.get("advanced_thread_slugs") or []
+
+
 def cleanup_fulfilled_briefs(conn: sqlite3.Connection) -> None:
     """Remove sim/pending/*.md briefs once all their events are marked done."""
     if not PENDING_DIR.exists():
@@ -933,6 +1032,8 @@ def run_editorial(as_of: datetime.date, db_path: pathlib.Path, dry_run: bool, mo
                     touched = handle_minutes_publish(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype == "council_news":
                     touched = handle_council_news(conn, ev, as_of, api_key, model, lore_ctx)
+                elif etype == "daily_news":
+                    touched = handle_daily_news(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype in ("annual_scuttle_run", "annual_feast_st_jude"):
                     touched = handle_annual_fixture(conn, ev, as_of, api_key, model, lore_ctx)
                 elif etype == "monthly_signoff_prep":

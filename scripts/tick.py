@@ -270,10 +270,14 @@ def run_tick(
 
         # Ensure current month (and next month once past the 24th) is seeded
         ym = as_of.strftime("%Y-%m")
-        summary["seeded_events"].extend(sim_calendar.seed_month_events(conn, as_of.year, as_of.month))
+        summary["seeded_events"].extend(
+            sim_calendar.seed_month_events(conn, as_of.year, as_of.month, daily_news_from=as_of)
+        )
         if as_of.day >= 25:
             ny, nm = sim_calendar.next_month_ym(as_of.year, as_of.month)
-            summary["seeded_events"].extend(sim_calendar.seed_month_events(conn, ny, nm))
+            summary["seeded_events"].extend(
+                sim_calendar.seed_month_events(conn, ny, nm, daily_news_from=datetime.date(ny, nm, 1))
+            )
 
         # 1. Daily housekeeping: expire any noticeboard slips with expires_on < as_of
         expired_slips = nb_mod.expire_slips(conn, as_of.isoformat())

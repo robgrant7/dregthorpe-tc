@@ -261,6 +261,7 @@ def seed_month_events(
     year: int,
     month: int,
     as_of: datetime.date | None = None,
+    daily_news_from: datetime.date | None = None,
 ) -> list[str]:
     """
     Seed all canonical parish events for (year, month).
@@ -328,6 +329,11 @@ def seed_month_events(
 
     # 5. Weekly Thursday Noticeboard update (Small Ads rotation + Birthdays This Week + Births & Deaths sync)
     _, days_in_month = calendar.monthrange(year, month)
+    em = easter_monday(year)
+    st_jude_sat = last_weekday_of_month(year, 10, calendar.SATURDAY) if month == 10 else None
+    council_news_day = council_day + datetime.timedelta(days=3)
+    min_daily = daily_news_from or as_of or datetime.date(year, month, 1)
+
     for day_num in range(1, days_in_month + 1):
         d = datetime.date(year, month, day_num)
         if d.weekday() == calendar.THURSDAY:
@@ -338,9 +344,24 @@ def seed_month_events(
                 "auto",
                 {"month": ym, "new_small_ads": 1},
             )
+        # 6. Daily Dregthorpe Chronicle news story (random mundane parish life or lore-linked)
+        # Skip 1st of month (covered by monthly_signoff_prep), council_news day, and annual fixtures
+        if (
+            d >= min_daily
+            and day_num != 1
+            and d != council_news_day
+            and d != em
+            and d != st_jude_sat
+        ):
+            add(
+                f"{d.isoformat()}:daily_news",
+                d,
+                "daily_news",
+                "editorial",
+                {"month": ym, "date": d.isoformat()},
+            )
 
     # 7. Annual Parish Calendar fixtures
-    em = easter_monday(year)
     if em.month == month:
         add(
             f"{year}:annual_scuttle_run",
@@ -355,8 +376,7 @@ def seed_month_events(
             },
         )
 
-    if month == 10:
-        st_jude_sat = last_weekday_of_month(year, 10, calendar.SATURDAY)
+    if month == 10 and st_jude_sat is not None:
         add(
             f"{year}:annual_feast_st_jude",
             st_jude_sat,
