@@ -73,6 +73,21 @@ jobs:
       - name: Run canon & tone guardrail linter
         run: python scripts/lint_canon.py
 
+      - name: Post daily Chronicle update to X
+        if: ${{ inputs.dry_run != true }}
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://robgrant7.github.io/dregthorpe-tc' }}
+        run: |
+          python scripts/post_to_x.py --date "${{ steps.tick.outputs.tick_date }}" --new-refresh-out /tmp/x_refresh.txt
+          if [ -s /tmp/x_refresh.txt ] && [ -n "$GH_SECRETS_PAT" ]; then
+            GH_TOKEN="$GH_SECRETS_PAT" gh secret set X_REFRESH_TOKEN < /tmp/x_refresh.txt
+            rm -f /tmp/x_refresh.txt
+          fi
+
       - name: Check for repository changes
         id: changes
         run: |
