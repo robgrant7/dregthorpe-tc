@@ -334,15 +334,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261006-003892",
       "loggedDate": "2026-10-06",
-      "updatedDate": "2026-10-10",
+      "updatedDate": "2026-12-17",
       "ward": "Lower Gasworks",
       "location": "Slag Close (rear ginnel)",
       "category": "Fly-Tipping & Waste",
       "summary": "Black bin liners containing plasterboard offcuts stacked neatly against padlocked field gate.",
-      "status": "Awaiting Parts",
+      "status": "Referred to Wakefield Contractor",
       "priority": "Priority B",
       "assignedTo": "Environmental Enforcement",
-      "clerkNote": "12-digit reference slip issued; resident advised Post Office cannot check cloud status.",
+      "clerkNote": "Replacement unit still on supplier back-order; chased by Clerk.",
       "reportedBy": "D. Coates"
     },
     {
