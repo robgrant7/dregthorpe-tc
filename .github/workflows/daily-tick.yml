@@ -82,7 +82,7 @@ jobs:
           GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
           SITE_URL: ${{ vars.SITE_URL || 'https://dregthorpetowncouncil.org.uk' }}
         run: |
-          python scripts/post_to_x.py --date "${{ steps.tick.outputs.tick_date }}" --new-refresh-out /tmp/x_refresh.txt
+          python scripts/post_to_x.py --slot morning --date "${{ steps.tick.outputs.tick_date }}" --new-refresh-out /tmp/x_refresh.txt
           if [ -s /tmp/x_refresh.txt ] && [ -n "$GH_SECRETS_PAT" ]; then
             GH_TOKEN="$GH_SECRETS_PAT" gh secret set X_REFRESH_TOKEN < /tmp/x_refresh.txt
             rm -f /tmp/x_refresh.txt

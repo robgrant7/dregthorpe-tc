@@ -1,0 +1,79 @@
+name: Dregthorpe X Social Pulse
+
+on:
+  schedule:
+    # Midday (~12:27 UTC) and late afternoon (~17:13 UTC) local parish updates
+    - cron: "27 12 * * *"
+    - cron: "13 17 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Posting slot (midday or afternoon)"
+        type: choice
+        options:
+          - midday
+          - afternoon
+        default: midday
+      dry_run:
+        description: "Dry run only (preview without posting)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dregthorpe-daily-tick
+  cancel-in-progress: false
+
+jobs:
+  x-pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Determine slot
+        id: slot
+        run: |
+          if [ -n "${{ inputs.slot }}" ]; then
+            echo "name=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "13 17 * * *" ]; then
+            echo "name=afternoon" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=midday" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post varied local update to X
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://dregthorpetowncouncil.org.uk' }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          python scripts/post_to_x.py --slot "${{ steps.slot.outputs.name }}" --new-refresh-out /tmp/x_refresh.txt $EXTRA
+          if [ -s /tmp/x_refresh.txt ] && [ -n "$GH_SECRETS_PAT" ]; then
+            GH_TOKEN="$GH_SECRETS_PAT" gh secret set X_REFRESH_TOKEN < /tmp/x_refresh.txt
+            rm -f /tmp/x_refresh.txt
+          fi
+
+      - name: Commit updated x_posted_keys state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -n "$(git status --porcelain db/dregthorpe.db)" ]; then
+            git config user.name "Dregthorpe Town Clerk (Bot)"
+            git config user.email "clerk-bot@dregthorpe.invalid"
+            git add db/dregthorpe.db
+            git commit -m "chore(x): record ${{ steps.slot.outputs.name }} X post state"
+            git push origin main
+          fi
