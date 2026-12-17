@@ -1,0 +1,10 @@
+# Dregthorpe Town Council — Work List & Feature Ideas
+
+Running backlog of site, infrastructure, and simulation ideas. **Remove items from this list once implemented.**
+
+---
+
+- [ ] **Mailing list** — Public sign-up and automated dispatch for the monthly *Dregthorpe Chronicle* newsletter (e.g. EmailOctopus integration).
+- [ ] **Google Analytics** — Add analytics tracking across `dregthorpetowncouncil.org.uk` pages to monitor traffic and popular sections.
+- [ ] **Email address** — Set up a custom domain email address (e.g. `clerk@dregthorpetowncouncil.org.uk`) via Cloudflare Email Routing / Email Service.
+- [ ] **Town Clerk control panel** — Private status dashboard showing live simulation health: whether daily X posts succeeded, most recent *Chronicle* news post, latest weather/Report-It state, and daily tick history.
