@@ -43,6 +43,11 @@ FORBIDDEN_SPY_VOCAB_RE = re.compile(
     re.IGNORECASE,
 )
 
+FORBIDDEN_PRIVACY_RE = re.compile(
+    r"github\.io",
+    re.IGNORECASE,
+)
+
 
 def strip_js_comments(text: str) -> str:
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
@@ -67,6 +72,7 @@ def lint_content_files(errors: list[str], warnings: list[str]) -> None:
     editions_dir = ROOT / "editions"
     if editions_dir.exists():
         targets.extend(sorted(editions_dir.glob("*.txt")))
+        targets.extend(sorted(editions_dir.glob("*.html")))
 
     for path in targets:
         raw = path.read_text(encoding="utf-8", errors="replace")
@@ -88,6 +94,8 @@ def lint_content_files(errors: list[str], warnings: list[str]) -> None:
             warnings.append(f"[mystery] {rel}: possible explanation near never-explain motif: '{m.group(0)[:90]}...'")
         for m in FORBIDDEN_SPY_VOCAB_RE.finditer(body):
             errors.append(f"[mystery] {rel}: overt spy/thriller term '{m.group(0)}' violates deadpan parish rule")
+        for m in FORBIDDEN_PRIVACY_RE.finditer(body):
+            errors.append(f"[privacy] {rel}: forbidden GitHub Pages URL '{m.group(0)}' (use https://dregthorpetowncouncil.org.uk)")
 
 
 def lint_database(db_path: pathlib.Path, errors: list[str], warnings: list[str]) -> None:

@@ -12,6 +12,7 @@ Before drafting or editing news articles, council minutes, community notices, tr
 ## Keeping Lore Up to Date
 - Whenever a new recurring motif, character arc, unexplained incident, historical date, or notable place detail is added to the site, log a brief entry in `lore/THREADS.md`, `lore/PEOPLE.md`, `lore/TIMELINE.md`, or `lore/PLACES.md`.
 - Always use **Ofcom-reserved UK drama phone ranges** (`01632 960000`–`01632 960999` for landlines, `07700 900000`–`07700 900999` for mobiles). Never use real UK area codes or mobile prefixes.
+- **Strict Privacy & Anonymity Rule:** NEVER publish, post, or include the repository owner's GitHub URL (`*.github.io` / `github.com/...`) or actual real name anywhere in public site pages, newsletters, X/social posts, or in-universe copy without explicit user confirmation. Always use the canonical public domain **`https://dregthorpetowncouncil.org.uk`**.
 - Keep demographics roughly realistic for Yorkshire and culturally respectful; **never** make ethnicity an issue, plot factor, or comedy element.
 
 ## Monthly Main Update Process

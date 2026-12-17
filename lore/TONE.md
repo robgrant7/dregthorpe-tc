@@ -17,6 +17,7 @@
 - **Phone numbers MUST use Ofcom-reserved UK drama ranges** (never real area codes like `01226` or live mobile prefixes):
   - Landlines: `01632 960000` – `01632 960999` (Dregthorpe's fictional STD code: `01632`)
   - Mobiles: `07700 900000` – `07700 900999`
+- **Privacy & Domain Rule:** NEVER include the owner's GitHub URL (`github.io` / `github.com`) or real name in any public page, newsletter, or social post without explicit confirmation. Always use **`https://dregthorpetowncouncil.org.uk`**.
 - **Canon consistency:**
   - Always check `db/dregthorpe.db` (or `db/seed.py`) for existing residents, councillors, occupations, and businesses before inventing new names.
   - Check `lore/THREADS.md` and `lore/TIMELINE.md` so dates, vote counts, and ongoing disputes stay consistent.
