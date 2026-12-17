@@ -348,7 +348,7 @@ def build_newsletter(month: str | None, site_url: str) -> tuple[pathlib.Path, pa
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build EmailOctopus-ready monthly newsletter from dregthorpe.db")
     parser.add_argument("--month", default=None, help="Edition month (YYYY-MM), defaults to latest")
-    parser.add_argument("--site-url", default="https://robgrant7.github.io/dregthorpe-tc", help="Base URL for links")
+    parser.add_argument("--site-url", default="https://dregthorpetowncouncil.org.uk", help="Base URL for links")
     args = parser.parse_args()
     html_path, txt_path, subject = build_newsletter(args.month, args.site_url)
     print(f"Built EmailOctopus newsletter:")

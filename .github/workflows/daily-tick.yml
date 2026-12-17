@@ -80,7 +80,7 @@ jobs:
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://robgrant7.github.io/dregthorpe-tc' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://dregthorpetowncouncil.org.uk' }}
         run: |
           python scripts/post_to_x.py --date "${{ steps.tick.outputs.tick_date }}" --new-refresh-out /tmp/x_refresh.txt
           if [ -s /tmp/x_refresh.txt ] && [ -n "$GH_SECRETS_PAT" ]; then

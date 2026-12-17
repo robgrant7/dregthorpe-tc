@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "db" / "dregthorpe.db"
-DEFAULT_SITE_URL = "https://robgrant7.github.io/dregthorpe-tc"
+DEFAULT_SITE_URL = "https://dregthorpetowncouncil.org.uk"
 X_TOKEN_URL = "https://api.x.com/2/oauth2/token"
 X_TWEETS_URL = "https://api.x.com/2/tweets"
 
