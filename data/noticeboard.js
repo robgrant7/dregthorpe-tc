@@ -33,6 +33,15 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "While stocks last"
       },
       {
+        ref: "NB/26/070",
+        format: "typed",
+        kicker: "FOR SALE",
+        title: "Sixteen Concrete Paving Flags (2ft x 2ft, Weathered)",
+        body: "Lifted from rear yard on Crag Court after drain work. Heavy—bring a barrow and someone with a good back. £25 the lot or £2 each if you only want a few.",
+        postedBy: "E. Horner",
+        expires: "31 Dec 2026"
+      },
+      {
         ref: "NB/26/069",
         format: "typed",
         kicker: "FOR SALE",
@@ -137,40 +146,40 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Birthdays This Week",
     notices: [
       {
-        ref: "BD/26/501",
+        ref: "BD/26/511",
         format: "postcard",
-        kicker: "PARISH BIRTHDAY",
-        title: "Gavin Walker — 50 on 13 December",
-        body: "Of Linen Avenue, celebrating his 50th birthday on 13 December. A pint waiting behind the bar at The Pithead Arms.",
+        kicker: "87TH BIRTHDAY",
+        title: "Hazel Pickles — 87 on 17 December",
+        body: "Of Slack Court, celebrating her 87th birthday on 17 December. Quiet tea and Battenberg planned with family.",
         postedBy: "Family & Friends",
-        expires: "16 Dec 2026"
+        expires: "23 Dec 2026"
       },
       {
-        ref: "BD/26/502",
-        format: "postcard",
-        kicker: "88TH BIRTHDAY",
-        title: "Denise Hargreaves — 88 on 15 December",
-        body: "Of Quarry Street, celebrating her 88th birthday on 15 December. Cards welcome; no surprise parties by strict request.",
-        postedBy: "Family & Friends",
-        expires: "16 Dec 2026"
-      },
-      {
-        ref: "BD/26/503",
+        ref: "BD/26/512",
         format: "postcard",
         kicker: "85TH BIRTHDAY",
-        title: "Sandra Holroyd — 85 on 16 December",
-        body: "Of Rush Close, celebrating her 85th birthday on 16 December. Quiet tea and Battenberg planned with family.",
+        title: "Donald Horner — 85 on 20 December",
+        body: "Of Sough Road, celebrating his 85th birthday on 20 December. Still insists on walking down to Market Place for the paper.",
         postedBy: "Family & Friends",
-        expires: "16 Dec 2026"
+        expires: "23 Dec 2026"
       },
       {
-        ref: "BD/26/504",
+        ref: "BD/26/513",
         format: "postcard",
         kicker: "PARISH BIRTHDAY",
-        title: "Rukhsana Patel — 30 on 16 December",
-        body: "Of Blackthorn Road, celebrating her 30th birthday on 16 December. Best wishes from family and friends on Blackthorn Road.",
+        title: "Beryl Lister — 65 on 21 December",
+        body: "Of Blackthorn Crescent, celebrating her 65th birthday on 21 December. Many happy returns from everyone at Blackthorn Crescent.",
         postedBy: "Family & Friends",
-        expires: "16 Dec 2026"
+        expires: "23 Dec 2026"
+      },
+      {
+        ref: "BD/26/514",
+        format: "postcard",
+        kicker: "80TH BIRTHDAY",
+        title: "Eileen Kershaw — 80 on 23 December",
+        body: "Of Raker Way, celebrating her 80th birthday on 23 December. Warmest wishes from all the neighbours on Raker Way.",
+        postedBy: "Family & Friends",
+        expires: "23 Dec 2026"
       }
     ]
   },

@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "openCount": 20,
   "closedCount": 7,
   "totalCount": 27,
@@ -362,15 +362,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "260921-003846",
       "loggedDate": "2026-09-21",
-      "updatedDate": "2026-09-24",
+      "updatedDate": "2026-12-17",
       "ward": "Low Moor & Cut Side",
       "location": "Quarry Hill (top bend column)",
       "category": "Street Lighting & Festive Power",
       "summary": "Column lantern out completely since windy Tuesday night; footpath pitch black after 16:15.",
-      "status": "Triaged",
+      "status": "Referred to Wakefield Contractor",
       "priority": "Priority C",
       "assignedTo": "Wakefield Electrical Services Ltd.",
-      "clerkNote": "Queued behind higher-priority A-road works; reviewed at next parish walkaround.",
+      "clerkNote": "Passed to external regional contractor for routine scheduling.",
       "reportedBy": "D. Wood"
     },
     {

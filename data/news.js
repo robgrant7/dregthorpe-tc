@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-17-saddle-road-wheelie-bin-dispute",
+        "section": "local",
+        "headline": "Saddle Road Resident Lodges Formal Protest After Domestic Refuse Bin 'Voluntarily Repositioned' Four Doors Down",
+        "standfirst": "Retired shop assistant Ian Dickinson maintains his blue-lidded receptacle was moved without parish sanction during Tuesday's collection round.",
+        "body": [
+          "Householders along Saddle Road have been advised to check their property boundaries following a disputed kerbside realignment that left retired resident Ian Dickinson (77) short of his designated storage bay on Tuesday morning. Mr Dickinson, whose household maintains an unbroken fortnightly presentation record extending back to the 2011 borough restructuring, discovered his 240-litre blue-lidded wheeled bin resting squarely outside No. 53 following the 07:10 waste and recycling sweep.",
+          "According to an informal log maintained from his front parlour window, the vessel had been tipped precisely at 07:14 by operatives before being deposited four doors south of its assigned threshold near the low privet hedge. 'If everyone starts leaving their dry cardboard and mixed plastics wherever the mood takes them, we might as well hand the street over to New Mill,' remarked Mr Dickinson, who has since formally notified the parish cleansing desk via standard Report-It reference format.",
+          "Neighbouring resident Terry Pearson (74), of Withy Road, noted that sub-zero morning temperatures frequently caused rigid plastic axles to bind against icy kerb edges, occasionally forcing collection crews to land receptacles wherever footway clearance permitted. Parish officials confirmed that no formal boundary adjustments had been authorised for Saddle Road, adding that residents are requested to retrieve their vessels within twenty-four hours of emptying to prevent pavement congestion during the ongoing cold snap."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "17 December 2026",
+        "isoDate": "2026-12-17",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-16-albion-pitch-drainage-appeal",
         "section": "sport",
         "headline": "Albion Groundstaff Hopeful That Nine Tonnes of Grit Will Save Boxing Day Fixture After Canal-End Sump Fails",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-16",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "christmas-lights-switch-on-site-lamp-dec-2026",
