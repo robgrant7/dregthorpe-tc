@@ -236,15 +236,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261111-003984",
       "loggedDate": "2026-11-11",
-      "updatedDate": "2026-11-19",
+      "updatedDate": "2026-12-17",
       "ward": "St. Jude's (North Ward)",
       "location": "B6680 Slack Hill (yellow grit bin No. 4)",
       "category": "Street Furniture & Cleansing",
       "summary": "Cast-iron bench slat split lengthways; catches coat hems.",
-      "status": "Referred to Wakefield Contractor",
+      "status": "Under Review",
       "priority": "Priority B",
       "assignedTo": "Parish Lengthsman",
-      "clerkNote": "Temporary cold-lay tarmac patch applied in drizzle; monitoring for further sinkage.",
+      "clerkNote": "Contractor requested clarification of parish boundary responsibility.",
       "reportedBy": "D. Mosley"
     },
     {
