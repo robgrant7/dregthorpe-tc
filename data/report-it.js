@@ -348,15 +348,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "260929-003869",
       "loggedDate": "2026-09-29",
-      "updatedDate": "2026-10-04",
+      "updatedDate": "2026-12-17",
       "ward": "Low Moor & Cut Side",
       "location": "Wagonway Road (public footpath stile)",
       "category": "Street Furniture & Cleansing",
       "summary": "Cast-iron bench slat split lengthways; catches coat hems.",
-      "status": "Under Review",
+      "status": "Deferred",
       "priority": "Priority C",
       "assignedTo": "Parish Lengthsman",
-      "clerkNote": "Queued behind higher-priority A-road works; reviewed at next parish walkaround.",
+      "clerkNote": "Deferred to next quarterly highways & amenities allocation.",
       "reportedBy": "K. Kaye"
     },
     {
