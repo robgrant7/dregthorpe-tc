@@ -208,15 +208,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261116-004007",
       "loggedDate": "2026-11-16",
-      "updatedDate": "2026-11-25",
+      "updatedDate": "2026-12-17",
       "ward": "St. Jude's (North Ward)",
       "location": "Old Spoil Tip (lower track gate)",
       "category": "Fly-Tipping & Waste",
       "summary": "Three bald car tyres, a rusted microwave, and half a roll of damp underlay left beside hedge overnight.",
-      "status": "Triaged",
+      "status": "Referred to Wakefield Contractor",
       "priority": "Priority C",
       "assignedTo": "Environmental Enforcement",
-      "clerkNote": "Temporary cold-lay tarmac patch applied in drizzle; monitoring for further sinkage.",
+      "clerkNote": "Passed to external regional contractor for routine scheduling.",
       "reportedBy": "W. Redfern"
     },
     {
