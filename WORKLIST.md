@@ -4,7 +4,6 @@ Running backlog of site, infrastructure, and simulation ideas. **Remove items fr
 
 ---
 
-- [ ] **Mailing list** — Public sign-up and automated dispatch for the monthly *Dregthorpe Chronicle* newsletter (e.g. EmailOctopus integration).
 - [ ] **Google Analytics** — Add analytics tracking across `dregthorpetowncouncil.org.uk` pages to monitor traffic and popular sections.
 - [ ] **Town Clerk control panel** — Private status dashboard showing live simulation health: whether daily X posts succeeded, most recent *Chronicle* news post, latest weather/Report-It state, and daily tick history.
 - [ ] **Merch** — Dregthorpe Town Council / Mince Museum / Keith Brisps' Beef Crisps merchandise (print-on-demand shop or parish souvenir page).
