@@ -4,7 +4,6 @@ Running backlog of site, infrastructure, and simulation ideas. **Remove items fr
 
 ---
 
-- [ ] **Google Analytics** — Add analytics tracking across `dregthorpetowncouncil.org.uk` pages to monitor traffic and popular sections.
 - [ ] **Town Clerk control panel** — Private status dashboard showing live simulation health: whether daily X posts succeeded, most recent *Chronicle* news post, latest weather/Report-It state, and daily tick history.
 - [ ] **Merch** — Dregthorpe Town Council / Mince Museum / Keith Brisps' Beef Crisps merchandise (print-on-demand shop or parish souvenir page).
 - [ ] **Mystery game** — Reusable long-term seasonal mystery / Casebook engine (starting with Case 01: the Mire Avenue 1960s colliery promotional loft cache & 1968 No. 3 Shaft).

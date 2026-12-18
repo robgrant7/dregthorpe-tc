@@ -7,6 +7,20 @@
  */
 
 (function () {
+  // Google Analytics 4 (GA4) — site-wide measurement on dregthorpetowncouncil.org.uk
+  var GA_ID = 'G-T7R0MVWQYW';
+  if (GA_ID && !window.__dregthorpeGaLoaded) {
+    window.__dregthorpeGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(gaScript);
+  }
+
   // Update this single URL after deploying `lore-explorer/` with `npx wrangler deploy`
   var LORE_EXPLORER_URL = 'https://dregthorpe-lore-explorer.workers.dev';
 
