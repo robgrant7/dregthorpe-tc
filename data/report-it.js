@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-17",
-  "openCount": 20,
+  "updatedDate": "2026-12-18",
+  "openCount": 21,
   "closedCount": 7,
-  "totalCount": 27,
+  "totalCount": 28,
   "faults": [
+    {
+      "ref": "261218-004323",
+      "loggedDate": "2026-12-18",
+      "updatedDate": "2026-12-18",
+      "ward": "Lower Gasworks",
+      "location": "Gasworks Lane (outside Bingo & Social Club)",
+      "category": "Street Lighting & Festive Power",
+      "summary": "Inspection door at base of lamp-post held shut only with faded blue insulation tape.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "Wakefield Electrical Services Ltd.",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "N. Sugden"
+    },
     {
       "ref": "261216-004306",
       "loggedDate": "2026-12-16",

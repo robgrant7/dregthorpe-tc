@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-18-leisure-centre-bucket-count",
+        "section": "local",
+        "headline": "Leisure Centre Adds Third Galvanised Pail as Feasibility Survey Awaits New Year Panel",
+        "standfirst": "Duty management at Colliery Road confirm that the shallow-end catchment fleet has expanded following a modest expansion of the ceiling moisture patch.",
+        "body": [
+          "Under a dull, overcast Yorkshire sky registering 4°C, visitors to the Dregthorpe Leisure Centre on Colliery Road were greeted on Thursday morning by the familiar metallic ping of regular droplet impact against galvanized iron. Duty Manager Stuart Peacock confirmed that a third bucket, sourced from Wadsworth Ironmongery under standard municipal petty cash limits, has been positioned beneath the primary roof junction in the main swimming pool hall to supplement the existing twin-pail arrangement.",
+          "The temporary measure remains in place as the authority awaits the commencement of Stage IV feasibility deliberations, following Full Council's narrow 7–4–1 vote last month to delay immediate capital intervention pending a fresh structural review. While water temperatures in the 26.4°C pool remain stable, regular swimmers have noted that the damp patch above the shallow-end starting blocks has advanced by approximately two and a half inches since November's committee hearings.",
+          "Retired postal worker Leonard Naylor (82), of Pike Avenue, who completed his customary Thursday morning fifty lengths before 08:30, observed from the viewing gallery that the new receptacle was 'well-positioned and taking the strain without undue splashing.' Council officers reiterated that the building's underlying timber-truss geometry requires thorough specialist profiling before any long-term repairs can be formally entered into the 2027 maintenance estimates."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "18 December 2026",
+        "isoDate": "2026-12-18",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-17-saddle-road-wheelie-bin-dispute",
         "section": "local",
         "headline": "Saddle Road Resident Lodges Formal Protest After Domestic Refuse Bin 'Voluntarily Repositioned' Four Doors Down",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-17",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-16-albion-pitch-drainage-appeal",

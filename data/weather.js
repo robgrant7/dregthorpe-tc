@@ -4,24 +4,24 @@
  */
 
 window.DREGTHORPE_WEATHER = {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "conditionLabel": "Dull & overcast",
-  "summary": "Dull & overcast, 1°C (feels -2°C, overnight -2°C), wind 18 mph WSW, 0.0 mm rain.",
-  "tempCurrentC": 1.4,
-  "tempHighC": 3.5,
-  "tempLowC": -1.7,
-  "feelsLikeC": -1.5,
-  "windMph": 18,
+  "summary": "Dull & overcast, 4°C (feels 1°C, overnight 1°C), wind 13 mph WSW, 0.1 mm rain.",
+  "tempCurrentC": 3.5,
+  "tempHighC": 5.4,
+  "tempLowC": 0.6,
+  "feelsLikeC": 1.4,
+  "windMph": 13,
   "windDir": "WSW",
   "pressureHpa": 1008,
-  "rainfallMm": 0.0,
-  "rain7dMm": 29.7,
+  "rainfallMm": 0.1,
+  "rain7dMm": 26.7,
   "rainStreakDays": 0,
-  "frostStreakDays": 2,
-  "canalLevel": "Elevated (+7cm at Bank End Lock)",
-  "albionPitch": "Frozen solid — match inspection required",
+  "frostStreakDays": 0,
+  "canalLevel": "Steady (normal winter mark)",
+  "albionPitch": "Heavy & soft — puddles by visitors' car park",
   "slackHillVisibility": "Dull & flat (low cloud over ridge)",
-  "minceMuseumFrostClosed": true,
+  "minceMuseumFrostClosed": false,
   "poolTempC": 26.4,
-  "advisory": "Day 2 of overnight frost; Mince Museum closed in heavy frost. Cold-weather shutter sticking reported at Old Foundry Yard."
+  "advisory": "Cold-weather shutter sticking reported at Old Foundry Yard."
 };
