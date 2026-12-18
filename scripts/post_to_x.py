@@ -3,27 +3,23 @@ Dregthorpe Town Council — Automated X (Twitter) Poster (X API v2, OAuth 2.0).
 
 Zero external Python dependencies (pure stdlib urllib + base64) and zero extra
 Gemini credits. Posts 2–3 varied, staggered updates per day across three slots:
-  - `morning`   (~06:17 UTC, in daily-tick.yml): Today's lead *Chronicle* story.
-  - `midday`    (~12:27 UTC, in x-social-pulse.yml): Rotates varied live local
-                items (Report-It fault, Letter to the Editor, Noticeboard slip,
-                or Live Weather & Ground Conditions).
-  - `afternoon` (~17:13 UTC, in x-social-pulse.yml, ~60% of days for a natural
-                2–3 posts/day cadence): Rotates civic/facility notices, What's On
-                review snippets, Local Traders mentions, or Policing updates.
+  - `morning`   (~06:17 UTC, in daily-tick.yml): ALWAYS today's main *Chronicle*
+                headline linking to `news.html` (no weather tweets).
+  - `midday`    (~12:27 UTC, in x-social-pulse.yml): Rotates between a follow-up
+                reply to today's main headline, another recent *Chronicle* story,
+                a Letter to the Editor, a Report-It fault, or a Noticeboard slip.
+  - `afternoon` (~17:13 UTC, in x-social-pulse.yml, ~60% of days for 2–3/day):
+                Rotates between another *Chronicle* story, Neighbourhood Policing
+                beat logs, What's On review snippets, Local Traders, or notices.
 
-All posts are strictly deduplicated via `sim_state` (`x_posted_keys`) so the
-same story, fault, letter, or slip is never posted twice.
+All posts are strictly deduplicated via `sim_state` (`x_posted_keys`).
+Weather tweets are disabled by design.
 
 Required GitHub Secrets:
   X_CLIENT_ID
   X_CLIENT_SECRET
   X_REFRESH_TOKEN
   GH_SECRETS_PAT (for automatic OAuth 2.0 refresh-token rotation)
-
-Usage:
-  python scripts/post_to_x.py --date 2026-12-17 --slot morning --dry-run
-  python scripts/post_to_x.py --date 2026-12-17 --slot midday --dry-run
-  python scripts/post_to_x.py --date 2026-12-17 --slot afternoon --dry-run
 """
 
 from __future__ import annotations
@@ -97,8 +93,11 @@ def refresh_oauth2_token(client_id: str, client_secret: str, refresh_token: str)
     return access_token, data.get("refresh_token")
 
 
-def post_tweet_oauth2(text: str, access_token: str) -> dict[str, Any]:
-    body = json.dumps({"text": text}, ensure_ascii=False).encode("utf-8")
+def post_tweet_oauth2(text: str, access_token: str, reply_to_id: str | None = None) -> dict[str, Any]:
+    payload: dict[str, Any] = {"text": text}
+    if reply_to_id:
+        payload["reply"] = {"in_reply_to_tweet_id": str(reply_to_id)}
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         X_TWEETS_URL,
         data=body,
@@ -117,25 +116,24 @@ def post_tweet_oauth2(text: str, access_token: str) -> dict[str, Any]:
         raise RuntimeError(f"X API HTTP {exc.code}: {err_body[:400]}") from exc
 
 
-def load_posted_keys(conn: sqlite3.Connection) -> list[str]:
-    row = conn.execute("SELECT value FROM sim_state WHERE key = 'x_posted_keys'").fetchone()
+def load_state_json(conn: sqlite3.Connection, key: str, default: Any) -> Any:
+    row = conn.execute("SELECT value FROM sim_state WHERE key = ?", (key,)).fetchone()
     if not row:
-        return []
+        return default
     try:
-        return list(json.loads(row[0]))
+        return json.loads(row[0])
     except Exception:
-        return []
+        return default
 
 
-def save_posted_keys(conn: sqlite3.Connection, keys: list[str]) -> None:
-    trimmed = keys[-400:]
+def save_state_json(conn: sqlite3.Connection, key: str, value: Any) -> None:
     conn.execute(
         """
         INSERT INTO sim_state (key, value, updated_at)
-        VALUES ('x_posted_keys', ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+        VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
         ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
         """,
-        (json.dumps(trimmed),),
+        (key, json.dumps(value, ensure_ascii=False)),
     )
 
 
@@ -204,11 +202,11 @@ def _day_seed(as_of_iso: str, salt: str) -> int:
     return int(hashlib.sha256(f"{as_of_iso}:{salt}".encode("utf-8")).hexdigest()[:12], 16)
 
 
-# ---------------------------------------------------------------------------
-# Candidate Builders by Slot
-# ---------------------------------------------------------------------------
+# Candidate return type: (post_key, text, reply_to_tweet_id_or_None)
+Candidate = tuple[str, str, str | None]
 
-def _cand_morning_news(conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+
+def _cand_morning_news(conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     row = conn.execute(
         """
         SELECT slug, headline, standfirst
@@ -222,11 +220,63 @@ def _cand_morning_news(conn: sqlite3.Connection, as_of_iso: str, base: str, post
     if row:
         key = f"news:{row['slug']}"
         if key not in posted:
-            return key, format_news_post(row["headline"], row["standfirst"], f"{base}/news.html")
+            return key, format_news_post(row["headline"], row["standfirst"], f"{base}/news.html"), None
     return None
 
 
-def _cand_report_it(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_headline_followup(conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
+    """Follow-up detail from today's main Chronicle story, threaded onto the morning tweet if available."""
+    row = conn.execute(
+        """
+        SELECT slug, headline, body_json
+        FROM news_articles
+        WHERE published_date = ?
+        ORDER BY is_lead DESC, id ASC
+        LIMIT 1
+        """,
+        (as_of_iso,),
+    ).fetchone()
+    if not row:
+        return None
+    key = f"followup:{row['slug']}"
+    if key in posted:
+        return None
+    try:
+        paras = json.loads(row["body_json"] or "[]")
+    except Exception:
+        paras = []
+    if len(paras) < 2:
+        return None
+    detail = paras[1].strip()
+    last_morning = load_state_json(conn, "x_last_morning_tweet", {})
+    reply_id = None
+    if isinstance(last_morning, dict) and last_morning.get("date") == as_of_iso and last_morning.get("tweet_id"):
+        reply_id = str(last_morning["tweet_id"])
+    prefix = "More on today's Chronicle story: " if reply_id else f"Follow-up ({_truncate_words(row['headline'], 60)}): "
+    return key, _format_with_url(f"{prefix}{detail}", f"{base}/news.html"), reply_id
+
+
+def _cand_other_story(conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
+    """Link to another recent Chronicle article that hasn't been posted yet."""
+    rows = conn.execute(
+        """
+        SELECT slug, headline, standfirst, published_date
+        FROM news_articles
+        WHERE published_date <= ?
+        ORDER BY published_date DESC, is_lead DESC, id DESC
+        LIMIT 12
+        """,
+        (as_of_iso,),
+    ).fetchall()
+    for r in rows:
+        key = f"news:{r['slug']}"
+        if key in posted:
+            continue
+        return key, format_news_post(r["headline"], r["standfirst"], f"{base}/news.html"), None
+    return None
+
+
+def _cand_report_it(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='report_it_faults'").fetchone():
         return None
     rows = conn.execute(
@@ -245,11 +295,11 @@ def _cand_report_it(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted
             f"Report-It Fault Update [{r['ref']}]: {r['location']} ({r['category']}). "
             f"{r['summary']} Status: {r['status']}."
         )
-        return key, _format_with_url(body, f"{base}/report-it.html")
+        return key, _format_with_url(body, f"{base}/report-it.html"), None
     return None
 
 
-def _cand_letter(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_letter(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='news_briefs'").fetchone():
         return None
     rows = conn.execute(
@@ -267,16 +317,16 @@ def _cand_letter(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: s
             continue
         src = f" — {r['source']}" if r["source"] else ""
         body = f"Letters to the Chronicle — \"{r['title']}\": {r['body']}{src}"
-        return key, _format_with_url(body, f"{base}/news.html")
+        return key, _format_with_url(body, f"{base}/news.html"), None
     return None
 
 
-def _cand_noticeboard(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_noticeboard(conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='noticeboard_slips'").fetchone():
         return None
     rows = conn.execute(
         """
-        SELECT ref, section_id, title, body, posted_by
+        SELECT ref, section_id, title, body
         FROM noticeboard_slips
         WHERE status = 'active'
         ORDER BY posted_date DESC, id DESC
@@ -295,31 +345,11 @@ def _cand_noticeboard(conn: sqlite3.Connection, _as_of_iso: str, base: str, post
             continue
         prefix = sec_labels.get(r["section_id"], "Parish Noticeboard")
         body = f"{prefix}: {r['title']} — {r['body']}"
-        return key, _format_with_url(body, f"{base}/noticeboard.html")
+        return key, _format_with_url(body, f"{base}/noticeboard.html"), None
     return None
 
 
-def _cand_weather(conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
-    key = f"weather:{as_of_iso}"
-    if key in posted:
-        return None
-    wrow = conn.execute("SELECT value FROM sim_state WHERE key = 'weather_state'").fetchone()
-    if not wrow:
-        return None
-    try:
-        w = json.loads(wrow[0])
-    except Exception:
-        return None
-    frost = " Mince Museum subject to frost closure." if w.get("minceMuseumFrostClosed") else ""
-    body = (
-        f"Dregthorpe Weather & Ground Conditions: {w.get('summary', '')} "
-        f"Canal: {w.get('canalLevel', 'Steady')}. Albion Pitch: {w.get('albionPitch', 'Damp')}. "
-        f"Leisure Centre Pool: {w.get('poolTempC', 26.5)}°C.{frost}"
-    )
-    return key, _format_with_url(body, f"{base}/index.html")
-
-
-def _cand_whats_on_review(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_whats_on_review(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     places = _parse_js_var(WHATS_ON_JS, "DREGTHORPE_PLACES") or []
     all_revs: list[tuple[str, dict[str, Any]]] = []
     for p in places:
@@ -338,11 +368,11 @@ def _cand_whats_on_review(_conn: sqlite3.Connection, as_of_iso: str, base: str, 
             f"Visitor Review — {pname} ({rev.get('rating', 2)}/5): "
             f"\"{rev.get('title', '')}\" — {rev.get('body', '')} ({rev.get('reviewer', 'Visitor')}, {rev.get('location', '')})"
         )
-        return key, _format_with_url(body, f"{base}/whats-on.html")
+        return key, _format_with_url(body, f"{base}/whats-on.html"), None
     return None
 
 
-def _cand_trader(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_trader(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     data = _parse_js_var(TRADERS_JS, "DREGTHORPE_TRADERS") or {}
     biz = data.get("businesses") or []
     if not biz:
@@ -357,11 +387,11 @@ def _cand_trader(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: s
         note = b.get("note") or (b.get("bullets") or [""])[0]
         phone = f" Tel: {b['phone']}." if b.get("phone") else ""
         body = f"Local Traders Directory: {b.get('name', '')} — {b.get('subhead', '')}. {note}{phone}"
-        return key, _format_with_url(body, f"{base}/directory.html")
+        return key, _format_with_url(body, f"{base}/directory.html"), None
     return None
 
 
-def _cand_policing(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted: set[str]) -> tuple[str, str] | None:
+def _cand_policing(_conn: sqlite3.Connection, _as_of_iso: str, base: str, posted: set[str]) -> Candidate | None:
     data = _parse_js_var(POLICING_JS, "DREGTHORPE_POLICING") or {}
     incidents = data.get("incidents") or []
     for inc in incidents:
@@ -372,13 +402,13 @@ def _cand_policing(_conn: sqlite3.Connection, as_of_iso: str, base: str, posted:
             f"Neighbourhood Policing Log [{inc['ref']}] ({inc.get('area', 'Dregthorpe')}): "
             f"{inc.get('summary', '')}"
         )
-        return key, _format_with_url(body, f"{base}/policing.html")
+        return key, _format_with_url(body, f"{base}/policing.html"), None
     dropin = data.get("nextDropIn") or {}
     if dropin.get("when"):
         key = f"cuppa:{dropin['when']}"
         if key not in posted:
             body = f"{dropin.get('title', 'Cuppa with a Copper')}: {dropin['when']} — {dropin.get('where', '')}. {dropin.get('note', '')}"
-            return key, _format_with_url(body, f"{base}/policing.html")
+            return key, _format_with_url(body, f"{base}/policing.html"), None
     return None
 
 
@@ -388,20 +418,17 @@ def build_post_for_slot(
     slot: str,
     site_url: str,
     posted: set[str],
-) -> tuple[str, str] | None:
+) -> Candidate | None:
     conn.row_factory = sqlite3.Row
     base = site_url.rstrip("/")
 
     if slot == "morning":
-        # Primary: today's lead Chronicle story; fallback: live weather
-        return (
-            _cand_morning_news(conn, as_of_iso, base, posted)
-            or _cand_weather(conn, as_of_iso, base, posted)
-        )
+        # ALWAYS today's main Chronicle headline (never weather)
+        return _cand_morning_news(conn, as_of_iso, base, posted)
 
     if slot == "midday":
-        # Rotate daily across live local parish updates (Report-It, Letters, Noticeboard, Weather)
-        pool = [_cand_report_it, _cand_noticeboard, _cand_letter, _cand_weather]
+        # Follow-up on today's main headline, another story, Letter, Report-It, or Noticeboard
+        pool = [_cand_headline_followup, _cand_other_story, _cand_letter, _cand_report_it, _cand_noticeboard]
         offset = _day_seed(as_of_iso, "midday") % len(pool)
         for i in range(len(pool)):
             cand = pool[(offset + i) % len(pool)](conn, as_of_iso, base, posted)
@@ -410,10 +437,10 @@ def build_post_for_slot(
         return None
 
     if slot == "afternoon":
-        # Post on ~60% of days so total cadence naturally lands at 2–3 posts/day
+        # Post on ~60% of days for a natural 2–3 posts/day cadence
         if (_day_seed(as_of_iso, "afternoon-gate") % 5) in (0, 3):
             return None
-        pool = [_cand_policing, _cand_whats_on_review, _cand_trader, _cand_noticeboard, _cand_report_it]
+        pool = [_cand_other_story, _cand_policing, _cand_whats_on_review, _cand_trader, _cand_noticeboard, _cand_report_it]
         offset = _day_seed(as_of_iso, "afternoon") % len(pool)
         for i in range(len(pool)):
             cand = pool[(offset + i) % len(pool)](conn, as_of_iso, base, posted)
@@ -439,17 +466,18 @@ def main() -> None:
 
     conn = sqlite3.connect(args.db)
     try:
-        posted_list = load_posted_keys(conn)
+        posted_list = list(load_state_json(conn, "x_posted_keys", []))
         posted_set = set(posted_list)
         candidate = build_post_for_slot(conn, as_of_iso, args.slot, args.site_url, posted_set)
         if not candidate:
             print(f"[post_to_x] Slot '{args.slot}' ({as_of_iso}): nothing scheduled/new to post.")
             return
 
-        post_key, text = candidate
+        post_key, text, reply_to_id = candidate
         if args.dry_run:
             wlen = weighted_x_length(text)
-            print(f"[post_to_x] DRY RUN [{args.slot}] ({post_key}, weighted_len={wlen}/{MAX_POST_LEN}):\n---\n{text}\n---")
+            rep_txt = f", reply_to={reply_to_id}" if reply_to_id else ""
+            print(f"[post_to_x] DRY RUN [{args.slot}] ({post_key}{rep_txt}, weighted_len={wlen}/{MAX_POST_LEN}):\n---\n{text}\n---")
             return
 
         client_id = os.environ.get("X_CLIENT_ID", "").strip()
@@ -470,10 +498,12 @@ def main() -> None:
             )
             return
 
-        resp = post_tweet_oauth2(text, access_token)
+        resp = post_tweet_oauth2(text, access_token, reply_to_id=reply_to_id)
         tweet_id = (resp.get("data") or {}).get("id", "unknown")
         posted_list.append(post_key)
-        save_posted_keys(conn, posted_list)
+        save_state_json(conn, "x_posted_keys", posted_list[-400:])
+        if args.slot == "morning" and tweet_id != "unknown":
+            save_state_json(conn, "x_last_morning_tweet", {"date": as_of_iso, "tweet_id": tweet_id, "key": post_key})
         conn.commit()
         print(f"[post_to_x] Posted [{args.slot}] '{post_key}' to X (tweet_id={tweet_id}).")
     except Exception as exc:
