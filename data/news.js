@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-19-stock-street-shutter-dispute",
+        "section": "local",
+        "headline": "Stock Street Retailer Advised to File Formal Motion After 'Persistent' Roller Shutter Jam Baffles Morning Shoppers",
+        "standfirst": "A dull 4°C Thursday morning on Stock Street brought renewed calls for manual lubrication guidelines after a recurring side-guide misalignment left footfall waiting for the keyholder.",
+        "body": [
+          "A routine Thursday opening along Stock Street experienced minor delays yesterday morning when security guard and local resident Karen Lee (46) noted that the second-bay galvanised shutter of a neighbouring ground-floor commercial unit had 'jumped the rebate' during Wednesday evening's drop. With the parish weather sitting at a damp and overcast 4°C and a brisk 18 mph WSW wind funneling down from the gritstone ridge, early shoppers found themselves sheltering against the brickwork as efforts to free the mechanism with a rubber mallet proved inconclusive.",
+          "Local property holders pointed out that low winter temperatures frequently cause older spring-loaded steel tracks to contract if left ungreased past mid-November, an issue compounded by wind-blown grit from the B6680 Slack Hill slopes. Robert Walton (53), a primary school teacher residing on Slack Hill who walked down past the terrace at 08:15, observed that several adjacent properties had begun adopting a two-person lift protocol rather than relying on the central brass toggle.",
+          "Town Hall Annexe officials confirmed that while private roller shutter maintenance falls outside the parish remit, informal enquiries regarding curb-side obstruction during manual unjamming operations can be logged via Report-It under standard non-urgent trade guidance. No structural damage was reported, and trading resumed by mid-morning once the guide-channel had cleared of damp leaf litter."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "19 December 2026",
+        "isoDate": "2026-12-19",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-18-leisure-centre-bucket-count",
         "section": "local",
         "headline": "Leisure Centre Adds Third Galvanised Pail as Feasibility Survey Awaits New Year Panel",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-18",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-17-saddle-road-wheelie-bin-dispute",
