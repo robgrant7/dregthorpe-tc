@@ -55,6 +55,26 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (*Local News* lead story)
 - **Status:** Active
 
+### Robert Firth (Bus Driver, 24 Rivelin Drive, Dregthorpe, DG2 6JY)
+- **Thread:** Age 49 (`id=2611` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Albion Groundstaff Hopeful That Nine Tonnes of Grit Will Save Boxing Day Fixture After Canal-End Sump Fails".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Ian Dickinson (Retired Shop Assistant, 45 Saddle Road, Dregthorpe, DG2 2EW)
+- **Thread:** Age 77 (`id=2086` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Saddle Road Resident Lodges Formal Protest After Domestic Refuse Bin 'Voluntarily Repositioned' Four Doors Down".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Leonard Naylor (Retired Postal Worker, 30 Pike Avenue, Dregthorpe, DG1 3GZ)
+- **Thread:** Age 82 (`id=1759` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Leisure Centre Adds Third Galvanised Pail as Feasibility Survey Awaits New Year Panel".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Karen Lee (Security Guard, 8 Stock Street, Dregthorpe, DG1 5PE)
+- **Thread:** Age 46 (`id=1188` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Stock Street Retailer Advised to File Formal Motion After 'Persistent' Roller Shutter Jam Baffles Morning Shoppers".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

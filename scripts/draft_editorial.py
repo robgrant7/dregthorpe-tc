@@ -71,6 +71,7 @@ WHATS_ON_JS = ROOT / "data" / "whats-on.js"
 TRADERS_JS = ROOT / "data" / "traders.js"
 IDEAS_MD = ROOT / "lore" / "IDEAS.md"
 TIMELINE_MD = ROOT / "lore" / "TIMELINE.md"
+PEOPLE_MD = ROOT / "lore" / "PEOPLE.md"
 PENDING_DIR = ROOT / "sim" / "pending"
 
 DEFAULT_MODEL = "gemini-2.5-flash"
@@ -370,6 +371,84 @@ def append_timeline_entry(date_label: str, entry: str) -> bool:
     sep = "" if existing.endswith("\n") else "\n"
     TIMELINE_MD.write_text(existing + sep + bullet + "\n", encoding="utf-8")
     return True
+
+
+def promote_featured_residents(
+    conn: sqlite3.Connection,
+    candidates: list[dict[str, Any]],
+    generated_payload: dict[str, Any],
+    date_iso: str,
+    context_label: str,
+    max_promote: int = 1,
+) -> list[str]:
+    """
+    Resident Memory ("Rising Locals"):
+    Detects which offered census residents were actually featured in generated
+    prose, bumps their `notoriety_score` in `db/dregthorpe.db` (capped at 80 so
+    ordinary locals never collide with >=81 councillors), and logs a concise
+    entry in `lore/PEOPLE.md` so future Gemini runs remember them.
+    """
+    if not candidates or not generated_payload:
+        return []
+    blob = json.dumps(generated_payload, ensure_ascii=False).lower()
+
+    # Extract a short summary hook from the generated article or letter
+    hook = ""
+    arts = generated_payload.get("articles") or (generated_payload.get("news") or {}).get("articles") or []
+    brs = generated_payload.get("briefs") or []
+    if arts:
+        hook = arts[0].get("headline", "")
+    elif brs:
+        hook = brs[0].get("title", "")
+
+    promoted: list[str] = []
+    people_text = PEOPLE_MD.read_text(encoding="utf-8") if PEOPLE_MD.exists() else ""
+
+    for p in candidates:
+        if len(promoted) >= max_promote:
+            break
+        full_name = (p.get("full_name") or "").strip()
+        if not full_name:
+            continue
+        parts = full_name.split()
+        initial_name = f"{parts[0][0]}. {parts[-1]}" if len(parts) >= 2 else full_name
+        if full_name.lower() not in blob and initial_name.lower() not in blob:
+            continue
+
+        pid = p.get("id")
+        if pid is not None:
+            conn.execute(
+                """
+                UPDATE people
+                SET notoriety_score = MIN(80, COALESCE(notoriety_score, 0) + 12)
+                WHERE id = ? AND civic_role IS NULL
+                """,
+                (pid,),
+            )
+
+        if PEOPLE_MD.exists() and f"### {full_name}" not in people_text:
+            occ = p.get("occupation") or "Resident"
+            addr = p.get("address") or "Dregthorpe"
+            age = p.get("age")
+            age_txt = f"Age {age} " if age else ""
+            id_txt = f"(`id={pid}` in `db/dregthorpe.db`). " if pid is not None else ""
+            entry = (
+                f"\n### {full_name} ({occ}, {addr})\n"
+                f"- **Thread:** {age_txt}{id_txt}Featured in *{context_label}*: \"{hook}\".\n"
+                f"- **First mentioned:** {date_iso[:7]} ({context_label})\n"
+                f"- **Status:** Active\n"
+            )
+            marker = "<!--"
+            if marker in people_text:
+                people_text = people_text.replace(marker, entry.lstrip("\n") + "\n" + marker, 1)
+            else:
+                sep = "" if people_text.endswith("\n") else "\n"
+                people_text = people_text + sep + entry
+            PEOPLE_MD.write_text(people_text, encoding="utf-8")
+
+        promoted.append(full_name)
+
+    return promoted
 
 
 # ---------------------------------------------------------------------------
@@ -791,6 +870,7 @@ Rules: Weather is NEVER good. Use only 01632 960xxx / 07700 900xxx phones if any
 """
     data = call_gemini_validated(api_key, model, lore_ctx, prompt)
     insert_news_bundle(conn, ym, data)
+    promote_featured_residents(conn, residents + sport_picks, data, as_of.isoformat(), "Dregthorpe Chronicle")
     return data.get("advanced_thread_slugs") or []
 
 
@@ -833,6 +913,7 @@ Rules: Dreary/wet/windy weather only. Never invent non-Ofcom phone numbers.
 """
     data = call_gemini_validated(api_key, model, lore_ctx, prompt)
     insert_news_bundle(conn, ym, data)
+    promote_featured_residents(conn, picks, data, as_of.isoformat(), ev["payload"].get("event_name", "Annual Fixture"))
     if data.get("timeline_entry"):
         append_timeline_entry(f"{MONTH_NAMES[as_of.month]} {as_of.year}", data["timeline_entry"])
     return []
@@ -966,6 +1047,7 @@ STRICT RULES: Weather is NEVER good. Phone numbers ONLY 01632 960xxx or 07700 90
 
     if data.get("news"):
         insert_news_bundle(conn, ym, data["news"])
+        promote_featured_residents(conn, residents, data, as_of.isoformat(), f"{month_label} Chronicle")
     if data.get("noticeboard_slips"):
         insert_noticeboard_slips(conn, as_of, data["noticeboard_slips"])
     if data.get("policing"):
@@ -1095,6 +1177,7 @@ STRICT RULES:
 """
     data = call_gemini_validated(api_key, model, lore_ctx, prompt)
     insert_news_bundle(conn, ym, data)
+    promote_featured_residents(conn, residents, data, pub_date, "Dregthorpe Chronicle")
     return data.get("advanced_thread_slugs") or []
 
 
@@ -1179,6 +1262,7 @@ STRICT RULES:
         if f"({date_tag})" not in src:
             br["source"] = f"{src} ({date_tag})"
     insert_news_bundle(conn, ym, data)
+    promote_featured_residents(conn, residents, data, pub_date, "Letters to the Editor")
     return []
 
 
