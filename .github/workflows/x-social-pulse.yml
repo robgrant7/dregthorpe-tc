@@ -2,17 +2,15 @@ name: Dregthorpe X Social Pulse
 
 on:
   schedule:
-    # Midday (~12:27 UTC) and late afternoon (~17:13 UTC) local parish updates
+    # Single midday slot (~12:27 UTC) gated to ~50% of days -> 1-2 total X posts/day
     - cron: "27 12 * * *"
-    - cron: "13 17 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "Posting slot (midday or afternoon)"
+        description: "Posting slot (midday)"
         type: choice
         options:
           - midday
-          - afternoon
         default: midday
       dry_run:
         description: "Dry run only (preview without posting)"

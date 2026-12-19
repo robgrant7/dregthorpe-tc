@@ -427,8 +427,20 @@ def build_post_for_slot(
         return _cand_morning_news(conn, as_of_iso, base, posted)
 
     if slot == "midday":
-        # Follow-up on today's main headline, another story, Letter, Report-It, or Noticeboard
-        pool = [_cand_headline_followup, _cand_other_story, _cand_letter, _cand_report_it, _cand_noticeboard]
+        # Post on ~50% of days so total cadence stays strictly 1–2 posts/day (morning + occasional midday)
+        if (_day_seed(as_of_iso, "midday-gate") % 2) == 0:
+            return None
+        # Follow-up on today's main headline, another story, Letter, Report-It, Noticeboard, Policing, Review, or Trader
+        pool = [
+            _cand_headline_followup,
+            _cand_other_story,
+            _cand_letter,
+            _cand_report_it,
+            _cand_noticeboard,
+            _cand_policing,
+            _cand_whats_on_review,
+            _cand_trader,
+        ]
         offset = _day_seed(as_of_iso, "midday") % len(pool)
         for i in range(len(pool)):
             cand = pool[(offset + i) % len(pool)](conn, as_of_iso, base, posted)
