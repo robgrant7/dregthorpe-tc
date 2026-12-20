@@ -89,15 +89,6 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Clubs, Societies & Local Events",
     notices: [
       {
-        ref: "NB/26/062",
-        format: "flyer",
-        kicker: "FESTIVE CONCERT",
-        title: "Dregthorpe Colliery Brass Band — Carols by Floodlight",
-        body: "Saturday 19 December, 18:30 on the tarmac where the bandstand used to be. Conducted by Mr. B. Wroe. Mince pies kindly donated by Cut Side Pie & Crust; hot flasks advised. Collection tin in aid of the Bandstand Rebuilding Motion (Year 19).",
-        postedBy: "B. Wroe, Conductor",
-        expires: "19 Dec 2026"
-      },
-      {
         ref: "NB/26/063",
         format: "flyer",
         kicker: "WINTER AGM",

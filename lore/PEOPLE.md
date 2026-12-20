@@ -75,6 +75,16 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Eileen Bramall (Retired HGV Driver, 29 Foxglove Lane, Dregthorpe, DG1 9TA)
+- **Thread:** Age 72 (`id=2953` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Foxglove Lane Allotment Holder Told to Trim Three Inches From Shed Eaves After Neighbour Cites 1989 Rulebook".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Rajinder Patel (Retired Factory Worker, 12 Coke Way, Dregthorpe, DG1 6XZ)
+- **Thread:** Age 76 (`id=320` in `db/dregthorpe.db`). Featured in *Letters to the Editor*: "Shed Eaves and Winter Light".
+- **First mentioned:** 2026-12 (Letters to the Editor)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

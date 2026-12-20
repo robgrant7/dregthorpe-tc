@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-20-foxglove-lane-allotment-shed-height-dispute",
+        "section": "local",
+        "headline": "Foxglove Lane Allotment Holder Told to Trim Three Inches From Shed Eaves After Neighbour Cites 1989 Rulebook",
+        "standfirst": "A retired HGV driver has been given until the new year to lower her tool shed roof following a formal complaint over winter light obstruction.",
+        "body": [
+          "Allotment holders along Foxglove Lane have been advised to review their timber framework following a protracted boundary dispute between plotholders. Eileen Bramall (72), a retired HGV driver of No. 29, received a laminated Parish Council memorandum on Friday morning instructing her to reduce the pitch of her corrugated felt roof by precisely three and a half inches to comply with the 1989 St. Jude's Allotment Rules.",
+          "The intervention follows a series of written representations from neighbouring plotholder Paul Hoyle (56), factory machine operator of Lark Way, who maintained that the extended southern overhang cast an unacceptable afternoon shadow across his winter brassicas during the low December sun. Under overcast skies and persistent 18 mph WSW winds, both parties met briefly by the communal water trough on Saturday to measure the disputed gable with a steel tape, though no formal compromise was reached.",
+          "Council officials confirmed that while the shed had stood unremarked since its construction under the previous tenancy, the adoption of digital parish records has brought legacy structures under renewed administrative scrutiny. Mrs Bramall has indicated she intends to use a hand saw before the first spring ploughing, noting tersely that she had previously driven heavier vehicles through narrower gaps without complaint."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "20 December 2026",
+        "isoDate": "2026-12-20",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-19-stock-street-shutter-dispute",
         "section": "local",
         "headline": "Stock Street Retailer Advised to File Formal Motion After 'Persistent' Roller Shutter Jam Baffles Morning Shoppers",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-19",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-18-leisure-centre-bucket-count",
@@ -335,6 +352,12 @@ window.DREGTHORPE_NEWS = [
       }
     ],
     "briefs": [
+      {
+        "category": "letters",
+        "title": "Shed Eaves and Winter Light",
+        "body": "Regarding the front-page report on Foxglove Lane allotments, if folk have nothing better to do during a raw December than measure tool shed eaves down to the inch with a surveyors tape, perhaps they should be given a proper garden fork and told to get on with the digging. Three inches of shadow across a cabbage patch in four-degree overcast drizzle is hardly the loss of York Minster. Some residents in this parish clearly need their schedules looked at.",
+        "source": "R. Patel, Coke Way (20 Dec 2026)"
+      },
       {
         "category": "letters",
         "title": "A Floodlight Is Not a Tree Light",
