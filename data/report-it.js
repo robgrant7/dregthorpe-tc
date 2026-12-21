@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-18",
-  "openCount": 21,
+  "updatedDate": "2026-12-21",
+  "openCount": 22,
   "closedCount": 7,
-  "totalCount": 28,
+  "totalCount": 29,
   "faults": [
+    {
+      "ref": "261221-004343",
+      "loggedDate": "2026-12-21",
+      "updatedDate": "2026-12-21",
+      "ward": "Low Moor & Cut Side",
+      "location": "A6903 Mire Road (southbound dip)",
+      "category": "Drainage & Flooding",
+      "summary": "Roadside gully completely silted with wet sycamore leaves and coal grit; kerb flooded to depth of four inches.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "North Daleshire Drainage Team",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "A. Whiteley"
+    },
     {
       "ref": "261218-004323",
       "loggedDate": "2026-12-18",

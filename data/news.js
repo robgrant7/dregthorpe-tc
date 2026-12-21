@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-21-miners-welfare-tea-urn-regulator",
+        "section": "community",
+        "headline": "Miners' Welfare Committee Baffled as Thursday Tea Urn Refuses to Cycle Below Simmer",
+        "standfirst": "Regulars at the Gasworks Lane welfare hall have been advised to bring their own thermos following an intermittent thermostat fault on the three-gallon Jackson boiler.",
+        "body": [
+          "A routine Thursday morning meeting at the Lower Gasworks Miners' Welfare hit an unexpected snag last week when the committee's heavy-duty stainless steel tea urn refused to drop below a rolling simmer, turning successive rounds of PG Tips into an aggressive tannin extraction. Retired coal miner Gillian Walton, 72, of Shale Road, noted that the kettle's gauge had remained jammed firmly in the red 'Continuous' arc since the Tuesday bingo session, despite plasterer Brian Pickles, 59, spending forty minutes tapping the brass reset housing with the butt of a trowel.",
+          "With ambient temperatures hovering at a dull, overcast 4°C across the parish, the resulting steam has forced attendees at the dominoes table to prop open the rear fire door facing the canal slipway, creating a bracing draught that local organisers say is testing even the thickest woollen cardigans. Committee treasurer Terry Armitage attempted to adjust the bi-metallic strip using an insulated jeweler's screwdriver borrowed from the bingo caller's kit, but reported that the screw thread appeared to have been cross-threaded during the 1994 roof refit.",
+          "A formal request to allocate twenty-five pounds from the minor repairs kitty for a replacement thermostat has been tabled for the January panel, though Cllr. Roy Thackray has already submitted a written caveat questioning whether a reconditioned immersion element from an older Burco unit might be sourced more economically through the council stores. In the meantime, members have been reminded that while the hot water remains fully operational for scalds and basin rinses, tea-making duties will be managed manually via two kettle boils on the gas ring behind the bar."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "21 December 2026",
+        "isoDate": "2026-12-21",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-20-foxglove-lane-allotment-shed-height-dispute",
         "section": "local",
         "headline": "Foxglove Lane Allotment Holder Told to Trim Three Inches From Shed Eaves After Neighbour Cites 1989 Rulebook",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-20",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-19-stock-street-shutter-dispute",

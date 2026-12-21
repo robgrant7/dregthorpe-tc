@@ -85,6 +85,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Letters to the Editor)
 - **Status:** Active
 
+### Gillian Walton (Retired Coal Miner, 86 Shale Road, Dregthorpe, DG2 1NU)
+- **Thread:** Age 72 (`id=2776` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Miners' Welfare Committee Baffled as Thursday Tea Urn Refuses to Cycle Below Simmer".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.
