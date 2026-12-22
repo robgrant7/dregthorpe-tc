@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-21",
+  "updatedDate": "2026-12-22",
   "openCount": 22,
   "closedCount": 7,
   "totalCount": 29,
@@ -404,15 +404,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "260914-003823",
       "loggedDate": "2026-09-14",
-      "updatedDate": "2026-09-18",
+      "updatedDate": "2026-12-22",
       "ward": "Pithead & Central",
       "location": "Colliery Road (lower entrance near Albion pitch)",
       "category": "Drainage & Flooding",
       "summary": "Surface water running steadily off banking onto pavement and freezing on shaded flags overnight.",
-      "status": "Referred to Wakefield Contractor",
+      "status": "Under Review",
       "priority": "Priority C",
       "assignedTo": "North Daleshire Drainage Team",
-      "clerkNote": "12-digit reference slip issued; resident advised Post Office cannot check cloud status.",
+      "clerkNote": "Contractor requested clarification of parish boundary responsibility.",
       "reportedBy": "M. Pendlebury"
     }
   ]

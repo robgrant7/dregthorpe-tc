@@ -90,6 +90,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Richard Collier (Retired Railway Worker, 69 Flint Street, Dregthorpe, DG1 6RD)
+- **Thread:** Age 69 (`id=774` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "St. Jude's Bowling Green Committee Divided Over Replacement Frequency of Rotting Heavy-Duty Winter Tarp".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

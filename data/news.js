@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-22-veteran-bowlers-spar-over-green-winter-tarp",
+        "section": "sport",
+        "headline": "St. Jude's Bowling Green Committee Divided Over Replacement Frequency of Rotting Heavy-Duty Winter Tarp",
+        "standfirst": "Retired railway worker Richard Collier insists the weighted canvas needs shifting before frost sets in, but club elders warn of unnecessary wear on the damp under-turf.",
+        "body": [
+          "A disagreement has emerged among members of the St. Jude's Bowling Green maintenance sub-committee following Monday morning's inspection under dull and overcast 5°C skies. Retired railway worker Richard Collier (69), of Flint Street, notified grounds volunteers that the north-western corner of the green was retaining an unusual pool of surface moisture beneath the current hessian-backed polyvinyl cover, which has been in intermittent service since the late 1990s.",
+          "Mr Collier suggested that rolling back the sheeting for two hours during the afternoon lull might prevent anaerobic turf rot ahead of any sudden freeze, pointing to the persistent 19 mph WSW wind as natural air-drying assistance. However, fellow veteran bowler Dennis Tinker (83), of Moor Grove, cautioned against unnecessary movement while the ground remained in its standard winter dormant state, noting that previous committee experiments in 2011 had led to premature curling at the boundary pegs.",
+          "Taxi driver Lucy Stead (44), whose Station Road rank overlooks the allotments adjacent to the green, reported seeing both men examining the damp turf by torchlight while checking drainage run-off towards the lower ditch. The committee has agreed to defer any decision on the tarp's positioning until Thursday's scheduled tea-room meeting, provided the weather does not deteriorate beyond standard low-cloud drizzle."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "22 December 2026",
+        "isoDate": "2026-12-22",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-21-miners-welfare-tea-urn-regulator",
         "section": "community",
         "headline": "Miners' Welfare Committee Baffled as Thursday Tea Urn Refuses to Cycle Below Simmer",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-21",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-20-foxglove-lane-allotment-shed-height-dispute",
