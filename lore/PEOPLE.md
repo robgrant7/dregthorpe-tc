@@ -95,6 +95,16 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Neil Tattersall (Retired Railway Worker, 41 Threshing Way, Dregthorpe, DG2 5ST)
+- **Thread:** Age 73 (`id=1625` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Threshing Way Resident Logs Formal Objection After Galvanised Latch Fails to Clear Post-Sleet Swelling".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Barbara Mellor (Retired Postal Worker, 27 Beck Road, Dregthorpe, DG2 4WS)
+- **Thread:** Age 76 (`id=2182` in `db/dregthorpe.db`). Featured in *Letters to the Editor*: "On the Foxglove Lane Shed Eaves".
+- **First mentioned:** 2026-12 (Letters to the Editor)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

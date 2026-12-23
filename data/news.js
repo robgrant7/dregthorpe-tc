@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-23-threshing-way-gate-dispute",
+        "section": "local",
+        "headline": "Threshing Way Resident Logs Formal Objection After Galvanised Latch Fails to Clear Post-Sleet Swelling",
+        "standfirst": "A retired railway worker has requested parish intervention following three consecutive mornings of unlatched garden timber in persistent Pennine drizzle.",
+        "body": [
+          "Residents along Threshing Way awoke to another morning of steady rain and low ridge mist on Tuesday, accompanied by what local retired railway worker Neil Tattersall (73) has formally termed an 'unreasonable structural discrepancy' in his boundary hardware. Following Monday night's 5.8 mm downpour and accompanying 18 mph WSW gusting, Mr. Tattersall's 4-inch morticed side gate reportedly refused to engage with its galvanised keeper plate, swinging three inches wide into the communal path.",
+          "Mr. Tattersall, who has resided at No. 41 since 1988, spent forty minutes in 5°C damp attempting to plane the lower heel of the larch frame with a hand-held rasp before logging an informal inquiry at the Town Hall Annexe. 'It is not a question of moisture ingress alone,' Mr. Tattersall noted from his front porch while observing the persistent puddle accumulation across the flags. 'When a gate has swung true through thirty-eight winters of Pennine weather without requiring a wedge, one expects the rebated stop to hold its alignment regardless of whether the sub-soil is waterlogged or simply sullen.'",
+          "Neighbouring householders confirmed that similar timber swell has affected latch alignments near the lower cul-de-sac, though council duty officers reminded ratepayers that boundary furniture maintenance remains strictly private responsibility unless encroaching upon adopted highway verges. Meanwhile, Mr. Tattersall has secured the gate using a length of grey baler twine until drier conditions prevail, though local meteorological outlooks indicate no significant dry spell before the New Year."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "23 December 2026",
+        "isoDate": "2026-12-23",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-22-veteran-bowlers-spar-over-green-winter-tarp",
         "section": "sport",
         "headline": "St. Jude's Bowling Green Committee Divided Over Replacement Frequency of Rotting Heavy-Duty Winter Tarp",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-22",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-21-miners-welfare-tea-urn-regulator",
@@ -386,6 +403,12 @@ window.DREGTHORPE_NEWS = [
       }
     ],
     "briefs": [
+      {
+        "category": "letters",
+        "title": "On the Foxglove Lane Shed Eaves",
+        "body": "If certain retired drivers on Foxglove Lane have so much spare time in the damp drizzle that three inches of roofing timber can constitute a public menace, perhaps they might walk down to Mire Road and inspect the four inches of standing water currently freezing across the footpath. We managed perfectly well with winter shadow in 1989 without needing parish committees to measure our gable ends with a folding rule.",
+        "source": "B. Mellor, 27 Beck Road (23 Dec 2026)"
+      },
       {
         "category": "letters",
         "title": "Shed Eaves and Winter Light",

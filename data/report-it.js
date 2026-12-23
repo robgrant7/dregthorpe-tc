@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-22",
-  "openCount": 22,
+  "updatedDate": "2026-12-23",
+  "openCount": 23,
   "closedCount": 7,
-  "totalCount": 29,
+  "totalCount": 30,
   "faults": [
+    {
+      "ref": "261223-004357",
+      "loggedDate": "2026-12-23",
+      "updatedDate": "2026-12-23",
+      "ward": "Low Moor & Cut Side",
+      "location": "A6903 Mire Road (southbound dip)",
+      "category": "Drainage & Flooding",
+      "summary": "Surface water running steadily off banking onto pavement and freezing on shaded flags overnight.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "North Daleshire Drainage Team",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "B. Lister"
+    },
     {
       "ref": "261221-004343",
       "loggedDate": "2026-12-21",
