@@ -105,6 +105,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Letters to the Editor)
 - **Status:** Active
 
+### Richard Newsome (Teaching Assistant, 6 Stanchion Way, Dregthorpe, DG1 5GQ)
+- **Thread:** Age 38 (`id=2847` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Mire Road Motorists Navigating 33mph Gusts Face Persistent Standing Water at Southern Dip Following Silted Gully Reports".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

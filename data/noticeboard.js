@@ -33,6 +33,15 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "While stocks last"
       },
       {
+        ref: "NB/26/071",
+        format: "postcard",
+        kicker: "FOR SALE",
+        title: "Assorted Glass Jam Jars & Kilner Clips (Approx. 40)",
+        body: "Washed and boxed, mostly 1lb size. Free to a good home or £3 donation to St. Jude's Belfry Repair Fund. Leave a note through the door on Barrow Road.",
+        postedBy: "L. Jowett",
+        expires: "7 Jan 2027"
+      },
+      {
         ref: "NB/26/070",
         format: "typed",
         kicker: "FOR SALE",
@@ -137,40 +146,40 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Birthdays This Week",
     notices: [
       {
-        ref: "BD/26/511",
-        format: "postcard",
-        kicker: "87TH BIRTHDAY",
-        title: "Hazel Pickles — 87 on 17 December",
-        body: "Of Slack Court, celebrating her 87th birthday on 17 December. Quiet tea and Battenberg planned with family.",
-        postedBy: "Family & Friends",
-        expires: "23 Dec 2026"
-      },
-      {
-        ref: "BD/26/512",
-        format: "postcard",
-        kicker: "85TH BIRTHDAY",
-        title: "Donald Horner — 85 on 20 December",
-        body: "Of Sough Road, celebrating his 85th birthday on 20 December. Still insists on walking down to Market Place for the paper.",
-        postedBy: "Family & Friends",
-        expires: "23 Dec 2026"
-      },
-      {
-        ref: "BD/26/513",
-        format: "postcard",
-        kicker: "PARISH BIRTHDAY",
-        title: "Beryl Lister — 65 on 21 December",
-        body: "Of Blackthorn Crescent, celebrating her 65th birthday on 21 December. Many happy returns from everyone at Blackthorn Crescent.",
-        postedBy: "Family & Friends",
-        expires: "23 Dec 2026"
-      },
-      {
-        ref: "BD/26/514",
+        ref: "BD/26/521",
         format: "postcard",
         kicker: "80TH BIRTHDAY",
-        title: "Eileen Kershaw — 80 on 23 December",
-        body: "Of Raker Way, celebrating her 80th birthday on 23 December. Warmest wishes from all the neighbours on Raker Way.",
+        title: "Beryl Lomax — 80 on 24 December",
+        body: "Of Hemlock Grove, celebrating her 80th birthday on 24 December. Warmest wishes from all the neighbours on Hemlock Grove.",
         postedBy: "Family & Friends",
-        expires: "23 Dec 2026"
+        expires: "30 Dec 2026"
+      },
+      {
+        ref: "BD/26/522",
+        format: "postcard",
+        kicker: "80TH BIRTHDAY",
+        title: "Derek Knowles — 80 on 26 December",
+        body: "Of Hopper Drive, celebrating his 80th birthday on 26 December. Still insists on walking down to Market Place for the paper.",
+        postedBy: "Family & Friends",
+        expires: "30 Dec 2026"
+      },
+      {
+        ref: "BD/26/523",
+        format: "postcard",
+        kicker: "80TH BIRTHDAY",
+        title: "Graham Chadwick — 80 on 28 December",
+        body: "Of Sough Crescent, celebrating his 80th birthday on 28 December. Cards welcome; no surprise parties by strict request.",
+        postedBy: "Family & Friends",
+        expires: "30 Dec 2026"
+      },
+      {
+        ref: "BD/26/524",
+        format: "postcard",
+        kicker: "89TH BIRTHDAY",
+        title: "Rita Noble — 89 on 28 December",
+        body: "Of Stock Street, celebrating her 89th birthday on 28 December. Refreshments at the Miners' Welfare on Saturday afternoon.",
+        postedBy: "Family & Friends",
+        expires: "30 Dec 2026"
       }
     ]
   },

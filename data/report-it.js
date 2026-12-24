@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-23",
+  "updatedDate": "2026-12-24",
   "openCount": 23,
   "closedCount": 7,
   "totalCount": 30,
@@ -54,15 +54,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261216-004306",
       "loggedDate": "2026-12-16",
-      "updatedDate": "2026-12-16",
+      "updatedDate": "2026-12-24",
       "ward": "Bank End & Canal Side",
       "location": "Calder Way Trading Estate (verge past Plot 3)",
       "category": "Fly-Tipping & Waste",
       "summary": "Black bin liners containing plasterboard offcuts stacked neatly against padlocked field gate.",
-      "status": "Submitted",
+      "status": "Triaged",
       "priority": "Priority C",
       "assignedTo": "Environmental Enforcement",
-      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "clerkNote": "Logged on North Daleshire cloud portal; assigned 12-digit reference slip.",
       "reportedBy": "H. Kenyon"
     },
     {

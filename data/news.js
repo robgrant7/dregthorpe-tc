@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-24-mire-road-drainage-dip",
+        "section": "local",
+        "headline": "Mire Road Motorists Navigating 33mph Gusts Face Persistent Standing Water at Southern Dip Following Silted Gully Reports",
+        "standfirst": "Local residents note surface runoff freezing over shaded flags near the A6903 junction as council engineers schedule a post-Christmas gully clearance.",
+        "body": [
+          "Drivers negotiating the southern dip of A6903 Mire Road on Tuesday morning were met with a four-inch standing puddle spanning the northbound nearside lane, fed by steady runoff from the high banking amid 33 mph WSW gusts and driving parish rain. The hazard, logged under Report-It reference [261223-004357], follows a previous complaint regarding blocked silt and wet sycamore leaves that left local drainage overwhelmed across the weekend.",
+          "Teaching assistant Richard Newsome (38), of 6 Stanchion Way, noted that passing commercial vehicles heading toward the Calder Way Trading Estate were routinely sending grey spray across the footpath, coating boundary walls and wetting pedestrians waiting near the embankment. 'It is not so much the depth as the consistency,' Mr Newsome observed from his gateway. 'When the wind gets round from the ridge and the temperature hovers around three degrees, what starts as a puddle by eight o'clock is an unyielding crust of slate-grey slush by noon.'",
+          "County highways representatives confirmed that an inspection team had been dispatched to assess the blocked gully, though no temporary traffic lights are currently planned pending a full clearance of the lower grating. Meanwhile, residents along the adjacent stretch have been advised to exercise caution and allow additional braking distance as low cloud and intermittent winter squalls persist across the parish."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "24 December 2026",
+        "isoDate": "2026-12-24",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-23-threshing-way-gate-dispute",
         "section": "local",
         "headline": "Threshing Way Resident Logs Formal Objection After Galvanised Latch Fails to Clear Post-Sleet Swelling",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-23",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-22-veteran-bowlers-spar-over-green-winter-tarp",
