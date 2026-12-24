@@ -489,6 +489,93 @@
       white-space: nowrap;
     }
 
+    /* Club Shop Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .shop-card {
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      border-top: 4px solid var(--albion-black);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .shop-card-img {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d5cfc1;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .shop-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shop-card-img--contain img {
+      object-fit: contain;
+      padding: 0.75rem;
+    }
+
+    .shop-card-body {
+      padding: 0.85rem 1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .shop-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .shop-card-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--soot);
+    }
+
+    .shop-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background-color: var(--albion-black);
+      color: var(--albion-gold-bright);
+      padding: 0.12rem 0.45rem;
+      white-space: nowrap;
+    }
+
+    .shop-details {
+      margin: 0 0 0.55rem;
+      font-size: 0.83rem;
+      color: var(--slate-dark);
+      line-height: 1.48;
+    }
+
+    .shop-avail {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px dotted #c6bfb0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--slate-muted);
+    }
+
     /* Committee Cards */
     .committee-grid {
       display: grid;
@@ -690,7 +777,8 @@
       }
       .two-col,
       .committee-grid,
-      .crest-shop-grid {
+      .crest-shop-grid,
+      .shop-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -728,9 +816,10 @@
     <div class="club-subnav" aria-label="Club sections">
       <a href="#fixtures">Fixtures &amp; Results</a>
       <a href="#table">League Table</a>
-      <a href="#squad">First-Team Squad</a>
+      <a href="#squad">Squad</a>
       <a href="#committee">Committee</a>
-      <a href="#history">Club History</a>
+      <a href="#history">History</a>
+      <a href="#shop">Club Shop</a>
       <a href="#ground">Ground &amp; Tea Hut</a>
     </div>
 
@@ -819,19 +908,28 @@
       </h2>
       <div class="history-list" id="history-list"></div>
 
+      <h2 class="section-heading" id="shop">
+        Club Shop
+        <span class="sub-tag">Cash Only &middot; Matchdays</span>
+      </h2>
+      <p style="margin: 0 0 0.9rem; font-size: 0.87rem; color: var(--slate-mid);">
+        Official Dregthorpe Albion F.C. merchandise is sold in person at the Colliery Road gatehouse on home Saturdays or ordered through Club Secretary Harold Butterfield (01632 960418). No online checkout or postage.
+      </p>
+      <div class="shop-grid" id="club-shop-grid"></div>
+
       <h2 class="section-heading" id="ground">
         Colliery Road Ground, Tea Hut &amp; Honours
         <span class="sub-tag">Matchday Guide</span>
       </h2>
       <div class="crest-shop-grid" style="margin-bottom: 1.15rem;">
         <div class="embroidered-frame">
-          <img src="images/albion/crest-embroidered.jpg" alt="Embroidered Dregthorpe Albion F.C. cloth badge">
-          <div class="embroidered-caption">
-            Official embroidered cloth badge (black &amp; gold satin stitch). Sewn onto first-team shirts and available from Maureen Firth at the tea hut on matchdays.
+          <img id="tea-hut-img" src="images/albion/tea-hut.jpg" alt="Dregthorpe Albion F.C. matchday tea hut at Colliery Road Ground">
+          <div class="embroidered-caption" id="tea-hut-caption">
+            Matchday tea hut beside the home dugout on the dry side of the clinker path.
           </div>
         </div>
         <div>
-          <h3 style="margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: 1.05rem;">Tea Hut &amp; Club Stall</h3>
+          <h3 style="margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: 1.05rem;">Matchday Tea Hut</h3>
           <p style="margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--slate-mid);">
             Located beside the home dugout on the dry side of the clinker path. Cash only; hot drinks subject to bottled gas supply.
           </p>
@@ -1011,6 +1109,36 @@
           '</article>'
         );
       }).join('');
+
+      // Club shop cards
+      document.getElementById('club-shop-grid').innerHTML = (data.club.clubShop || []).map(function (item) {
+        var containClass = (item.image && (item.image.indexOf('crest-embroidered') !== -1 || item.image.indexOf('.svg') !== -1)) ? ' shop-card-img--contain' : '';
+        return (
+          '<article class="shop-card">' +
+            '<div class="shop-card-img' + containClass + '">' +
+              '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">' +
+            '</div>' +
+            '<div class="shop-card-body">' +
+              '<div class="shop-card-head">' +
+                '<h3>' + esc(item.name) + '</h3>' +
+                '<span class="shop-price">' + esc(item.price) + '</span>' +
+              '</div>' +
+              '<p class="shop-details">' + esc(item.details) + '</p>' +
+              '<div class="shop-avail">' + esc(item.availability) + '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      // Tea hut image & caption
+      if (data.club.teaHutPhoto) {
+        var thImg = document.getElementById('tea-hut-img');
+        if (thImg) thImg.src = data.club.teaHutPhoto;
+      }
+      if (data.club.teaHutCaption) {
+        var thCap = document.getElementById('tea-hut-caption');
+        if (thCap) thCap.textContent = data.club.teaHutCaption;
+      }
 
       // Tea hut price list
       document.getElementById('tea-hut-table').innerHTML = (data.club.teaHut || []).map(function (t) {

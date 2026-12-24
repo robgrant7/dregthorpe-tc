@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-label="Dregthorpe Albion Knitted Winter Bobble Hat">
+  <defs>
+    <clipPath id="hat-dome">
+      <path d="M 96 182 C 96 108 128 74 180 74 C 232 74 264 108 264 182 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="360" height="280" fill="#f3f0e8"/>
+  <!-- Bobble -->
+  <circle cx="180" cy="54" r="24" fill="#f0c430" stroke="#181715" stroke-width="3"/>
+  <path d="M 164 46 Q 180 34 196 46 M 160 56 Q 180 46 200 56 M 165 65 Q 180 58 195 65" fill="none" stroke="#181715" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Hat dome with hoops -->
+  <g clip-path="url(#hat-dome)">
+    <rect x="90" y="70" width="180" height="120" fill="#181715"/>
+    <rect x="90" y="96" width="180" height="22" fill="#f0c430"/>
+    <rect x="90" y="140" width="180" height="22" fill="#f0c430"/>
+  </g>
+  <path d="M 96 182 C 96 108 128 74 180 74 C 232 74 264 108 264 182 Z" fill="none" stroke="#181715" stroke-width="3"/>
+  <!-- Turn-up ribbed cuff -->
+  <rect x="88" y="176" width="184" height="54" rx="10" fill="#181715" stroke="#181715" stroke-width="3"/>
+  <g stroke="#f0c430" stroke-opacity="0.22" stroke-width="2">
+    <line x1="104" y1="180" x2="104" y2="226"/>
+    <line x1="118" y1="180" x2="118" y2="226"/>
+    <line x1="132" y1="180" x2="132" y2="226"/>
+    <line x1="146" y1="180" x2="146" y2="226"/>
+    <line x1="214" y1="180" x2="214" y2="226"/>
+    <line x1="228" y1="180" x2="228" y2="226"/>
+    <line x1="242" y1="180" x2="242" y2="226"/>
+    <line x1="256" y1="180" x2="256" y2="226"/>
+  </g>
+  <!-- Woven crest on cuff -->
+  <image href="crest-flat.png" x="157" y="180" width="46" height="46"/>
+</svg>
