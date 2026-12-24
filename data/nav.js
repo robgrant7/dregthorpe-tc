@@ -171,25 +171,6 @@
     '.council-clerk-link a:hover {',
     '  color: #dedad0;',
     '  border-bottom-color: #dedad0;',
-    '}',
-    '.header-subscribe-badge {',
-    '  display: inline-flex;',
-    '  align-items: center;',
-    '  gap: 0.35rem;',
-    '  padding: 0.2rem 0.65rem;',
-    '  background-color: #6e261d;',
-    '  color: #faf8f3;',
-    '  border: 1px solid #9e8249;',
-    '  font-size: 0.74rem;',
-    '  font-weight: 600;',
-    '  letter-spacing: 0.02em;',
-    '  text-decoration: none;',
-    '  white-space: nowrap;',
-    '  flex-shrink: 0;',
-    '}',
-    '.header-subscribe-badge:hover {',
-    '  background-color: #843025;',
-    '  color: #ffffff;',
     '}'
   ].join('\n');
 
@@ -229,19 +210,6 @@
     }
   });
 
-  // Inject prominent Subscribe badge into top header utility bar on every page
-  var utilityBars = document.querySelectorAll('.gov-utility-inner');
-  utilityBars.forEach(function (bar) {
-    if (bar.querySelector('.header-subscribe-badge')) return;
-    var badge = document.createElement('a');
-    badge.className = 'header-subscribe-badge';
-    badge.href = 'https://dregthorpe.substack.com/subscribe';
-    badge.target = '_blank';
-    badge.rel = 'noopener noreferrer';
-    badge.innerHTML = '&#9993; Subscribe to The Chronicle';
-    bar.appendChild(badge);
-  });
-
   // Inject plain-English fictional/satire disclaimer & quiet Clerk's Portal link into every page footer
   var footers = document.querySelectorAll('footer.council-footer');
   footers.forEach(function (footer) {
@@ -255,6 +223,11 @@
     if (LORE_EXPLORER_URL) {
       var clerkP = document.createElement('p');
       clerkP.className = 'council-clerk-link';
+      var rssA = document.createElement('a');
+      rssA.href = '/rss.xml';
+      rssA.textContent = 'RSS Feed (Chronicle & Minutes)';
+      clerkP.appendChild(rssA);
+      clerkP.appendChild(document.createTextNode(' \u00b7 '));
       var a = document.createElement('a');
       a.href = LORE_EXPLORER_URL;
       a.target = '_blank';

@@ -340,44 +340,8 @@ def build_newsletter(month: str | None, site_url: str) -> tuple[pathlib.Path, pa
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     html_path = OUT_DIR / f"{month}-newsletter.html"
     txt_path = OUT_DIR / f"{month}-newsletter.txt"
-    sub_path = OUT_DIR / f"{month}-substack.md"
     html_path.write_text(html_doc, encoding="utf-8")
     txt_path.write_text("\n".join(plain_lines) + "\n", encoding="utf-8")
-
-    # Also build a clean Substack-ready Markdown edition (copy-paste into dregthorpe.substack.com)
-    sub_lines = [
-        f"# {subject}",
-        "",
-        f"*Official monthly parish dispatch from Dregthorpe Town Council, North Daleshire ({label}).*",
-        "",
-    ]
-    if articles:
-        _, lead_hl, lead_sf, lead_body_json, _, _ = articles[0]
-        sub_lines.extend([f"## {lead_hl}", "", f"*{lead_sf}*", ""])
-        for para in json.loads(lead_body_json):
-            sub_lines.extend([para, ""])
-        if len(articles) > 1:
-            sub_lines.extend(["### Also in The Dregthorpe Chronicle", ""])
-            for _, a_hl, a_sf, _, _, _ in articles[1:]:
-                sub_lines.append(f"- **{a_hl}** — {a_sf}")
-            sub_lines.append("")
-        sub_lines.extend([f"[Read the full edition on The Dregthorpe Chronicle →]({site_url}/news.html)", ""])
-    if meeting_summaries:
-        ref, committee, mtitle, mdate, mitems = meeting_summaries[0]
-        sub_lines.extend([f"## Council Minutes ({ref} — {committee})", ""])
-        for heading, outcome in mitems:
-            sub_lines.append(f"- **{heading}** (*{outcome}*)")
-        sub_lines.extend(["", f"[Read full council minutes →]({site_url}/minutes.html)", ""])
-    if vitals:
-        sub_lines.extend(["## Parish Vitals (Births & Deaths)", ""])
-        for _, v_title, v_body in vitals[:6]:
-            sub_lines.append(f"- **{v_title}:** {v_body}")
-        sub_lines.extend(["", f"[View Community Noticeboard →]({site_url}/noticeboard.html)", ""])
-    sub_lines.extend([
-        "---",
-        f"*Dregthorpe Town Council · Market Place, Dregthorpe · [{site_url.replace('https://', '')}]({site_url})*",
-    ])
-    sub_path.write_text("\n".join(sub_lines) + "\n", encoding="utf-8")
     return html_path, txt_path, subject
 
 

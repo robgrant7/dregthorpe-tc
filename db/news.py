@@ -181,6 +181,13 @@ def export_js(conn: sqlite3.Connection) -> int:
     )
     js_body = "window.DREGTHORPE_NEWS = " + json.dumps(editions, indent=2, ensure_ascii=False) + ";\n"
     EXPORT_PATH.write_text(header + js_body, encoding="utf-8")
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_rss  # type: ignore
+
+        build_rss.build_rss(conn=conn)
+    except Exception:
+        pass
     return len(editions)
 
 

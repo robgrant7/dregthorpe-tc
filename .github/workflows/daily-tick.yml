@@ -70,6 +70,10 @@ jobs:
         run: |
           python scripts/draft_editorial.py --date "${{ steps.tick.outputs.tick_date }}"
 
+      - name: Rebuild static RSS feed
+        if: ${{ inputs.dry_run != true }}
+        run: python scripts/build_rss.py
+
       - name: Run canon & tone guardrail linter
         run: python scripts/lint_canon.py
 
