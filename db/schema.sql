@@ -359,3 +359,58 @@ CREATE TABLE IF NOT EXISTS report_it_faults (
 
 CREATE INDEX IF NOT EXISTS idx_report_it_status ON report_it_faults (status);
 CREATE INDEX IF NOT EXISTS idx_report_it_logged ON report_it_faults (logged_date DESC);
+
+-- 16. Dregthorpe Albion F.C. — North Daleshire Senior League Division Two
+CREATE TABLE IF NOT EXISTS albion_league_teams (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL UNIQUE,
+    ground TEXT NOT NULL,
+    strength INTEGER NOT NULL DEFAULT 50 CHECK (strength >= 1 AND strength <= 100),
+    is_albion INTEGER NOT NULL DEFAULT 0 CHECK (is_albion IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS albion_fixtures (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    season TEXT NOT NULL DEFAULT '2026-27',
+    matchweek INTEGER NOT NULL,
+    match_date TEXT NOT NULL CHECK (
+        match_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    kickoff TEXT NOT NULL DEFAULT '14:00',
+    competition TEXT NOT NULL DEFAULT 'North Daleshire Senior League Div 2',
+    home_team_id INTEGER NOT NULL REFERENCES albion_league_teams (id) ON DELETE CASCADE,
+    away_team_id INTEGER NOT NULL REFERENCES albion_league_teams (id) ON DELETE CASCADE,
+    home_goals INTEGER,
+    away_goals INTEGER,
+    status TEXT NOT NULL DEFAULT 'scheduled' CHECK (
+        status IN ('scheduled', 'played', 'postponed')
+    ),
+    attendance INTEGER,
+    scorers_json TEXT NOT NULL DEFAULT '[]' CHECK (
+        json_valid(scorers_json) AND json_type(scorers_json) = 'array'
+    ),
+    match_note TEXT,
+    CHECK (home_team_id != away_team_id),
+    UNIQUE (season, matchweek, home_team_id, away_team_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_albion_fixtures_date ON albion_fixtures (match_date, status);
+CREATE INDEX IF NOT EXISTS idx_albion_fixtures_week ON albion_fixtures (season, matchweek);
+
+CREATE TABLE IF NOT EXISTS albion_squad (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    person_id INTEGER REFERENCES people (id) ON DELETE SET NULL,
+    full_name TEXT NOT NULL,
+    role_type TEXT NOT NULL CHECK (role_type IN ('player', 'committee')),
+    shirt_number INTEGER,
+    position TEXT NOT NULL,
+    occupation_note TEXT,
+    appearances INTEGER NOT NULL DEFAULT 0,
+    goals INTEGER NOT NULL DEFAULT 0,
+    notes TEXT,
+    active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+    sort_order INTEGER NOT NULL DEFAULT 100
+);
+
+CREATE INDEX IF NOT EXISTS idx_albion_squad_role ON albion_squad (role_type, active, sort_order);

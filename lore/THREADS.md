@@ -26,6 +26,21 @@ Use this file to track ongoing stories, unresolved mysteries, and running counci
   - **Never use** spy/thriller vocabulary (*Soviet, KGB, Russian, agent, spy, sleeper cell, mind control, brainwashing*) anywhere in public-facing site copy—use only dry municipal/policing phrasing (*persons unknown, unverified asset, sundry historic receipts, no offences disclosed*).
   - **Slow burn:** Drop at most 1 subtle breadcrumb every 2–3 months across different sections so observant readers connect the dots themselves.
 
+### Old Parish Boundaries & Vernacular Lore ("The Unsettled Bounds")
+- **Status:** Quietly stirring (Dec 2026 — older, pre-industrial stratum, entirely separate from the 1968 Cold War thread)
+- **Private canon (never stated publicly):** Beneath Dregthorpe's industrial layer sits an older Yorkshire folklore equilibrium—parish boundaries, water, hearths, and the moor edge—historically kept settled by consecrated iron church bells, unploughed boundary land, concealed household wards, and small local habits. Since **St. Jude's belfry** was structurally condemned and Rev. Alistair Pemberton switched to recorded chimes through a lychgate loudhailer (recently turned down from setting 8 to 6), that equilibrium has quietly begun slipping. Everything remains strictly ambiguous and municipal, with a boring everyday explanation ready for every incident.
+- **Active motifs (slow-burn, never explained):**
+  1. **The Silent Bells:** Real iron bells have not rung from St. Jude's tower during the diocesan dispute; the recorded tape occasionally drags flat in damp weather. Never link this overtly to the motifs below—let observant readers notice the overlap.
+  2. **The Unclaimed Black Dog (Yorkshire *Barghest* / *Padfoot*):** Deadpan Dog Warden, Neighbourhood Policing, and Noticeboard sightings of a large, silent, dark-coated crossbreed (no collar, unresponsive to whistling) near St. Jude's lychgate, Mire Road stile, or Barrow Road verge after dusk (*Unable to locate on attendance*). Quietly correlates—without ever saying so—with **Births & Deaths** notices on those streets 2–3 days later, or weeks when the lychgate tape drags flat. *(First breadcrumb planted Dec 2026: `NDC/DG/26/403`, 28 Nov 2026 near Mire Road stile / St. Jude's lychgate—two days before George Heywood of Mire Avenue died on 30 Nov.)*
+  3. **Barrow Road Mere Stone & "The Balk" (Boundary / *Gudeman's Croft*):** A squat, uninscribed gritstone boundary marker on the Barrow Road verge sits 18 inches inside a Highways visibility splay; every scheduled contractor attempt to relocate it stalls over mundane mishaps (blown hydraulic hoses, missing survey pegs, contractors withdrawing without invoicing). Adjacent sits an unbuilt triangular half-acre of hawthorn and bramble (*The Balk*) excluded from every Local Plan since **1947** under *Unspecified Drainage / Historic Covenant*, where planning applications quietly withdraw at Stage 1.
+  4. **Concealed Voids & Apotropaic Finds:** Hooks into **A. J. Crump's** `£50 extra for priest holes and bricked-up voids`. When out-of-town HMO developers strip Victorian chimney breasts and skip "a 19th-century child's leather boot and a corked stoneware bottle of bent iron nails" (*Unclassified Domestic Refuse*), the conversion suffers a quiet run of mundane failures (boiler lockouts, rising damp, rapid tenant turnover). Older local tradesmen (Albert Crump, Norman Wadsworth, Oswald Gallowgate) quietly brick such finds back in without comment; Wadsworth Ironmongery still keeps a dusty under-counter box of "old-pattern cast-iron horseshoes (decorative, non-structural)."
+  5. **Bank End Lock & The Cut (*Jenny Greenteeth* / Paying the Water):** A persistent crescent mat of duckweed below Bank End Lock lower sluice returns within 48 hours of every Canal & River Trust clearance. Occasional deadpan policing/lost-property notes log a single left-footed child's wellington left neatly on the lock bollard or dogs refusing the towpath beneath the A6716 bridge. Clerk Bramhall still cites an obsolete **1954** parish bye-law prohibiting wading below the weir *"irrespective of water depth,"* and an elderly regular at The Canal Basin Inn quietly tips the first half-inch of his pint into the basin on the first frost (*minor historic spillage*).
+- **Rules:**
+  - **Never confirm** anything supernatural, never link the five motifs explicitly, and keep this thread strictly separate from the Cold War / 02:15 Hum layer.
+  - **Never use** folklore or paranormal vocabulary (*barghest, padfoot, boggart, jenny greenteeth, grindylow, witch-bottle, curse, cursed, haunted, paranormal, supernatural, spirit, omen, fairy*) anywhere in public-facing site copy—use only flat municipal/policing phrasing (*unclaimed crossbreed, historic covenant, unclassified domestic refuse, drainage anomaly, minor spillage, contractor delay*).
+  - **Two-explanation rule:** Every breadcrumb must read at face value as a plausible, boring Yorkshire town annoyance (escaped farm dog, bad clay, cowboy HMO builders, eutrophic canal runoff).
+  - **Ultra-slow burn:** Drop at most 1 subtle breadcrumb every 2–3 months across different sections.
+
 ### No. 14 Slag Heap Lane
 - **Status:** Ongoing refusal
 - **Details:** Chimney sweep & pest controller Albert Crump refuses to take any work at No. 14 Slag Heap Lane and declines to comment when asked. Mentioned in his advert and in the Dec 2026 North Ward hum article.
@@ -83,9 +98,9 @@ Use this file to track ongoing stories, unresolved mysteries, and running counci
 - **Status:** Cleaned (Nov 2026)
 - **Details:** £9,500 stainless-steel textile heritage sculpture required £420 specialist degreasing after six months.
 
-### Dregthorpe Albion & The October Mexborough Incident
-- **Status:** Unexplained reference
-- **Details:** Albion's away minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers "following October's incident at Mexborough."
+### Dregthorpe Albion ("The Mincemen") & The October Mexborough Incident
+- **Status:** Active club / unexplained away-trip reference (Dec 2026)
+- **Details:** Founded 1889; black & yellow hoops; motto *Through Thick & Thin*; shirt sponsor Calder Way Skips & Metals; Chairman Raymond Gaskell, Secretary Harold Butterfield, Manager Brian Pickles, Groundsman Robert Firth, Linesman Andrew Marshall, Tea Hut Steward Maureen Firth, Treasurer Maureen Hinchliffe. Compete in North Daleshire Senior League Div 2 (`albion.html`, simulated via `scripts/albion_sim.py`). Albion's away minibus leaves The Pithead Arms at 12:30 sharp and will not wait for latecomers "following October's incident at Mexborough."
 
 ### Market Place Christmas Lights Feeder Fault (Dec 2026)
 - **Status:** Awaiting Wakefield contractor engineer (Dec 2026)

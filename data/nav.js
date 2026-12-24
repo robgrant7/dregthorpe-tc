@@ -35,7 +35,7 @@
       href: 'whats-on.html',
       label: "What's On",
       fullLabel: "What's On",
-      match: ['whats-on.html', 'leisure-centre.html', 'mince-museum.html', 'mince-museum-events.html', 'library.html']
+      match: ['whats-on.html', 'leisure-centre.html', 'mince-museum.html', 'mince-museum-events.html', 'library.html', 'albion.html']
     }
   ];
 

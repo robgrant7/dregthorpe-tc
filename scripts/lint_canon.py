@@ -34,12 +34,17 @@ FORBIDDEN_WEATHER_RE = re.compile(
 UK_PHONE_RE = re.compile(r"\b(01\d{3}|02\d{2}|07\d{3})[\s\-]?(\d{6})\b")
 
 NEVER_EXPLAIN_RE = re.compile(
-    r"(14\s+slag\s+heap\s+lane|mexborough|02:15[^.\n]{0,80}hum|slack\s+hill\s+hatch|locker\s+6|bank\s+end\s+lock[^.\n]{0,60}brick).{0,120}\b(because|caused\s+by|revealed\s+to\s+be|turned\s+out\s+to\s+be|secretly)\b",
+    r"(14\s+slag\s+heap\s+lane|mexborough|02:15[^.\n]{0,80}hum|slack\s+hill\s+hatch|locker\s+6|bank\s+end\s+lock[^.\n]{0,60}brick|mere\s+stone|the\s+balk|dark-coated\s+crossbreed).{0,120}\b(because|caused\s+by|revealed\s+to\s+be|turned\s+out\s+to\s+be|secretly)\b",
     re.IGNORECASE,
 )
 
 FORBIDDEN_SPY_VOCAB_RE = re.compile(
     r"\b(kgb|soviet|sleeper\s+cell|mind\s+control|brainwashing|russian\s+(?:agent|spy|spies))\b",
+    re.IGNORECASE,
+)
+
+FORBIDDEN_FOLKLORE_VOCAB_RE = re.compile(
+    r"\b(barghest|padfoot|boggart|jenny\s+greenteeth|grindylow|peg\s+powler|witch[\s\-]bottle|paranormal|supernatural|haunted|cursed)\b",
     re.IGNORECASE,
 )
 
@@ -65,7 +70,7 @@ def is_ofcom_drama_number(prefix: str, subscriber: str) -> bool:
 
 def lint_content_files(errors: list[str], warnings: list[str]) -> None:
     targets: list[pathlib.Path] = []
-    for name in ("news.js", "noticeboard.js", "policing.js", "traders.js", "whats-on.js", "minutes.js", "weather.js", "report-it.js"):
+    for name in ("news.js", "noticeboard.js", "policing.js", "traders.js", "whats-on.js", "minutes.js", "weather.js", "report-it.js", "albion.js"):
         p = ROOT / "data" / name
         if p.exists():
             targets.append(p)
@@ -94,6 +99,8 @@ def lint_content_files(errors: list[str], warnings: list[str]) -> None:
             warnings.append(f"[mystery] {rel}: possible explanation near never-explain motif: '{m.group(0)[:90]}...'")
         for m in FORBIDDEN_SPY_VOCAB_RE.finditer(body):
             errors.append(f"[mystery] {rel}: overt spy/thriller term '{m.group(0)}' violates deadpan parish rule")
+        for m in FORBIDDEN_FOLKLORE_VOCAB_RE.finditer(body):
+            errors.append(f"[mystery] {rel}: overt folklore/paranormal term '{m.group(0)}' violates deadpan parish rule")
         for m in FORBIDDEN_PRIVACY_RE.finditer(body):
             errors.append(f"[privacy] {rel}: forbidden GitHub Pages URL '{m.group(0)}' (use https://dregthorpetowncouncil.org.uk)")
 

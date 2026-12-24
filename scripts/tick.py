@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "db"))
 
+import albion_sim  # noqa: E402
 import census_picker  # noqa: E402
 import demographics  # noqa: E402
 import noticeboard as nb_mod  # noqa: E402
@@ -291,6 +292,11 @@ def run_tick(
         )
         for rc in report_changes:
             summary["auto_changes"].append(f"[{as_of.isoformat()}] report_it: {rc}")
+        albion_changes = albion_sim.advance_albion(
+            conn, as_of, weather_state=weather_state, dry_run=dry_run, export_files=export_files
+        )
+        for ac in albion_changes:
+            summary["auto_changes"].append(f"[{as_of.isoformat()}] albion: {ac}")
         expired_slips = nb_mod.expire_slips(conn, as_of.isoformat())
         need_noticeboard_export = False
         need_stats_export = False

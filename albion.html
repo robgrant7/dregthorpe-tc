@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dregthorpe Albion F.C. (The Mincemen) &mdash; Official Club Page</title>
+  <meta name="description" content="Dregthorpe Albion F.C. (The Mincemen), Est. 1889. North Daleshire Senior League Division Two table, fixtures, squad, committee, tea hut, and Colliery Road Ground information.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dregthorpe Town Council">
+  <meta property="og:title" content="Dregthorpe Albion F.C. (The Mincemen) &mdash; Est. 1889">
+  <meta property="og:description" content="Through Thick &amp; Thin. League standings, fixtures, first-team squad, committee, and Colliery Road Ground information for Dregthorpe Albion F.C.">
+  <meta property="og:url" content="https://dregthorpetowncouncil.org.uk/albion.html">
+  <meta property="og:image" content="https://dregthorpetowncouncil.org.uk/images/albion/crest-embroidered.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@dregthorpe">
+  <meta name="twitter:title" content="Dregthorpe Albion F.C. (The Mincemen) &mdash; Est. 1889">
+  <meta name="twitter:description" content="Through Thick &amp; Thin. North Daleshire Senior League Div 2 table, fixtures, squad, and Colliery Road Ground info.">
+  <meta name="twitter:image" content="https://dregthorpetowncouncil.org.uk/images/albion/crest-embroidered.jpg">
+  <style>
+    :root {
+      --soot: #181715;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --albion-black: #161513;
+      --albion-charcoal: #24221e;
+      --albion-gold: #e8b824;
+      --albion-gold-bright: #f4ca3a;
+      --albion-gold-soft: #fbf4dc;
+      --albion-gold-border: #cfa01b;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--albion-gold);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .gov-utility-inner a {
+      color: #f4ca3a;
+      text-decoration: none;
+    }
+
+    .gov-utility-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Shell */
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.14);
+    }
+
+    /* Albion Club Header (Black & Yellow Hoops Accent) */
+    .club-masthead {
+      background-color: var(--albion-black);
+      color: #f4f1ea;
+      border-bottom: 5px solid var(--albion-gold);
+      padding: 1.5rem 2.1rem 1.45rem;
+      position: relative;
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(232, 184, 36, 0.045) 0px,
+        rgba(232, 184, 36, 0.045) 14px,
+        transparent 14px,
+        transparent 28px
+      );
+    }
+
+    .club-masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .club-crest {
+      flex: 0 0 auto;
+      width: 122px;
+      height: 122px;
+    }
+
+    .club-crest img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .club-title-block {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .club-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--albion-gold-bright);
+      margin: 0 0 0.25rem;
+    }
+
+    .club-masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.15;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .club-motto-line {
+      margin: 0.35rem 0 0.7rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #dcd6c7;
+      font-size: 0.98rem;
+    }
+
+    .club-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .club-pill {
+      display: inline-block;
+      background-color: var(--albion-charcoal);
+      border: 1px solid #4a432d;
+      color: #efe9da;
+      font-size: 0.75rem;
+      padding: 0.18rem 0.55rem;
+      font-family: var(--font-mono);
+    }
+
+    .club-pill strong {
+      color: var(--albion-gold-bright);
+    }
+
+    /* Quick Jump Sub-Nav */
+    .club-subnav {
+      background-color: var(--albion-gold);
+      border-bottom: 2px solid var(--albion-black);
+      padding: 0.4rem 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.15rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .club-subnav a {
+      color: var(--albion-black);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .club-subnav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content */
+    .club-main {
+      padding: 1.65rem 2.1rem 2.2rem;
+    }
+
+    .pitch-alert {
+      background-color: var(--albion-gold-soft);
+      border: 1px solid var(--albion-gold-border);
+      border-left: 5px solid var(--albion-black);
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
+    }
+
+    .pitch-alert-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--albion-black);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Top Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .stat-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-top: 3px solid var(--albion-black);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .stat-box-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .stat-box-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--soot);
+      margin-top: 0.15rem;
+    }
+
+    .stat-box-sub {
+      font-size: 0.75rem;
+      color: var(--slate-mid);
+      margin-top: 0.12rem;
+    }
+
+    .form-badges {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.3rem;
+    }
+
+    .form-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .form-W { background-color: #275b34; color: #ffffff; }
+    .form-D { background-color: #8c7322; color: #ffffff; }
+    .form-L { background-color: #7d2520; color: #ffffff; }
+    .form-P { background-color: #5b5954; color: #ffffff; }
+
+    /* Section Headings */
+    h2.section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      color: var(--albion-black);
+      margin: 1.85rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--albion-black);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    h2.section-heading span.sub-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate-muted);
+      text-transform: uppercase;
+    }
+
+    /* Two-column Fixture & Result Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .panel {
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      border-top: 4px solid var(--albion-black);
+      padding: 1rem 1.1rem;
+    }
+
+    .panel--gold {
+      border-top-color: var(--albion-gold-border);
+    }
+
+    .panel h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--albion-black);
+    }
+
+    .fixture-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .fixture-item {
+      padding: 0.58rem 0;
+      border-bottom: 1px solid #ded8ca;
+      font-size: 0.86rem;
+    }
+
+    .fixture-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .fixture-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--slate-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .fixture-teams {
+      font-weight: 700;
+      color: var(--soot);
+      margin-top: 0.14rem;
+    }
+
+    .fixture-note {
+      font-size: 0.78rem;
+      color: var(--slate-mid);
+      margin-top: 0.18rem;
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #c9c3b6;
+      background-color: #ffffff;
+    }
+
+    table.albion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.albion-table th {
+      background-color: var(--albion-black);
+      color: var(--albion-gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.52rem 0.55rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.albion-table th.num,
+    table.albion-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.albion-table td {
+      padding: 0.46rem 0.55rem;
+      border-bottom: 1px solid #e6e2d8;
+      vertical-align: top;
+    }
+
+    table.albion-table tr:nth-child(even) td {
+      background-color: #faf8f3;
+    }
+
+    table.albion-table tr.is-albion td {
+      background-color: var(--albion-gold-soft);
+      font-weight: 700;
+      border-top: 1px solid var(--albion-gold-border);
+      border-bottom: 1px solid var(--albion-gold-border);
+    }
+
+    .pos-badge {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.3rem;
+      background-color: var(--albion-black);
+      color: var(--albion-gold-bright);
+    }
+
+    /* Embroidered Crest & Club Shop Feature */
+    .crest-shop-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 1.35rem;
+      align-items: start;
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      padding: 1.15rem;
+    }
+
+    .embroidered-frame {
+      background-color: #ffffff;
+      border: 1px solid #d5cfc1;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .embroidered-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .embroidered-caption {
+      font-size: 0.73rem;
+      color: var(--slate-muted);
+      margin-top: 0.45rem;
+      line-height: 1.4;
+    }
+
+    .price-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.45rem;
+    }
+
+    .price-list td {
+      padding: 0.36rem 0.2rem;
+      border-bottom: 1px dotted #c6bfb0;
+    }
+
+    .price-list td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Committee Cards */
+    .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .committee-card {
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      border-left: 4px solid var(--albion-gold-border);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .committee-role {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .committee-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--soot);
+      margin: 0.1rem 0 0.25rem;
+    }
+
+    .committee-notes {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--slate-mid);
+      line-height: 1.46;
+    }
+
+    /* Honours & Ground Info */
+    .honours-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    .honours-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .info-dl {
+      margin: 0;
+      font-size: 0.86rem;
+    }
+
+    .info-dl dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      margin-top: 0.6rem;
+    }
+
+    .info-dl dt:first-child {
+      margin-top: 0;
+    }
+
+    .info-dl dd {
+      margin: 0.1rem 0 0;
+      color: var(--soot);
+    }
+
+    /* Footer */
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.15rem 2.1rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--albion-gold);
+    }
+
+    .council-footer p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .club-masthead {
+        padding: 1.25rem 1.25rem;
+      }
+      .club-masthead-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .club-meta-pills {
+        justify-content: center;
+      }
+      .club-main {
+        padding: 1.25rem;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col,
+      .committee-grid,
+      .crest-shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &middot; Parish Sport &amp; Recreation</span>
+      <span><a href="news.html">Dregthorpe Chronicle Sport</a> &middot; <a href="whats-on.html">Back to What&rsquo;s On</a></span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <header class="club-masthead">
+      <div class="club-masthead-inner">
+        <div class="club-crest">
+          <img src="images/albion/crest-flat.svg" alt="Dregthorpe Albion F.C. Crest — Est. 1889, Through Thick and Thin">
+        </div>
+        <div class="club-title-block">
+          <p class="club-kicker">Est. 1889 &middot; North Daleshire Senior League Div 2</p>
+          <h1>Dregthorpe Albion F.C.</h1>
+          <p class="club-motto-line">&ldquo;The Mincemen&rdquo; &mdash; Through Thick &amp; Thin</p>
+          <div class="club-meta-pills">
+            <span class="club-pill"><strong>Ground:</strong> Colliery Road</span>
+            <span class="club-pill"><strong>Colours:</strong> Black &amp; Yellow Hoops</span>
+            <span class="club-pill"><strong>Sponsor:</strong> Calder Way Skips</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary parish navigation"></nav>
+
+    <div class="club-subnav" aria-label="Club sections">
+      <a href="#fixtures">Fixtures &amp; Results</a>
+      <a href="#table">League Table</a>
+      <a href="#squad">First-Team Squad</a>
+      <a href="#committee">Committee</a>
+      <a href="#ground">Ground &amp; Tea Hut</a>
+    </div>
+
+    <main class="club-main">
+      <div class="pitch-alert" id="pitch-status-box">
+        <span class="pitch-alert-label">Colliery Road Pitch &amp; Away Travel Notice</span>
+        <span id="pitch-status-text">Loading current ground condition&hellip;</span>
+      </div>
+
+      <section class="summary-strip" id="albion-summary" aria-label="Season snapshot"></section>
+
+      <h2 class="section-heading" id="fixtures">
+        Fixtures &amp; Recent Results
+        <span class="sub-tag" id="season-tag">Season 2026&ndash;27</span>
+      </h2>
+      <div class="two-col">
+        <div class="panel panel--gold">
+          <h3>Upcoming Fixtures</h3>
+          <ul class="fixture-list" id="upcoming-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Recent Results</h3>
+          <ul class="fixture-list" id="results-list"></ul>
+        </div>
+      </div>
+
+      <h2 class="section-heading" id="table">
+        North Daleshire Senior League Division Two
+        <span class="sub-tag" id="table-updated">Updated automatically</span>
+      </h2>
+      <div class="table-wrap">
+        <table class="albion-table" aria-label="North Daleshire Senior League Division Two standings">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Club</th>
+              <th class="num">P</th>
+              <th class="num">W</th>
+              <th class="num">D</th>
+              <th class="num">L</th>
+              <th class="num">GF</th>
+              <th class="num">GA</th>
+              <th class="num">GD</th>
+              <th class="num">Pts</th>
+              <th>Form</th>
+            </tr>
+          </thead>
+          <tbody id="league-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading" id="squad">
+        First-Team Playing Squad
+        <span class="sub-tag">2026&ndash;27 Registrations</span>
+      </h2>
+      <div class="table-wrap">
+        <table class="albion-table" aria-label="Dregthorpe Albion first-team squad">
+          <thead>
+            <tr>
+              <th class="num">No.</th>
+              <th>Player</th>
+              <th>Pos</th>
+              <th class="num">Apps</th>
+              <th class="num">Goals</th>
+              <th>Day Job &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="squad-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading" id="committee">
+        Club Officials &amp; Committee
+        <span class="sub-tag">Volunteers</span>
+      </h2>
+      <div class="committee-grid" id="committee-grid"></div>
+
+      <h2 class="section-heading" id="ground">
+        Colliery Road Ground, Tea Hut &amp; Honours
+        <span class="sub-tag">Matchday Guide</span>
+      </h2>
+      <div class="crest-shop-grid" style="margin-bottom: 1.15rem;">
+        <div class="embroidered-frame">
+          <img src="images/albion/crest-embroidered.jpg" alt="Embroidered Dregthorpe Albion F.C. cloth badge">
+          <div class="embroidered-caption">
+            Official embroidered cloth badge (black &amp; gold satin stitch). Sewn onto first-team shirts and available from Maureen Firth at the tea hut on matchdays.
+          </div>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: 1.05rem;">Tea Hut &amp; Club Stall</h3>
+          <p style="margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--slate-mid);">
+            Located beside the home dugout on the dry side of the clinker path. Cash only; hot drinks subject to bottled gas supply.
+          </p>
+          <table class="price-list" id="tea-hut-table"></table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Matchday &amp; Ground Information</h3>
+          <dl class="info-dl" id="ground-info-dl"></dl>
+        </div>
+        <div class="panel panel--gold">
+          <h3>Club Honours (1889&ndash;Present)</h3>
+          <ul class="honours-list" id="honours-list"></ul>
+          <p style="margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--slate-mid);">
+            <strong>Reserves:</strong> Dregthorpe Albion Reserves compete in the District Combination League, playing home matches at Pithead Recreation Ground (kick-off 14:00).
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Albion F.C. (Est. 1889) &middot; Colliery Road Ground, Dregthorpe, North Daleshire &middot; Secretary: 01632 960418</p>
+    </footer>
+  </div>
+
+  <script src="data/weather.js"></script>
+  <script src="data/albion.js"></script>
+  <script src="data/nav.js"></script>
+  <script>
+    (function () {
+      var data = window.DREGTHORPE_ALBION;
+      var weather = window.DREGTHORPE_WEATHER;
+      if (!data) return;
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Pitch status & away travel alert
+      var pitchEl = document.getElementById('pitch-status-text');
+      if (pitchEl) {
+        var pitchCond = (weather && weather.albionPitch) ? weather.albionPitch : 'Damp & holding (leaning canal end sticky)';
+        pitchEl.innerHTML =
+          '<strong>Pitch:</strong> ' + esc(pitchCond) + '. ' +
+          '<strong>Away Travel:</strong> ' + esc(data.club.awayTravel);
+      }
+
+      // Season snapshot strip
+      var s = data.summary;
+      var formHtml = (s.form || []).map(function (f) {
+        return '<span class="form-badge form-' + esc(f) + '">' + esc(f) + '</span>';
+      }).join('');
+
+      var nextFix = (data.upcomingFixtures && data.upcomingFixtures[0]) || null;
+      var nextHtml = nextFix
+        ? '<strong>' + esc(nextFix.isHome ? 'vs ' + nextFix.awayTeam + ' (H)' : '@ ' + nextFix.homeTeam + ' (A)') + '</strong><div class="stat-box-sub">' + esc(nextFix.dateLabel) + ' &middot; ' + esc(nextFix.kickoff) + '</div>'
+        : '<strong>Season Complete</strong>';
+
+      document.getElementById('albion-summary').innerHTML =
+        '<div class="stat-box">' +
+          '<div class="stat-box-label">League Position</div>' +
+          '<div class="stat-box-value">' + esc(s.position) + 'th / ' + esc(s.totalTeams) + '</div>' +
+          '<div class="stat-box-sub">Div 2 &middot; ' + esc(s.points) + ' pts</div>' +
+        '</div>' +
+        '<div class="stat-box">' +
+          '<div class="stat-box-label">Record (P&ndash;W&ndash;D&ndash;L)</div>' +
+          '<div class="stat-box-value">' + esc(s.played) + '&ndash;' + esc(s.won) + '&ndash;' + esc(s.drawn) + '&ndash;' + esc(s.lost) + '</div>' +
+          '<div class="stat-box-sub">Goal Diff: ' + (s.gd > 0 ? '+' + s.gd : esc(s.gd)) + '</div>' +
+        '</div>' +
+        '<div class="stat-box">' +
+          '<div class="stat-box-label">Recent Form</div>' +
+          '<div class="form-badges">' + formHtml + '</div>' +
+          '<div class="stat-box-sub">Last 5 league matches</div>' +
+        '</div>' +
+        '<div class="stat-box">' +
+          '<div class="stat-box-label">Next Fixture</div>' +
+          '<div style="font-size:0.9rem; margin-top:0.2rem; line-height:1.3;">' + nextHtml + '</div>' +
+        '</div>';
+
+      document.getElementById('season-tag').textContent = 'Season ' + data.season;
+      document.getElementById('table-updated').textContent = 'As of ' + data.updatedDate;
+
+      // Upcoming fixtures
+      document.getElementById('upcoming-list').innerHTML = (data.upcomingFixtures || []).map(function (f) {
+        return (
+          '<li class="fixture-item">' +
+            '<div class="fixture-meta"><span>' + esc(f.dateLabel) + ' &middot; ' + esc(f.kickoff) + '</span><span>MW ' + esc(f.matchweek) + ' &middot; ' + (f.isHome ? 'HOME' : 'AWAY') + '</span></div>' +
+            '<div class="fixture-teams">' + esc(f.homeTeam) + ' vs ' + esc(f.awayTeam) + '</div>' +
+            '<div class="fixture-note">' + esc(f.venue) + (f.note ? ' &mdash; ' + esc(f.note) : '') + '</div>' +
+          '</li>'
+        );
+      }).join('') || '<li class="fixture-item">No remaining scheduled fixtures this season.</li>';
+
+      // Recent results
+      document.getElementById('results-list').innerHTML = (data.recentResults || []).map(function (r) {
+        var scoreLine = r.status === 'postponed'
+          ? esc(r.homeTeam) + ' P&ndash;P ' + esc(r.awayTeam)
+          : esc(r.homeTeam) + ' ' + esc(r.homeGoals) + '&ndash;' + esc(r.awayGoals) + ' ' + esc(r.awayTeam);
+        var scorerTxt = (r.scorers && r.scorers.length)
+          ? 'Albion scorers: ' + r.scorers.map(function (sc) { return esc(sc.name) + ' (' + esc(sc.minute) + '\')'; }).join(', ') + '. '
+          : '';
+        var attTxt = r.attendance ? 'Att: ' + esc(r.attendance) + '. ' : '';
+        return (
+          '<li class="fixture-item">' +
+            '<div class="fixture-meta"><span>' + esc(r.dateLabel) + '</span><span class="form-badge form-' + esc(r.outcome) + '">' + esc(r.outcome) + '</span></div>' +
+            '<div class="fixture-teams">' + scoreLine + '</div>' +
+            '<div class="fixture-note">' + scorerTxt + attTxt + esc(r.note) + '</div>' +
+          '</li>'
+        );
+      }).join('');
+
+      // League table
+      document.getElementById('league-table-body').innerHTML = (data.table || []).map(function (row) {
+        var fBadges = (row.form || []).map(function (f) {
+          return '<span class="form-badge form-' + esc(f) + '" style="width:18px;height:18px;font-size:0.66rem;">' + esc(f) + '</span>';
+        }).join(' ');
+        return (
+          '<tr class="' + (row.isAlbion ? 'is-albion' : '') + '">' +
+            '<td class="num">' + esc(row.pos) + '</td>' +
+            '<td>' + esc(row.name) + '</td>' +
+            '<td class="num">' + esc(row.played) + '</td>' +
+            '<td class="num">' + esc(row.won) + '</td>' +
+            '<td class="num">' + esc(row.drawn) + '</td>' +
+            '<td class="num">' + esc(row.lost) + '</td>' +
+            '<td class="num">' + esc(row.gf) + '</td>' +
+            '<td class="num">' + esc(row.ga) + '</td>' +
+            '<td class="num">' + (row.gd > 0 ? '+' + row.gd : esc(row.gd)) + '</td>' +
+            '<td class="num"><strong>' + esc(row.points) + '</strong></td>' +
+            '<td style="white-space:nowrap;">' + fBadges + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      // Squad table
+      document.getElementById('squad-table-body').innerHTML = (data.squad || []).map(function (p) {
+        return (
+          '<tr>' +
+            '<td class="num">' + esc(p.number) + '</td>' +
+            '<td><strong>' + esc(p.name) + '</strong></td>' +
+            '<td><span class="pos-badge">' + esc(p.position) + '</span></td>' +
+            '<td class="num">' + esc(p.apps) + '</td>' +
+            '<td class="num">' + esc(p.goals) + '</td>' +
+            '<td><strong>' + esc(p.dayJob) + '.</strong> ' + esc(p.notes) + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      // Committee cards
+      document.getElementById('committee-grid').innerHTML = (data.committee || []).map(function (c) {
+        return (
+          '<article class="committee-card">' +
+            '<div class="committee-role">' + esc(c.role) + ' &middot; ' + esc(c.dayJob) + '</div>' +
+            '<div class="committee-name">' + esc(c.name) + '</div>' +
+            '<p class="committee-notes">' + esc(c.notes) + '</p>' +
+          '</article>'
+        );
+      }).join('');
+
+      // Tea hut price list
+      document.getElementById('tea-hut-table').innerHTML = (data.club.teaHut || []).map(function (t) {
+        return '<tr><td>' + esc(t.item) + '</td><td>' + esc(t.price) + '</td></tr>';
+      }).join('');
+
+      // Ground info
+      var adm = data.club.admission;
+      document.getElementById('ground-info-dl').innerHTML =
+        '<dt>Ground</dt><dd>' + esc(data.club.ground) + ' &mdash; ' + esc(data.club.address) + '</dd>' +
+        '<dt>Admission</dt><dd>Adults ' + esc(adm.adults) + ' &middot; Concessions ' + esc(adm.concessions) + ' &middot; Programme ' + esc(adm.programme) + '</dd>' +
+        '<dt>Parking</dt><dd>' + esc(adm.parking) + '</dd>' +
+        '<dt>Clubhouse &amp; Away Minibus</dt><dd>' + esc(data.club.clubhouse) + '. ' + esc(data.club.awayTravel) + '</dd>' +
+        '<dt>Home / Away Kit</dt><dd>' + esc(data.club.colours) + ' (Home) &middot; ' + esc(data.club.awayKit) + ' (Away). Shirt sponsor: ' + esc(data.club.shirtSponsor) + '.</dd>' +
+        '<dt>Club Secretary</dt><dd>Harold Butterfield &middot; Tel: ' + esc(data.club.contactPhone) + '</dd>';
+
+      // Honours
+      document.getElementById('honours-list').innerHTML = (data.honours || []).map(function (h) {
+        return '<li><strong>' + esc(h.title) + ':</strong> ' + esc(h.years) + '</li>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 Key canonical dates so news, minutes, notices, and adverts stay consistent.
 
 - **1878** — The Canal Basin Inn established at Bank End Lock.
+- **1889** — Dregthorpe Albion F.C. ("The Mincemen") founded at Colliery Road; colours black and yellow, motto *Through Thick & Thin*.
 - **1894** — The Pithead Arms established at Pithead View.
 - **1926** — Beginning of recorded North Ward subsidence ledger (Arthur Thwaite's centenary lecture covers 1926–2026).
 - **1934** — Rationing / butcher diorama era depicted in Dregthorpe Mince Museum Room 2.

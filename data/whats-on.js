@@ -295,5 +295,42 @@ window.DREGTHORPE_PLACES = [
         body: "Young man at the Thursday drop-in got my bus pass renewal uploaded in ten minutes without making me feel daft about the password. He couldn't do anything about my 12-digit Report-It slip, which seems to be the same everywhere, but at least I got a dry seat for an hour."
       }
     ]
+  },
+  {
+    id: "dregthorpe-albion-fc",
+    name: "Dregthorpe Albion F.C. (Colliery Road Ground)",
+    category: "Sports & Leisure",
+    rankText: "#4 of 4 Things to do in Dregthorpe",
+    tagline: "Home of The Mincemen (Est. 1889). North Daleshire Senior League Division Two football on a notable three-foot slope.",
+    pageUrl: "albion.html",
+    address: "Colliery Road, Dregthorpe, DG1 (past the Leisure Centre, adjacent to the canal boundary)",
+    hours: "Alternate Saturdays (Aug–Apr) · Gates 13:15 · Kick-off 14:00 (subject to 09:00 pitch inspection)",
+    admission: "£4.00 adults · £2.00 concessions · £1.00 programme (cash only on turnstile)",
+    image: "images/albion/crest-embroidered.jpg",
+    imageCaption: "Dregthorpe Albion F.C. embroidered cloth crest — Est. 1889, Through Thick & Thin.",
+    reviews: [
+      {
+        reviewer: "Keith_W_Groundhopper",
+        location: "Doncaster",
+        contributions: 61,
+        helpfulVotes: 19,
+        rating: 3,
+        title: "Proper slope, cash turnstile, no Bovril after 65 mins",
+        dateOfVisit: "November 2026",
+        tripType: "Solo",
+        body: "Ticked off Colliery Road for the Kettlewick Athletic game in steady drizzle. The pitch drops a good three feet toward the canal end, which makes the second half much more watchable if you stand by the home dugout. Lady on the gate refused my debit card politely and pointed me to the Post Office cash counter. Tea hut ran out of Bovril on 65 minutes so had to make do with lukewarm tea and a packet of Keith Brisps' Beef Crisps. Honest Step 7 football for four quid."
+      },
+      {
+        reviewer: "Alan P.",
+        location: "Barnsley",
+        contributions: 18,
+        helpfulVotes: 9,
+        rating: 2,
+        title: "Wear wellies for the visitors' car park",
+        dateOfVisit: "December 2026",
+        tripType: "Friends",
+        body: "Came over with my brother-in-law for the Darfield match. Standing water across the shale apron by the gate soaked my left shoe before I'd even paid in. The substitutes' dugout roof has been patched with blue tarpaulin and cable ties, which held up better than the visitors' back four. Left on 88 minutes to catch the bus; no complaints about the pies."
+      }
+    ]
   }
 ];

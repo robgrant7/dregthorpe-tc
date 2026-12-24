@@ -13,7 +13,7 @@ Spatial geography also lives in `gis/dregthorpe.gpkg` / `gis/dregthorpe.qgz`. Th
 ## Key Streets & Sites
 - **Market Place** — Dregthorpe Town Hall (and iron notice slot at the Annexe), Post Office (last cash counter), M. Swallow Butchers, Wadsworth Ironmongery, Calder Valley Pharmacy, Kenyon & Co. Solicitors (above the pharmacy), Shear Elegance Salon.
 - **Market Street** — **Dregthorpe Library** (Branch No. 14, opened 1967; brick and pebbledash annex opposite the old bus bay; open Tue/Thu/Sat half-days; exterior book chute taped shut; dim microfiche reader; *Local Studies Box 14: North Ward Colliery Surveys 1966–70* noted as away at Wakefield Archives since 2019).
-- **Colliery Road** — Dregthorpe Leisure Centre (adjacent to bus depot; car park puddles right where drivers open their doors), Colliery Road Fisheries, Pithead News & Off-Licence, Dregthorpe Albion FC pitch (leans noticeably toward the canal end).
+- **Colliery Road** — Dregthorpe Leisure Centre (adjacent to bus depot; car park puddles right where drivers open their doors), Colliery Road Fisheries, Pithead News & Off-Licence, **Dregthorpe Albion F.C. (Colliery Road Ground)** — home of *The Mincemen* (Est. 1889, black & yellow hoops, motto *Through Thick & Thin*; pitch leans three feet toward the canal end; cash-only turnstile; tea hut on bottled gas; tarpaulin-patched dugout roof).
 - **Old Foundry Yard (Unit 4)** — Keith Brisps' Beef Crisps. Shutter sticks in cold weather.
 - **Calder Way Trading Estate** — Recently resurfaced commercial corridor; Calder Way Skips & Metals (Plot 3); Calder Logistics; temporary traffic lights for kerb edging.
 - **Abattoir Lane** — Old Weighbridge Annexe (Dregthorpe Mince Museum).
