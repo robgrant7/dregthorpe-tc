@@ -253,14 +253,14 @@ CLUB_INFO = {
         {
             "name": "2026–27 Replica Home Shirt",
             "price": "£28.00",
-            "image": "images/albion/shop-replica-shirt.svg",
+            "image": "images/albion/shop-replica-shirt.jpg",
             "details": "Black-and-yellow hooped polyester shirt with embroidered crest and Calder Way Skips & Metals sponsor. Adult sizes M, L, XL, XXL.",
             "availability": "Order via Secretary Harold Butterfield (2–3 week turnaround)",
         },
         {
             "name": "Knitted Black & Yellow Bar Scarf",
             "price": "£9.00",
-            "image": "images/albion/shop-scarf.svg",
+            "image": "images/albion/shop-scarf.jpg",
             "details": "Traditional heavyweight striped bar scarf with black fringed ends.",
             "availability": "In stock at the matchday cabin (cash only)",
         },
@@ -274,7 +274,7 @@ CLUB_INFO = {
         {
             "name": "Club Winter Bobble Hat",
             "price": "£10.00",
-            "image": "images/albion/shop-bobble-hat.svg",
+            "image": "images/albion/shop-bobble-hat.jpg",
             "details": "Black-and-yellow turn-up knitted winter hat with woven club badge. One size.",
             "availability": "Limited winter batch (6 remaining)",
         },

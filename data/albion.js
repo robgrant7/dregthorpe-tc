@@ -50,14 +50,14 @@ window.DREGTHORPE_ALBION = {
       {
         "name": "2026–27 Replica Home Shirt",
         "price": "£28.00",
-        "image": "images/albion/shop-replica-shirt.svg",
+        "image": "images/albion/shop-replica-shirt.jpg",
         "details": "Black-and-yellow hooped polyester shirt with embroidered crest and Calder Way Skips & Metals sponsor. Adult sizes M, L, XL, XXL.",
         "availability": "Order via Secretary Harold Butterfield (2–3 week turnaround)"
       },
       {
         "name": "Knitted Black & Yellow Bar Scarf",
         "price": "£9.00",
-        "image": "images/albion/shop-scarf.svg",
+        "image": "images/albion/shop-scarf.jpg",
         "details": "Traditional heavyweight striped bar scarf with black fringed ends.",
         "availability": "In stock at the matchday cabin (cash only)"
       },
@@ -71,7 +71,7 @@ window.DREGTHORPE_ALBION = {
       {
         "name": "Club Winter Bobble Hat",
         "price": "£10.00",
-        "image": "images/albion/shop-bobble-hat.svg",
+        "image": "images/albion/shop-bobble-hat.jpg",
         "details": "Black-and-yellow turn-up knitted winter hat with woven club badge. One size.",
         "availability": "Limited winter batch (6 remaining)"
       }
@@ -728,7 +728,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 13,
       "goals": 1,
       "notes": "Longest-serving player in the squad (debut 2013). Left-back who featured in the 2014 District Cup semi-final.",
-      "photo": null
+      "photo": "images/albion/players/03-daniel-hirst.jpg"
     },
     {
       "number": 4,
@@ -778,7 +778,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 2,
       "notes": "Composed central midfielder and regular taker of corners and free kicks. Signed 2022.",
-      "photo": null
+      "photo": "images/albion/players/08-faisal-raza.jpg"
     },
     {
       "number": 9,
@@ -798,7 +798,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 15,
       "goals": 0,
       "notes": "Hard-working attacking midfielder signed from Barnsley Sunday League in 2024.",
-      "photo": null
+      "photo": "images/albion/players/10-thomas-osei.jpg"
     },
     {
       "number": 11,
@@ -808,7 +808,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 12,
       "goals": 0,
       "notes": "Direct left winger entering his fourth season at Colliery Road.",
-      "photo": null
+      "photo": "images/albion/players/11-gary-north.jpg"
     },
     {
       "number": 12,
@@ -818,7 +818,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 0,
       "notes": "Young full-back who can operate on either flank. Promoted from the Reserves in 2024.",
-      "photo": null
+      "photo": "images/albion/players/12-thomas-craddock.jpg"
     },
     {
       "number": 13,
@@ -828,7 +828,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 3,
       "goals": 0,
       "notes": "Reserve goalkeeper who also turns out regularly for Albion Reserves at Pithead Recreation Ground.",
-      "photo": null
+      "photo": "images/albion/players/13-steven-noble.jpg"
     },
     {
       "number": 14,
@@ -838,7 +838,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 1,
       "notes": "Disciplined holding midfielder signed in 2025. Strong in the tackle on heavy winter pitches.",
-      "photo": null
+      "photo": "images/albion/players/14-michal-mazur.jpg"
     },
     {
       "number": 15,
@@ -848,7 +848,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 1,
       "notes": "Reliable squad midfielder with over 90 first-team appearances since 2020.",
-      "photo": null
+      "photo": "images/albion/players/15-anthony-thackray.jpg"
     },
     {
       "number": 16,
@@ -858,7 +858,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 2,
       "notes": "Physical centre-forward signed from Shafton Rovers in summer 2025.",
-      "photo": null
+      "photo": "images/albion/players/16-jonathan-thornton.jpg"
     },
     {
       "number": 17,
@@ -878,7 +878,7 @@ window.DREGTHORPE_ALBION = {
       "apps": 14,
       "goals": 1,
       "notes": "20-year-old academy and Reserves graduate promoted to the senior squad in September 2026.",
-      "photo": null
+      "photo": "images/albion/players/18-finley-mellor.jpg"
     }
   ],
   "committee": [
