@@ -2,6 +2,7 @@
 .github
 .gitignore
 .assetsignore
+.wrangler
 wrangler.jsonc
 worker.js
 db
@@ -11,6 +12,5 @@ lore
 lore-explorer
 editions
 tc-minutes
-AGENTS.md
-README.md
-USER_GUIDE.md
+sim
+*.md

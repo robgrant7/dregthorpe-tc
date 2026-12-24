@@ -40,15 +40,18 @@ jobs:
 
       - name: Run daily discrete-event tick
         id: tick
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          ARGS="--json-out /tmp/tick-summary.json"
-          if [ -n "${{ inputs.date }}" ]; then
-            ARGS="$ARGS --date ${{ inputs.date }}"
+          ARGS=(--json-out /tmp/tick-summary.json)
+          if [ -n "$INPUT_DATE" ]; then
+            ARGS+=(--date "$INPUT_DATE")
           fi
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          python scripts/tick.py $ARGS
+          python scripts/tick.py "${ARGS[@]}"
 
           python - <<'PY'
           import json, os

@@ -155,6 +155,8 @@ function jsonResponse(obj, status = 200, extraHeaders = {}) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+      "X-Robots-Tag": "noindex, nofollow",
       ...extraHeaders,
     },
   });
@@ -166,16 +168,29 @@ function htmlResponse(htmlStr, status = 200, extraHeaders = {}) {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
+      "Content-Security-Policy":
+        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "Referrer-Policy": "no-referrer",
       "X-Frame-Options": "DENY",
       "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
       ...extraHeaders,
     },
   });
 }
 
+function escapeHtmlAttr(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function loginPage(errorMsg = "") {
   const errHtml = errorMsg
-    ? `<div class="alert">${errorMsg.replace(/</g, "&lt;")}</div>`
+    ? `<div class="alert">${escapeHtmlAttr(errorMsg)}</div>`
     : "";
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -501,7 +516,7 @@ export default {
 
       if (!profile.email_verified || (profile.email || "").toLowerCase() !== allowedEmail) {
         return htmlResponse(
-          loginPage(`Access denied for ${profile.email || "unknown account"}. This private portal is restricted to ${allowedEmail}.`),
+          loginPage("Access denied. This private portal is restricted to the authorised curator account."),
           403
         );
       }
@@ -556,6 +571,10 @@ export default {
     }
 
     if (url.pathname === "/api/file" && request.method === "PUT") {
+      const reqOrigin = request.headers.get("Origin");
+      if (reqOrigin !== url.origin) {
+        return jsonResponse({ error: "Invalid request origin" }, 403);
+      }
       const body = await request.json().catch(() => null);
       if (!body || !ALLOWED_PATHS.has(body.path) || typeof body.content !== "string" || !body.sha) {
         return jsonResponse({ error: "Invalid request payload" }, 400);

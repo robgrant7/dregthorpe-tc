@@ -21,9 +21,6 @@
     document.head.appendChild(gaScript);
   }
 
-  // Update this single URL after deploying `lore-explorer/` with `npx wrangler deploy`
-  var LORE_EXPLORER_URL = 'https://dregthorpe-lore-explorer.workers.dev';
-
   var navItems = [
     { href: 'index.html', label: 'Home', fullLabel: 'Home', match: ['index.html', ''] },
     { href: 'news.html', label: 'News', fullLabel: 'Local News', match: ['news.html'] },
@@ -220,21 +217,12 @@
       'Disclaimer: Dregthorpe, North Daleshire, Dregthorpe Town Council, North Daleshire Constabulary, and all residents, councillors, businesses, notices, and reports on this website are works of fiction and satire. This is not a real UK local authority, police service, or public body; any resemblance to real persons (living or dead) or places is coincidental. Telephone numbers use Ofcom-reserved drama ranges (01632 960xxx / 07700 900xxx). On-site interactive forms do not store or transmit personal data.';
     footer.appendChild(p);
 
-    if (LORE_EXPLORER_URL) {
-      var clerkP = document.createElement('p');
-      clerkP.className = 'council-clerk-link';
-      var rssA = document.createElement('a');
-      rssA.href = '/rss.xml';
-      rssA.textContent = 'RSS Feed (Chronicle & Minutes)';
-      clerkP.appendChild(rssA);
-      clerkP.appendChild(document.createTextNode(' \u00b7 '));
-      var a = document.createElement('a');
-      a.href = LORE_EXPLORER_URL;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = "Town Clerk's Portal (Authorised Sign-In)";
-      clerkP.appendChild(a);
-      footer.appendChild(clerkP);
-    }
+    var rssP = document.createElement('p');
+    rssP.className = 'council-clerk-link';
+    var rssA = document.createElement('a');
+    rssA.href = '/rss.xml';
+    rssA.textContent = 'RSS Feed (Chronicle & Minutes)';
+    rssP.appendChild(rssA);
+    footer.appendChild(rssP);
   });
 })();
