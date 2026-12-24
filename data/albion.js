@@ -53,8 +53,10 @@ window.DREGTHORPE_ALBION = {
       }
     ],
     "contactPhone": "01632 960418",
-    "crestFlat": "images/albion/crest-flat.svg",
-    "crestEmbroidered": "images/albion/crest-embroidered.jpg"
+    "crestFlat": "images/albion/crest-flat.png",
+    "crestEmbroidered": "images/albion/crest-embroidered.jpg",
+    "matchPhoto": "images/albion/match-colliery-road.jpg",
+    "matchPhotoCaption": "Colliery Road Ground, 28 November 2026: Albion (black & yellow hoops) defending the canal-end goalmouth against Kettlewick Athletic on heavy mud with little remaining turf."
   },
   "summary": {
     "position": 10,
@@ -681,7 +683,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Warehouse Operative",
       "apps": 15,
       "goals": 0,
-      "notes": "First-choice keeper since 2019, largely because he owns two pairs of gloves and arrives by 13:15."
+      "notes": "Signed 2019 from Cudworth Colliery. Experienced shot-stopper and vocal organiser at set pieces.",
+      "photo": "images/albion/players/01-gary-riley.jpg"
     },
     {
       "number": 2,
@@ -690,7 +693,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Plumber",
       "apps": 16,
       "goals": 0,
-      "notes": "Dependable right-back; rarely beaten in standing water."
+      "notes": "Joined 2021. Steady right-back comfortable stepping into midfield when required.",
+      "photo": "images/albion/players/02-sam-naylor.jpg"
     },
     {
       "number": 3,
@@ -699,7 +703,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Plumber",
       "apps": 13,
       "goals": 1,
-      "notes": "Veteran left-back; last remaining survivor of the 2014 District Cup semi-final."
+      "notes": "Longest-serving player in the squad (debut 2013). Left-back who featured in the 2014 District Cup semi-final.",
+      "photo": null
     },
     {
       "number": 4,
@@ -708,16 +713,18 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Refuse Collector",
       "apps": 15,
       "goals": 1,
-      "notes": "Club captain. Organises the back four and collects subs in a biscuit tin."
+      "notes": "Club captain since 2022. Came through Albion Reserves and rarely misses a Saturday fixture.",
+      "photo": "images/albion/players/04-james-armitage.jpg"
     },
     {
       "number": 5,
       "name": "Callum Briggs",
       "position": "DEF",
-      "dayJob": "Commutes from Worsbrough",
+      "dayJob": "Worsbrough",
       "apps": 16,
       "goals": 1,
-      "notes": "Commanding centre-half. Headed the 81st-minute equaliser against Kettlewick Athletic."
+      "notes": "Strong aerial centre-half signed from Worsbrough Villa in 2024. Scored the late equaliser against Kettlewick Athletic.",
+      "photo": "images/albion/players/05-callum-briggs.jpg"
     },
     {
       "number": 6,
@@ -726,7 +733,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Skip Lorry Driver",
       "apps": 14,
       "goals": 0,
-      "notes": "Utility defender; drives for shirt sponsors Calder Way Skips & Metals."
+      "notes": "Versatile veteran defender able to cover centre-half or holding midfield.",
+      "photo": "images/albion/players/06-james-shaw.jpg"
     },
     {
       "number": 7,
@@ -735,7 +743,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Civil Service Admin Officer",
       "apps": 17,
       "goals": 3,
-      "notes": "Right midfielder with a flat cross into the six-yard box."
+      "notes": "Right-sided midfielder with good delivery from wide areas. Joined from Grimston Rovers in 2023.",
+      "photo": "images/albion/players/07-luke-birkett.jpg"
     },
     {
       "number": 8,
@@ -744,7 +753,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Primary School Teacher",
       "apps": 14,
       "goals": 2,
-      "notes": "Composed central midfielder and regular corner taker."
+      "notes": "Composed central midfielder and regular taker of corners and free kicks. Signed 2022.",
+      "photo": null
     },
     {
       "number": 9,
@@ -753,7 +763,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Taxi Driver",
       "apps": 16,
       "goals": 3,
-      "notes": "No-nonsense centre-forward; occasionally arrives five minutes before kick-off after a Barnsley fare."
+      "notes": "First-choice centre-forward and top scorer in 2025–26 with 14 league goals.",
+      "photo": "images/albion/players/09-shaun-newsome.jpg"
     },
     {
       "number": 10,
@@ -762,7 +773,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Bar & Kitchen Staff",
       "apps": 15,
       "goals": 0,
-      "notes": "Industrious attacking midfielder; best running uphill against the slope."
+      "notes": "Hard-working attacking midfielder signed from Barnsley Sunday League in 2024.",
+      "photo": null
     },
     {
       "number": 11,
@@ -771,7 +783,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Delivery Van Driver",
       "apps": 12,
       "goals": 0,
-      "notes": "Direct left winger who hugs the clinker touchline."
+      "notes": "Direct left winger entering his fourth season at Colliery Road.",
+      "photo": null
     },
     {
       "number": 12,
@@ -780,7 +793,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Leisure Centre Attendant",
       "apps": 14,
       "goals": 0,
-      "notes": "Full-back cover; occasionally brings spare towels from Colliery Road Leisure Centre."
+      "notes": "Young full-back who can operate on either flank. Promoted from the Reserves in 2024.",
+      "photo": null
     },
     {
       "number": 13,
@@ -789,7 +803,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Supermarket Assistant",
       "apps": 3,
       "goals": 0,
-      "notes": "Backup goalkeeper; availability subject to Saturday till rota."
+      "notes": "Reserve goalkeeper who also turns out regularly for Albion Reserves at Pithead Recreation Ground.",
+      "photo": null
     },
     {
       "number": 14,
@@ -798,7 +813,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Bus Driver",
       "apps": 14,
       "goals": 1,
-      "notes": "Steady holding midfielder; swaps shifts with Robert Firth for away fixtures."
+      "notes": "Disciplined holding midfielder signed in 2025. Strong in the tackle on heavy winter pitches.",
+      "photo": null
     },
     {
       "number": 15,
@@ -807,7 +823,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Council Admin Officer",
       "apps": 14,
       "goals": 1,
-      "notes": "Box-to-box squad midfielder; tidy on dry shale, cautious on mud."
+      "notes": "Reliable squad midfielder with over 90 first-team appearances since 2020.",
+      "photo": null
     },
     {
       "number": 16,
@@ -816,7 +833,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Delivery Van Driver",
       "apps": 14,
       "goals": 2,
-      "notes": "Physical target man off the bench."
+      "notes": "Physical centre-forward signed from Shafton Rovers in summer 2025.",
+      "photo": null
     },
     {
       "number": 17,
@@ -825,7 +843,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Factory Machine Operator",
       "apps": 16,
       "goals": 1,
-      "notes": "Lively forward; dangerous running downhill toward the canal end."
+      "notes": "Quick wide forward who came up through Dregthorpe youth football.",
+      "photo": null
     },
     {
       "number": 18,
@@ -834,7 +853,8 @@ window.DREGTHORPE_ALBION = {
       "dayJob": "Council Admin Officer",
       "apps": 14,
       "goals": 1,
-      "notes": "Promoted from Albion Reserves in September 2026."
+      "notes": "20-year-old academy and Reserves graduate promoted to the senior squad in September 2026.",
+      "photo": null
     }
   ],
   "committee": [
@@ -842,43 +862,43 @@ window.DREGTHORPE_ALBION = {
       "name": "Raymond Gaskell",
       "role": "Chairman",
       "dayJob": "Retired Steelworker",
-      "notes": "On the committee since 1984. Insists all four corner flags match before kick-off."
+      "notes": "Served on the committee since 1984 and as chairman since 2009. Former reserve-team full-back."
     },
     {
       "name": "Harold Butterfield",
       "role": "Club Secretary",
       "dayJob": "Council Admin Officer",
-      "notes": "Handles league paperwork, player registrations, and the £1 matchday programme (when the photocopier cooperates)."
+      "notes": "Handles league registrations, fixture correspondence, and matchday programme production."
     },
     {
       "name": "Brian Pickles",
       "role": "First-Team Manager",
       "dayJob": "Plasterer",
-      "notes": "Appointed 2023. Committed to 4-4-2 and playing down the canal-end slope in the second half."
+      "notes": "Appointed in May 2023 after four seasons managing Albion Reserves. Played over 250 games for the club in the 1990s."
     },
     {
       "name": "Robert Firth",
       "role": "Groundsman & Committee",
       "dayJob": "Bus Driver",
-      "notes": "Maintains the Colliery Road turf, red clinker surround, and the canal-end sump culvert between bus shifts."
+      "notes": "Looks after the Colliery Road playing surface, line marking, and canal-end drainage culvert."
     },
     {
       "name": "Andrew Marshall",
-      "role": "Touchline Linesman & Kit Maintenance",
+      "role": "Club Linesman & Maintenance",
       "dayJob": "NHS Staff Nurse",
-      "notes": "Runs the line on alternate Saturdays and patched the substitutes' dugout roof with tarpaulin and cable ties."
+      "notes": "Qualified club assistant referee; also coordinates general dugout and perimeter repairs."
     },
     {
       "name": "Maureen Firth",
       "role": "Tea Hut Steward",
       "dayJob": "Bar Staff",
-      "notes": "Oversees bottled gas supply, lukewarm tea, Bovril allocations, and Keith Brisps' Beef Crisps."
+      "notes": "Runs the matchday tea hut, refreshment stock, and club badge and scarf stall."
     },
     {
       "name": "Maureen Hinchliffe",
       "role": "Treasurer & Gatehouse",
       "dayJob": "Retired Postal Worker",
-      "notes": "Cash turnstile only (£4 adults, £2 concessions). Does not take contactless."
+      "notes": "Oversees club accounts, matchday cash turnstile, and annual league affiliation."
     }
   ],
   "honours": [
@@ -901,6 +921,28 @@ window.DREGTHORPE_ALBION = {
     {
       "title": "District Combination League (Reserves) Third Place",
       "years": "2018–19"
+    }
+  ],
+  "history": [
+    {
+      "era": "1889–1904",
+      "heading": "Formation & The Mincemen",
+      "body": "Dregthorpe Albion F.C. was founded in October 1889 at a meeting in the back room of The Canal Basin Inn by surface workers from Dregthorpe Colliery alongside apprentices from the town's pork and slaughterhouse yards off Abattoir Lane. The local press quickly dubbed the side 'The Mincemen'—a nickname that outlived the old abattoir by decades. Albion played their first fifteen seasons on rough pasture off Engine Lane, changing in a hired cart shed."
+    },
+    {
+      "era": "1904–1945",
+      "heading": "Move to Colliery Road & The Black and Yellow Hoops",
+      "body": "In 1904 the club secured a long-term tenancy on colliery-owned land along Colliery Road, backing onto the canal boundary. Efforts to level the pitch left a permanent three-foot fall toward the southern goalmouth that has shaped home matches ever since. Albion originally wore plain white cotton shirts before switching to black-and-yellow hoops in 1912 after coal dust proved impossible to launder out. Senior football was suspended during both World Wars, with the club reforming in 1919 and again in 1946."
+    },
+    {
+      "era": "1946–1983",
+      "heading": "Post-War Heyday & Silverware",
+      "body": "Backed by the National Coal Board welfare levy, the post-war decades marked Albion's strongest period. The club lifted the Barnsley & District Colliery Shield in 1954 and 1969 and finished runners-up in North Daleshire Senior League Division Two in 1963–64. The high-water mark arrived in April 1978, when Albion beat Staincross Miners 2–1 in the North Daleshire District Charity Cup final before a recorded gate of 310—still the club's post-war attendance record. After high winds removed the roof of the 1923 timber pavilion in 1961, brick dressing rooms were erected using salvaged foundry stock."
+    },
+    {
+      "era": "1984–Present",
+      "heading": "Pit Closure, Volunteers & Staying Afloat",
+      "body": "The loss of local colliery employment in the 1980s hit gate receipts and playing numbers hard, though Albion rallied to finish Division Two runners-up in 1991–92 and shared the league's Fair Play Plaque in 2004. While several neighbouring pit-village sides folded or merged over the past thirty years, Dregthorpe Albion has stayed independent through volunteer fundraising, a cash turnstile, and local shirt sponsorship from Calder Way Skips & Metals—still turning out at Colliery Road every other Saturday, Through Thick & Thin."
     }
   ]
 };

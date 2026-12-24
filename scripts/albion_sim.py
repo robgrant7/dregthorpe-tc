@@ -55,7 +55,7 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Raymond Gaskell",
         "position": "Chairman",
         "occupation_note": "Retired Steelworker",
-        "notes": "On the committee since 1984. Insists all four corner flags match before kick-off.",
+        "notes": "Served on the committee since 1984 and as chairman since 2009. Former reserve-team full-back.",
         "sort_order": 1,
     },
     {
@@ -63,7 +63,7 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Harold Butterfield",
         "position": "Club Secretary",
         "occupation_note": "Council Admin Officer",
-        "notes": "Handles league paperwork, player registrations, and the £1 matchday programme (when the photocopier cooperates).",
+        "notes": "Handles league registrations, fixture correspondence, and matchday programme production.",
         "sort_order": 2,
     },
     {
@@ -71,7 +71,7 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Brian Pickles",
         "position": "First-Team Manager",
         "occupation_note": "Plasterer",
-        "notes": "Appointed 2023. Committed to 4-4-2 and playing down the canal-end slope in the second half.",
+        "notes": "Appointed in May 2023 after four seasons managing Albion Reserves. Played over 250 games for the club in the 1990s.",
         "sort_order": 3,
     },
     {
@@ -79,15 +79,15 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Robert Firth",
         "position": "Groundsman & Committee",
         "occupation_note": "Bus Driver",
-        "notes": "Maintains the Colliery Road turf, red clinker surround, and the canal-end sump culvert between bus shifts.",
+        "notes": "Looks after the Colliery Road playing surface, line marking, and canal-end drainage culvert.",
         "sort_order": 4,
     },
     {
         "person_id": 825,
         "full_name": "Andrew Marshall",
-        "position": "Touchline Linesman & Kit Maintenance",
+        "position": "Club Linesman & Maintenance",
         "occupation_note": "NHS Staff Nurse",
-        "notes": "Runs the line on alternate Saturdays and patched the substitutes' dugout roof with tarpaulin and cable ties.",
+        "notes": "Qualified club assistant referee; also coordinates general dugout and perimeter repairs.",
         "sort_order": 5,
     },
     {
@@ -95,7 +95,7 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Maureen Firth",
         "position": "Tea Hut Steward",
         "occupation_note": "Bar Staff",
-        "notes": "Oversees bottled gas supply, lukewarm tea, Bovril allocations, and Keith Brisps' Beef Crisps.",
+        "notes": "Runs the matchday tea hut, refreshment stock, and club badge and scarf stall.",
         "sort_order": 6,
     },
     {
@@ -103,31 +103,31 @@ COMMITTEE_SEED: list[dict[str, Any]] = [
         "full_name": "Maureen Hinchliffe",
         "position": "Treasurer & Gatehouse",
         "occupation_note": "Retired Postal Worker",
-        "notes": "Cash turnstile only (£4 adults, £2 concessions). Does not take contactless.",
+        "notes": "Oversees club accounts, matchday cash turnstile, and annual league affiliation.",
         "sort_order": 7,
     },
 ]
 
 # Canonical first-team squad (linked to db/dregthorpe.db; Callum Briggs commutes from Worsbrough)
 SQUAD_SEED: list[dict[str, Any]] = [
-    {"person_id": 227, "full_name": "Gary Riley", "shirt_number": 1, "position": "GK", "occupation_note": "Warehouse Operative", "notes": "First-choice keeper since 2019, largely because he owns two pairs of gloves and arrives by 13:15."},
-    {"person_id": 31, "full_name": "Sam Naylor", "shirt_number": 2, "position": "DEF", "occupation_note": "Plumber", "notes": "Dependable right-back; rarely beaten in standing water."},
-    {"person_id": 147, "full_name": "Daniel Hirst", "shirt_number": 3, "position": "DEF", "occupation_note": "Plumber", "notes": "Veteran left-back; last remaining survivor of the 2014 District Cup semi-final."},
-    {"person_id": 185, "full_name": "James Armitage", "shirt_number": 4, "position": "DEF", "occupation_note": "Refuse Collector", "notes": "Club captain. Organises the back four and collects subs in a biscuit tin."},
-    {"person_id": None, "full_name": "Callum Briggs", "shirt_number": 5, "position": "DEF", "occupation_note": "Commutes from Worsbrough", "notes": "Commanding centre-half. Headed the 81st-minute equaliser against Kettlewick Athletic."},
-    {"person_id": 209, "full_name": "James Shaw", "shirt_number": 6, "position": "DEF", "occupation_note": "Skip Lorry Driver", "notes": "Utility defender; drives for shirt sponsors Calder Way Skips & Metals."},
-    {"person_id": 193, "full_name": "Luke Birkett", "shirt_number": 7, "position": "MID", "occupation_note": "Civil Service Admin Officer", "notes": "Right midfielder with a flat cross into the six-yard box."},
-    {"person_id": 124, "full_name": "Faisal Raza", "shirt_number": 8, "position": "MID", "occupation_note": "Primary School Teacher", "notes": "Composed central midfielder and regular corner taker."},
-    {"person_id": 140, "full_name": "Shaun Newsome", "shirt_number": 9, "position": "FWD", "occupation_note": "Taxi Driver", "notes": "No-nonsense centre-forward; occasionally arrives five minutes before kick-off after a Barnsley fare."},
-    {"person_id": 79, "full_name": "Thomas Osei", "shirt_number": 10, "position": "MID", "occupation_note": "Bar & Kitchen Staff", "notes": "Industrious attacking midfielder; best running uphill against the slope."},
-    {"person_id": 196, "full_name": "Gary North", "shirt_number": 11, "position": "MID", "occupation_note": "Delivery Van Driver", "notes": "Direct left winger who hugs the clinker touchline."},
-    {"person_id": 139, "full_name": "Thomas Craddock", "shirt_number": 12, "position": "DEF", "occupation_note": "Leisure Centre Attendant", "notes": "Full-back cover; occasionally brings spare towels from Colliery Road Leisure Centre."},
-    {"person_id": 218, "full_name": "Steven Noble", "shirt_number": 13, "position": "GK", "occupation_note": "Supermarket Assistant", "notes": "Backup goalkeeper; availability subject to Saturday till rota."},
-    {"person_id": 206, "full_name": "Michal Mazur", "shirt_number": 14, "position": "MID", "occupation_note": "Bus Driver", "notes": "Steady holding midfielder; swaps shifts with Robert Firth for away fixtures."},
-    {"person_id": 231, "full_name": "Anthony Thackray", "shirt_number": 15, "position": "MID", "occupation_note": "Council Admin Officer", "notes": "Box-to-box squad midfielder; tidy on dry shale, cautious on mud."},
-    {"person_id": 222, "full_name": "Jonathan Thornton", "shirt_number": 16, "position": "FWD", "occupation_note": "Delivery Van Driver", "notes": "Physical target man off the bench."},
-    {"person_id": 257, "full_name": "Craig Pilling", "shirt_number": 17, "position": "FWD", "occupation_note": "Factory Machine Operator", "notes": "Lively forward; dangerous running downhill toward the canal end."},
-    {"person_id": 38, "full_name": "Finley Mellor", "shirt_number": 18, "position": "MID", "occupation_note": "Council Admin Officer", "notes": "Promoted from Albion Reserves in September 2026."},
+    {"person_id": 227, "full_name": "Gary Riley", "shirt_number": 1, "position": "GK", "occupation_note": "Warehouse Operative", "notes": "Signed 2019 from Cudworth Colliery. Experienced shot-stopper and vocal organiser at set pieces."},
+    {"person_id": 31, "full_name": "Sam Naylor", "shirt_number": 2, "position": "DEF", "occupation_note": "Plumber", "notes": "Joined 2021. Steady right-back comfortable stepping into midfield when required."},
+    {"person_id": 147, "full_name": "Daniel Hirst", "shirt_number": 3, "position": "DEF", "occupation_note": "Plumber", "notes": "Longest-serving player in the squad (debut 2013). Left-back who featured in the 2014 District Cup semi-final."},
+    {"person_id": 185, "full_name": "James Armitage", "shirt_number": 4, "position": "DEF", "occupation_note": "Refuse Collector", "notes": "Club captain since 2022. Came through Albion Reserves and rarely misses a Saturday fixture."},
+    {"person_id": None, "full_name": "Callum Briggs", "shirt_number": 5, "position": "DEF", "occupation_note": "Worsbrough", "notes": "Strong aerial centre-half signed from Worsbrough Villa in 2024. Scored the late equaliser against Kettlewick Athletic."},
+    {"person_id": 209, "full_name": "James Shaw", "shirt_number": 6, "position": "DEF", "occupation_note": "Skip Lorry Driver", "notes": "Versatile veteran defender able to cover centre-half or holding midfield."},
+    {"person_id": 193, "full_name": "Luke Birkett", "shirt_number": 7, "position": "MID", "occupation_note": "Civil Service Admin Officer", "notes": "Right-sided midfielder with good delivery from wide areas. Joined from Grimston Rovers in 2023."},
+    {"person_id": 124, "full_name": "Faisal Raza", "shirt_number": 8, "position": "MID", "occupation_note": "Primary School Teacher", "notes": "Composed central midfielder and regular taker of corners and free kicks. Signed 2022."},
+    {"person_id": 140, "full_name": "Shaun Newsome", "shirt_number": 9, "position": "FWD", "occupation_note": "Taxi Driver", "notes": "First-choice centre-forward and top scorer in 2025–26 with 14 league goals."},
+    {"person_id": 79, "full_name": "Thomas Osei", "shirt_number": 10, "position": "MID", "occupation_note": "Bar & Kitchen Staff", "notes": "Hard-working attacking midfielder signed from Barnsley Sunday League in 2024."},
+    {"person_id": 196, "full_name": "Gary North", "shirt_number": 11, "position": "MID", "occupation_note": "Delivery Van Driver", "notes": "Direct left winger entering his fourth season at Colliery Road."},
+    {"person_id": 139, "full_name": "Thomas Craddock", "shirt_number": 12, "position": "DEF", "occupation_note": "Leisure Centre Attendant", "notes": "Young full-back who can operate on either flank. Promoted from the Reserves in 2024."},
+    {"person_id": 218, "full_name": "Steven Noble", "shirt_number": 13, "position": "GK", "occupation_note": "Supermarket Assistant", "notes": "Reserve goalkeeper who also turns out regularly for Albion Reserves at Pithead Recreation Ground."},
+    {"person_id": 206, "full_name": "Michal Mazur", "shirt_number": 14, "position": "MID", "occupation_note": "Bus Driver", "notes": "Disciplined holding midfielder signed in 2025. Strong in the tackle on heavy winter pitches."},
+    {"person_id": 231, "full_name": "Anthony Thackray", "shirt_number": 15, "position": "MID", "occupation_note": "Council Admin Officer", "notes": "Reliable squad midfielder with over 90 first-team appearances since 2020."},
+    {"person_id": 222, "full_name": "Jonathan Thornton", "shirt_number": 16, "position": "FWD", "occupation_note": "Delivery Van Driver", "notes": "Physical centre-forward signed from Shafton Rovers in summer 2025."},
+    {"person_id": 257, "full_name": "Craig Pilling", "shirt_number": 17, "position": "FWD", "occupation_note": "Factory Machine Operator", "notes": "Quick wide forward who came up through Dregthorpe youth football."},
+    {"person_id": 38, "full_name": "Finley Mellor", "shirt_number": 18, "position": "MID", "occupation_note": "Council Admin Officer", "notes": "20-year-old academy and Reserves graduate promoted to the senior squad in September 2026."},
 ]
 
 # Canonical match overrides so history aligns exactly with data/news.js & lore/THREADS.md
@@ -198,6 +198,29 @@ HONOURS_LIST = [
     {"title": "District Combination League (Reserves) Third Place", "years": "2018–19"},
 ]
 
+CLUB_HISTORY = [
+    {
+        "era": "1889–1904",
+        "heading": "Formation & The Mincemen",
+        "body": "Dregthorpe Albion F.C. was founded in October 1889 at a meeting in the back room of The Canal Basin Inn by surface workers from Dregthorpe Colliery alongside apprentices from the town's pork and slaughterhouse yards off Abattoir Lane. The local press quickly dubbed the side 'The Mincemen'—a nickname that outlived the old abattoir by decades. Albion played their first fifteen seasons on rough pasture off Engine Lane, changing in a hired cart shed.",
+    },
+    {
+        "era": "1904–1945",
+        "heading": "Move to Colliery Road & The Black and Yellow Hoops",
+        "body": "In 1904 the club secured a long-term tenancy on colliery-owned land along Colliery Road, backing onto the canal boundary. Efforts to level the pitch left a permanent three-foot fall toward the southern goalmouth that has shaped home matches ever since. Albion originally wore plain white cotton shirts before switching to black-and-yellow hoops in 1912 after coal dust proved impossible to launder out. Senior football was suspended during both World Wars, with the club reforming in 1919 and again in 1946.",
+    },
+    {
+        "era": "1946–1983",
+        "heading": "Post-War Heyday & Silverware",
+        "body": "Backed by the National Coal Board welfare levy, the post-war decades marked Albion's strongest period. The club lifted the Barnsley & District Colliery Shield in 1954 and 1969 and finished runners-up in North Daleshire Senior League Division Two in 1963–64. The high-water mark arrived in April 1978, when Albion beat Staincross Miners 2–1 in the North Daleshire District Charity Cup final before a recorded gate of 310—still the club's post-war attendance record. After high winds removed the roof of the 1923 timber pavilion in 1961, brick dressing rooms were erected using salvaged foundry stock.",
+    },
+    {
+        "era": "1984–Present",
+        "heading": "Pit Closure, Volunteers & Staying Afloat",
+        "body": "The loss of local colliery employment in the 1980s hit gate receipts and playing numbers hard, though Albion rallied to finish Division Two runners-up in 1991–92 and shared the league's Fair Play Plaque in 2004. While several neighbouring pit-village sides folded or merged over the past thirty years, Dregthorpe Albion has stayed independent through volunteer fundraising, a cash turnstile, and local shirt sponsorship from Calder Way Skips & Metals—still turning out at Colliery Road every other Saturday, Through Thick & Thin.",
+    },
+]
+
 CLUB_INFO = {
     "name": "Dregthorpe Albion F.C.",
     "nickname": "The Mincemen",
@@ -227,8 +250,10 @@ CLUB_INFO = {
         {"item": "Knitted Black & Yellow Scarf", "price": "£9.00"},
     ],
     "contactPhone": "01632 960418",
-    "crestFlat": "images/albion/crest-flat.svg",
+    "crestFlat": "images/albion/crest-flat.png",
     "crestEmbroidered": "images/albion/crest-embroidered.jpg",
+    "matchPhoto": "images/albion/match-colliery-road.jpg",
+    "matchPhotoCaption": "Colliery Road Ground, 28 November 2026: Albion (black & yellow hoops) defending the canal-end goalmouth against Kettlewick Athletic on heavy mud with little remaining turf.",
 }
 
 
@@ -753,6 +778,12 @@ def export_albion_js(
         ).fetchall()
     ]
 
+    def _player_photo(num: int | None, full_name: str) -> str | None:
+        slug = "-".join(full_name.lower().split())
+        prefix = f"{int(num):02d}" if num is not None else "00"
+        rel = f"images/albion/players/{prefix}-{slug}.jpg"
+        return rel if (ROOT / rel).exists() else None
+
     squad = [
         {
             "number": r["shirt_number"],
@@ -762,6 +793,7 @@ def export_albion_js(
             "apps": r["appearances"],
             "goals": r["goals"],
             "notes": r["notes"] or "",
+            "photo": _player_photo(r["shirt_number"], r["full_name"]),
         }
         for r in conn.execute(
             """
@@ -794,6 +826,7 @@ def export_albion_js(
         "squad": squad,
         "committee": committee,
         "honours": HONOURS_LIST,
+        "history": CLUB_HISTORY,
     }
 
     out_path.write_text(
@@ -807,17 +840,47 @@ def export_albion_js(
     return payload
 
 
+def sync_squad_bios(conn: sqlite3.Connection) -> int:
+    """Update notes/occupation_note for existing squad & committee rows from canonical seeds."""
+    updated = 0
+    for c in COMMITTEE_SEED:
+        cur = conn.execute(
+            """
+            UPDATE albion_squad
+            SET position = ?, occupation_note = ?, notes = ?
+            WHERE role_type = 'committee' AND full_name = ?
+            """,
+            (c["position"], c["occupation_note"], c["notes"], c["full_name"]),
+        )
+        updated += cur.rowcount
+    for p in SQUAD_SEED:
+        cur = conn.execute(
+            """
+            UPDATE albion_squad
+            SET position = ?, occupation_note = ?, notes = ?
+            WHERE role_type = 'player' AND full_name = ?
+            """,
+            (p["position"], p["occupation_note"], p["notes"], p["full_name"]),
+        )
+        updated += cur.rowcount
+    return updated
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Dregthorpe Albion F.C. League & Squad Simulator")
     parser.add_argument("--date", default="2026-12-24", help="Simulation date YYYY-MM-DD")
     parser.add_argument("--db", default=str(DEFAULT_DB), help="Path to SQLite database")
     parser.add_argument("--dry-run", action="store_true", help="Preview without committing")
+    parser.add_argument("--sync-bios", action="store_true", help="Refresh squad/committee bios in DB and re-export")
     args = parser.parse_args()
 
     as_of = datetime.date.fromisoformat(args.date)
     conn = sqlite3.connect(args.db)
     conn.row_factory = sqlite3.Row
     try:
+        if args.sync_bios:
+            n = sync_squad_bios(conn)
+            print(f"Synced {n} squad/committee bio(s).")
         changes = advance_albion(conn, as_of=as_of, dry_run=args.dry_run, export_files=True)
         if not args.dry_run:
             conn.commit()

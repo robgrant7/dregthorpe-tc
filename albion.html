@@ -526,6 +526,104 @@
       line-height: 1.46;
     }
 
+    /* Recent Match Photo */
+    .match-photo-figure {
+      margin: 0 0 1.45rem;
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      border-top: 4px solid var(--albion-black);
+      padding: 0.7rem;
+    }
+
+    .match-photo-figure img {
+      display: block;
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      border: 1px solid #b8b2a4;
+    }
+
+    .match-photo-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.79rem;
+      color: var(--slate-mid);
+      line-height: 1.45;
+    }
+
+    /* Player Avatar in Squad Table */
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .player-avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--albion-black);
+      background-color: #dcd8ce;
+      display: block;
+    }
+
+    .player-avatar-fallback {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 2px solid var(--albion-black);
+      background-color: var(--albion-charcoal);
+      color: var(--albion-gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Club History Timeline */
+    .history-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .history-era {
+      background-color: #f7f4ec;
+      border: 1px solid #cbc5b7;
+      border-left: 4px solid var(--albion-black);
+      padding: 0.9rem 1.1rem;
+    }
+
+    .history-era-tag {
+      display: inline-block;
+      background-color: var(--albion-black);
+      color: var(--albion-gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.12rem 0.48rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .history-era h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      color: var(--soot);
+    }
+
+    .history-era p {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.58;
+      color: var(--slate-dark);
+    }
+
     /* Honours & Ground Info */
     .honours-list {
       margin: 0;
@@ -610,7 +708,7 @@
     <header class="club-masthead">
       <div class="club-masthead-inner">
         <div class="club-crest">
-          <img src="images/albion/crest-flat.svg" alt="Dregthorpe Albion F.C. Crest — Est. 1889, Through Thick and Thin">
+          <img src="images/albion/crest-flat.png" alt="Dregthorpe Albion F.C. Crest — Est. 1889, Through Thick and Thin">
         </div>
         <div class="club-title-block">
           <p class="club-kicker">Est. 1889 &middot; North Daleshire Senior League Div 2</p>
@@ -632,6 +730,7 @@
       <a href="#table">League Table</a>
       <a href="#squad">First-Team Squad</a>
       <a href="#committee">Committee</a>
+      <a href="#history">Club History</a>
       <a href="#ground">Ground &amp; Tea Hut</a>
     </div>
 
@@ -642,6 +741,11 @@
       </div>
 
       <section class="summary-strip" id="albion-summary" aria-label="Season snapshot"></section>
+
+      <figure class="match-photo-figure" id="match-photo-figure">
+        <img id="match-photo-img" src="images/albion/match-colliery-road.jpg" alt="Dregthorpe Albion F.C. match action at Colliery Road Ground">
+        <figcaption id="match-photo-caption"></figcaption>
+      </figure>
 
       <h2 class="section-heading" id="fixtures">
         Fixtures &amp; Recent Results
@@ -708,6 +812,12 @@
         <span class="sub-tag">Volunteers</span>
       </h2>
       <div class="committee-grid" id="committee-grid"></div>
+
+      <h2 class="section-heading" id="history">
+        Club History (1889&ndash;Present)
+        <span class="sub-tag">137 Years at Colliery Road</span>
+      </h2>
+      <div class="history-list" id="history-list"></div>
 
       <h2 class="section-heading" id="ground">
         Colliery Road Ground, Tea Hut &amp; Honours
@@ -861,12 +971,28 @@
         );
       }).join('');
 
+      // Match photo caption
+      var mpCap = document.getElementById('match-photo-caption');
+      if (mpCap && data.club.matchPhotoCaption) {
+        mpCap.textContent = data.club.matchPhotoCaption;
+      }
+
       // Squad table
       document.getElementById('squad-table-body').innerHTML = (data.squad || []).map(function (p) {
+        var initials = String(p.name || '')
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(function (w) { return w[0]; })
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        var imgHtml = p.photo
+          ? '<img class="player-avatar" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">'
+          : '<span class="player-avatar-fallback" aria-hidden="true">' + esc(initials) + '</span>';
         return (
           '<tr>' +
             '<td class="num">' + esc(p.number) + '</td>' +
-            '<td><strong>' + esc(p.name) + '</strong></td>' +
+            '<td><div class="player-cell">' + imgHtml + '<strong>' + esc(p.name) + '</strong></div></td>' +
             '<td><span class="pos-badge">' + esc(p.position) + '</span></td>' +
             '<td class="num">' + esc(p.apps) + '</td>' +
             '<td class="num">' + esc(p.goals) + '</td>' +
@@ -900,6 +1026,17 @@
         '<dt>Clubhouse &amp; Away Minibus</dt><dd>' + esc(data.club.clubhouse) + '. ' + esc(data.club.awayTravel) + '</dd>' +
         '<dt>Home / Away Kit</dt><dd>' + esc(data.club.colours) + ' (Home) &middot; ' + esc(data.club.awayKit) + ' (Away). Shirt sponsor: ' + esc(data.club.shirtSponsor) + '.</dd>' +
         '<dt>Club Secretary</dt><dd>Harold Butterfield &middot; Tel: ' + esc(data.club.contactPhone) + '</dd>';
+
+      // Club history
+      document.getElementById('history-list').innerHTML = (data.history || []).map(function (h) {
+        return (
+          '<article class="history-era">' +
+            '<span class="history-era-tag">' + esc(h.era) + '</span>' +
+            '<h3>' + esc(h.heading) + '</h3>' +
+            '<p>' + esc(h.body) + '</p>' +
+          '</article>'
+        );
+      }).join('');
 
       // Honours
       document.getElementById('honours-list').innerHTML = (data.honours || []).map(function (h) {
