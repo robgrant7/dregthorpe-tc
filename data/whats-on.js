@@ -40,7 +40,7 @@ window.DREGTHORPE_PLACES = [
     id: "dregthorpe-leisure-centre",
     name: "Dregthorpe Leisure Centre",
     category: "Sports & Leisure",
-    rankText: "#1 of 2 Things to do in Dregthorpe",
+    rankText: "#1 of 3 Things to do in Dregthorpe",
     tagline: "Municipal swimming, badminton, and brisk recuperation since 1974.",
     pageUrl: "leisure-centre.html",
     address: "Colliery Road, Dregthorpe (adjacent to the bus depot)",
@@ -146,7 +146,7 @@ window.DREGTHORPE_PLACES = [
     id: "dregthorpe-mince-museum",
     name: "Dregthorpe Mince Museum",
     category: "Museums & Heritage",
-    rankText: "#2 of 2 Things to do in Dregthorpe",
+    rankText: "#2 of 3 Things to do in Dregthorpe",
     tagline: "Bringing the story of mince in the town to life.",
     pageUrl: "mince-museum.html",
     address: "Old Weighbridge Annexe, Off Abattoir Lane, Dregthorpe",
@@ -209,6 +209,90 @@ window.DREGTHORPE_PLACES = [
         dateOfVisit: "September 2026",
         tripType: "Friends",
         body: "At least it doesn't pretend to be anything it isn't. Four damp rooms, a glass case of historical minced-meat tins, and a laminated map of every butcher that went bust between 1978 and 1991. Refused to buy the £1 booklet out of principle, which the curator seemed to respect."
+      }
+    ]
+  },
+  {
+    id: "dregthorpe-library",
+    name: "Dregthorpe Library",
+    category: "Civic & Libraries",
+    rankText: "#3 of 3 Things to do in Dregthorpe",
+    tagline: "Lending books, public terminals, and quiet shelter off Market Street since 1967.",
+    pageUrl: "library.html",
+    address: "Market Street, Dregthorpe (opposite the old bus bay)",
+    hours: "Tue 10:00–13:00 · Thu 13:30–16:30 · Sat 09:30–12:00 · Closed Mon, Wed, Fri & Sun",
+    admission: "Free entry & membership · Printing 15p B&W (exact change)",
+    image: "images/reviews/library-exterior.jpg",
+    imageCaption: "Exterior of Dregthorpe Library on Market Street, photographed shortly before Tuesday opening.",
+    gallery: [
+      {
+        src: "images/reviews/library-exterior.jpg",
+        caption: "Exterior of Dregthorpe Library on Market Street, photographed shortly before Tuesday opening."
+      },
+      {
+        src: "images/library/reading-room.jpg",
+        caption: "Main reading room, jigsaw table, and public computer terminals along the rear wall."
+      },
+      {
+        src: "images/library/local-studies.jpg",
+        caption: "Local Studies corner with the microfiche reader and bound parish directories."
+      }
+    ],
+    reviews: [
+      {
+        reviewer: "Kenneth M.",
+        location: "Dregthorpe",
+        contributions: 11,
+        helpfulVotes: 14,
+        rating: 3,
+        title: "Warm radiator, decent crime section",
+        dateOfVisit: "December 2026",
+        tripType: "Solo",
+        body: "Glad it's still open at all, even if you have to remember which afternoons it unlocks. The radiator by the biographies is reliably hot and nobody bothers you while you read the Yorkshire Post. Knocked two off because the printer jammed halfway through my gas bill and the girl on the desk didn't have a 5p piece for my change."
+      },
+      {
+        reviewer: "Valerie_S_54",
+        location: "Barnsley",
+        contributions: 24,
+        helpfulVotes: 9,
+        rating: 3,
+        title: "Useful local history corner",
+        dateOfVisit: "November 2026",
+        tripType: "Solo",
+        body: "Came over in the drizzle to check a 1971 electoral roll for my grandad's old terrace. The microfiche bulb takes a good five minutes to warm up and hums slightly, but the librarian knew straight away which drawer it was in. Ended up sitting at the jigsaw table for half an hour waiting for the rain to ease off. Two sky pieces are still missing on the Scarborough harbour puzzle."
+      },
+      {
+        reviewer: "Claire T.",
+        location: "Dregthorpe",
+        contributions: 7,
+        helpfulVotes: 8,
+        rating: 2,
+        title: "Very brisk Rhyme Time",
+        dateOfVisit: "November 2026",
+        tripType: "Family",
+        body: "Took the little one on Tuesday morning. Started at 10:30 sharp, got through six songs at a fair lick, and the mats were rolled up and stacked by 10:52 so the regulars could get back to the papers. Can't complain for free, though the exterior book drop is still taped shut."
+      },
+      {
+        reviewer: "G. Armitage",
+        location: "Wakefield",
+        contributions: 16,
+        helpfulVotes: 11,
+        rating: 2,
+        title: "Tried to check Box 14",
+        dateOfVisit: "October 2026",
+        tripType: "Solo",
+        body: "Clean enough and very quiet. Asked to see the 1966–70 North Ward colliery survey folder listed in the card index and was told it's been at Wakefield Archives for conservation since 2019. Fair enough, though Wakefield didn't seem to know about it either when I rang them. Picked up two brown recycling sacks on the way out so not a wasted trip."
+      },
+      {
+        reviewer: "Mavis H.",
+        location: "Dregthorpe",
+        contributions: 5,
+        helpfulVotes: 12,
+        rating: 3,
+        title: "Thursday help desk sorted my bus pass",
+        dateOfVisit: "December 2026",
+        tripType: "Solo",
+        body: "Young man at the Thursday drop-in got my bus pass renewal uploaded in ten minutes without making me feel daft about the password. He couldn't do anything about my 12-digit Report-It slip, which seems to be the same everywhere, but at least I got a dry seat for an hour."
       }
     ]
   }

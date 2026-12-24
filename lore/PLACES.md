@@ -12,6 +12,7 @@ Spatial geography also lives in `gis/dregthorpe.gpkg` / `gis/dregthorpe.qgz`. Th
 
 ## Key Streets & Sites
 - **Market Place** — Dregthorpe Town Hall (and iron notice slot at the Annexe), Post Office (last cash counter), M. Swallow Butchers, Wadsworth Ironmongery, Calder Valley Pharmacy, Kenyon & Co. Solicitors (above the pharmacy), Shear Elegance Salon.
+- **Market Street** — **Dregthorpe Library** (Branch No. 14, opened 1967; brick and pebbledash annex opposite the old bus bay; open Tue/Thu/Sat half-days; exterior book chute taped shut; dim microfiche reader; *Local Studies Box 14: North Ward Colliery Surveys 1966–70* noted as away at Wakefield Archives since 2019).
 - **Colliery Road** — Dregthorpe Leisure Centre (adjacent to bus depot; car park puddles right where drivers open their doors), Colliery Road Fisheries, Pithead News & Off-Licence, Dregthorpe Albion FC pitch (leans noticeably toward the canal end).
 - **Old Foundry Yard (Unit 4)** — Keith Brisps' Beef Crisps. Shutter sticks in cold weather.
 - **Calder Way Trading Estate** — Recently resurfaced commercial corridor; Calder Way Skips & Metals (Plot 3); Calder Logistics; temporary traffic lights for kerb edging.
@@ -20,6 +21,8 @@ Spatial geography also lives in `gis/dregthorpe.gpkg` / `gis/dregthorpe.qgz`. Th
 - **Slag Heap Lane** — North Ward; No. 14 is explicitly off-limits to A. J. Crump.
 - **Aldi Roundabout** — Site of the £9,500 stainless-steel textile heritage sculpture.
 - **Old Spoil Tip** — Off-road bikes; skylark habitat cited to refuse Cricket Club sightscreen sockets; unmarked battleship-grey steel hatch near the adjacent B6680 Slack Hill verge (disowned by all utilities, yet kept strimmed and oiled by persons unknown).
+- **Barrow Road & The Balk** — Uninscribed gritstone boundary marker ("mere stone") sitting 18 inches inside a Highways visibility splay that contractors repeatedly fail to move; adjacent sits *The Balk*, a triangular half-acre of hawthorn and bramble excluded from every Local Plan since 1947 under *Unspecified Drainage / Historic Covenant*.
+- **Bank End Lock & Lower Sluice** — Site of The Canal Basin Inn (est. 1878), the repeatedly re-chiselled parapet brick, a persistent crescent mat of duckweed below the lower sluice, and an obsolete 1954 parish bye-law prohibiting wading below the weir *"irrespective of water depth."*
 
 ## Canonical GIS Road Network (`gis/dregthorpe.gpkg`)
 - **A6716** — Bridge Street, Ironworks Road, Station Street, Wold Lane

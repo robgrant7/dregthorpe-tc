@@ -6,10 +6,12 @@ Key canonical dates so news, minutes, notices, and adverts stay consistent.
 - **1894** — The Pithead Arms established at Pithead View.
 - **1926** — Beginning of recorded North Ward subsidence ledger (Arthur Thwaite's centenary lecture covers 1926–2026).
 - **1934** — Rationing / butcher diorama era depicted in Dregthorpe Mince Museum Room 2.
+- **1947** — Triangular half-acre of hawthorn and bramble off Barrow Road (*The Balk*) excluded from the post-war Local Plan under *"Unspecified Drainage / Historic Covenant"* (retained in every subsequent plan).
 - **1952** — Industrial mincer now exhibited at Dregthorpe Mince Museum manufactured.
-- **1954** — M. Swallow (Market Place Butchers) established.
+- **1954** — M. Swallow (Market Place Butchers) established; obsolete parish canal bye-law enacted prohibiting wading below Bank End Lock weir *"irrespective of water depth."*
 - **1962** — First annual **Slack Hill Scuttle Run** held on Easter Monday (imperial half-hundredweight haul up B6680 Slack Hill).
 - **1963** — Gallowgate Monumental Masons & House Clearances established.
+- **1967** — Dregthorpe Library (Branch No. 14) opens on Market Street.
 - **1968** — Old No. 3 Colliery Shaft beneath the North Ward slope sealed with a 12-foot reinforced concrete plug.
 - **1974** — Abolition of Dregthorpe Urban District Council; Dregthorpe Leisure Centre opens on Colliery Road; K. & A. Brisps Ltd. (Keith Brisps' Beef Crisps) begins frying at Unit 4, Old Foundry Yard.
 - **1976** — Dregthorpe resident Michael Stringer (Sidings Drive) wins the Yorkshire regional heat of BBC's *It's a Knockout* with the Barnsley & District team.

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dregthorpe Library &mdash; Dregthorpe Town Council</title>
+  <meta name="description" content="Official page for Dregthorpe Branch Library, Market Street. Opening hours, public PCs and printing, Local Studies microfiche archive, Digital Help Desk, and Rhyme Time.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dregthorpe Town Council">
+  <meta property="og:title" content="Dregthorpe Library &mdash; Dregthorpe Town Council">
+  <meta property="og:description" content="Official page for Dregthorpe Branch Library, Market Street. Opening hours, public PCs and printing, Local Studies microfiche archive, Digital Help Desk, and Rhyme Time.">
+  <meta property="og:url" content="https://dregthorpetowncouncil.org.uk/library.html">
+  <meta property="og:image" content="https://dregthorpetowncouncil.org.uk/images/reviews/library-exterior.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@dregthorpe">
+  <meta name="twitter:title" content="Dregthorpe Library &mdash; Dregthorpe Town Council">
+  <meta name="twitter:description" content="Official page for Dregthorpe Branch Library, Market Street. Opening hours, public PCs and printing, Local Studies microfiche archive, Digital Help Desk, and Rhyme Time.">
+  <meta name="twitter:image" content="https://dregthorpetowncouncil.org.uk/images/reviews/library-exterior.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Dregthorpe Town Council &amp; The Dregthorpe Chronicle" href="https://dregthorpetowncouncil.org.uk/rss.xml">
+  <style>
+    :root {
+      --soot: #1b1a18;
+      --slate-dark: #2a2926;
+      --slate-mid: #474540;
+      --slate-muted: #66635c;
+      --gritstone: #d6d1c6;
+      --gritstone-light: #e7e3d9;
+      --parchment: #f4f1ea;
+      --paper: #faf8f3;
+      --oxblood: #6e261d;
+      --oxblood-dark: #4f1a13;
+      --brass: #9e8249;
+      --baize: #2c382f;
+      --baize-dark: #1f2822;
+      --baize-soft: #eef2ee;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #d8d4ca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--soot);
+      background-color: #d8d4ca;
+      background-image:
+        radial-gradient(rgba(27, 26, 24, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #cfcbc0 0%, #dcd8cf 320px, #d3cfc4 100%);
+      background-size: 16px 16px, 100% 100%;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gov-utility-bar {
+      background-color: var(--soot);
+      color: #c5c0b4;
+      font-size: 0.78rem;
+      border-bottom: 3px solid var(--oxblood);
+    }
+
+    .gov-utility-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.45rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border-left: 1px solid #bcb6a8;
+      border-right: 1px solid #bcb6a8;
+      box-shadow: 0 2px 14px rgba(27, 26, 24, 0.12);
+    }
+
+    .masthead {
+      background-color: var(--parchment);
+      border-bottom: 1px solid var(--gritstone);
+      padding: 1.75rem 2.25rem 1.6rem;
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .crest-frame {
+      flex: 0 0 auto;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--parchment);
+    }
+
+    .crest-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .masthead-titles h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--soot);
+      line-height: 1.15;
+    }
+
+    .masthead-motto {
+      margin: 0.3rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--oxblood);
+    }
+
+    .masthead-address {
+      margin: 0.45rem 0 0;
+      font-size: 0.84rem;
+      color: var(--slate-mid);
+    }
+
+    .council-nav {
+      background-color: var(--slate-dark);
+      border-bottom: 3px solid var(--brass);
+      padding: 0 1.4rem;
+    }
+
+    .council-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .council-nav a {
+      display: block;
+      padding: 0.65rem 0.8rem;
+      color: #dedad0;
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+
+    /* Library Banner */
+    .lib-banner {
+      background-color: var(--baize);
+      color: #f4f1ea;
+      border-bottom: 4px solid var(--brass);
+      padding: 1.55rem 2.25rem;
+    }
+
+    .lib-kicker {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d6c39b;
+    }
+
+    .lib-banner h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      color: #faf8f3;
+      line-height: 1.18;
+    }
+
+    .lib-banner-sub {
+      margin: 0.38rem 0 0;
+      font-size: 0.9rem;
+      color: #dad6cb;
+    }
+
+    .lib-subnav {
+      background-color: var(--baize-dark);
+      padding: 0.55rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1.25rem;
+      border-bottom: 1px solid #3c4b40;
+    }
+
+    .lib-subnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.1rem;
+    }
+
+    .lib-subnav a {
+      color: #d8d4c8;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .lib-subnav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .lib-reviews-link {
+      background-color: var(--oxblood);
+      color: #faf8f3 !important;
+      padding: 0.28rem 0.7rem;
+      border: 1px solid #8c3a2f;
+      font-size: 0.76rem !important;
+    }
+
+    .lib-reviews-link:hover {
+      background-color: var(--oxblood-dark);
+      text-decoration: none !important;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 1.85rem 2.25rem 2.4rem;
+    }
+
+    .main-content h3 {
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--baize);
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--soot);
+    }
+
+    .main-content h3:first-of-type {
+      margin-top: 1.35rem;
+    }
+
+    .main-content p {
+      margin: 0 0 0.9rem;
+      font-size: 0.93rem;
+      color: #262522;
+    }
+
+    .branch-notice {
+      background-color: #f3efe4;
+      border: 1px solid #c9c1b1;
+      border-left: 4px solid var(--oxblood);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .branch-notice-title {
+      margin: 0 0 0.35rem !important;
+      font-family: var(--font-mono);
+      font-size: 0.75rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--oxblood) !important;
+    }
+
+    .branch-notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    .info-box {
+      background-color: var(--parchment);
+      border: 1px solid var(--gritstone);
+      border-top: 3px solid var(--baize);
+      padding: 1rem 1.15rem;
+    }
+
+    .info-box h4 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--baize-dark);
+    }
+
+    .info-dl {
+      margin: 0;
+      font-size: 0.84rem;
+    }
+
+    .info-dl dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-muted);
+      margin-top: 0.65rem;
+    }
+
+    .info-dl dt:first-child {
+      margin-top: 0;
+    }
+
+    .info-dl dd {
+      margin: 0.12rem 0 0;
+      color: var(--soot);
+      line-height: 1.48;
+    }
+
+    .hero-photo {
+      margin: 1.1rem 0 0;
+      border: 1px solid #c5bfb2;
+      background-color: #ffffff;
+      padding: 0.4rem;
+    }
+
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      object-fit: cover;
+    }
+
+    .hero-photo figcaption {
+      padding: 0.45rem 0.35rem 0.15rem;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+      font-style: italic;
+    }
+
+    /* Facilities Grid */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.95rem;
+    }
+
+    .facility-card {
+      background-color: #ffffff;
+      border: 1px solid #cbc5b7;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .facility-card img {
+      display: block;
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-bottom: 1px solid #d7d1c4;
+    }
+
+    .facility-card-body {
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .facility-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--baize);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .facility-card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      color: var(--soot);
+    }
+
+    .facility-card p {
+      font-size: 0.86rem;
+      margin: 0 0 0.65rem;
+      line-height: 1.54;
+    }
+
+    .facility-tariff {
+      margin-top: auto !important;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #d4cec2;
+      font-family: var(--font-mono);
+      font-size: 0.72rem !important;
+      color: var(--baize-dark) !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Hours Table */
+    .timetable-wrap {
+      overflow-x: auto;
+      margin: 0.85rem 0 0.7rem;
+      border: 1px solid #c0c6bf;
+      background-color: #ffffff;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 480px;
+    }
+
+    .hours-table thead th {
+      background-color: var(--baize);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-right: 1px solid #3f4f43;
+    }
+
+    .hours-table thead th:last-child {
+      border-right: none;
+    }
+
+    .hours-table tbody td {
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid #dfe3df;
+      border-right: 1px solid #e7ebe7;
+      vertical-align: top;
+      color: #22211e;
+    }
+
+    .hours-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .hours-table tbody tr:nth-child(even) {
+      background-color: #f6f8f6;
+    }
+
+    .day-cell {
+      font-weight: 700;
+      color: var(--baize-dark);
+      white-space: nowrap;
+    }
+
+    .time-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .closed-cell {
+      color: var(--oxblood);
+      font-weight: 700;
+    }
+
+    .timetable-note {
+      margin: 0;
+      font-size: 0.78rem !important;
+      color: var(--slate-muted) !important;
+    }
+
+    /* Sessions Grid */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.9rem;
+    }
+
+    .club-panel {
+      background-color: #f6f3eb;
+      border: 1px solid #c7c1b4;
+      border-top: 4px solid var(--baize);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .club-panel--accent {
+      border-top-color: var(--oxblood);
+    }
+
+    .club-schedule {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--baize);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .club-panel--accent .club-schedule {
+      background-color: var(--oxblood);
+    }
+
+    .club-panel h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--soot);
+    }
+
+    .club-panel p {
+      margin: 0 0 0.7rem;
+      font-size: 0.87rem;
+      line-height: 1.56;
+    }
+
+    .club-details {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid #d7d1c4;
+      font-size: 0.78rem;
+      color: var(--slate-mid);
+      line-height: 1.5;
+    }
+
+    .club-details strong {
+      color: var(--soot);
+    }
+
+    .council-footer {
+      background-color: var(--soot);
+      color: #a9a497;
+      padding: 1.35rem 2.25rem;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--brass);
+    }
+
+    .council-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      .masthead,
+      .lib-banner,
+      .lib-subnav,
+      .main-content,
+      .council-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .masthead-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .crest-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .masthead-titles h1 {
+        font-size: 1.65rem;
+      }
+
+      .overview-grid,
+      .facilities-grid,
+      .clubs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-utility-bar">
+    <div class="gov-utility-inner">
+      <span>Dregthorpe Town Council &mdash; North Daleshire</span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="crest-frame">
+          <img src="images/tc-logo1.jpg" alt="Coat of Arms of Dregthorpe Town Council bearing the motto Ex Tenebris ad Tenebras">
+        </div>
+        <div class="masthead-titles">
+          <h1>Dregthorpe Town Council</h1>
+          <p class="masthead-motto">Ex Tenebris ad Tenebras</p>
+          <p class="masthead-address">Dregthorpe Town Hall, Market Place, Dregthorpe</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="council-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">Local News</a></li>
+        <li><a href="councillors.html">Councillors</a></li>
+        <li><a href="minutes.html">Council Minutes</a></li>
+        <li><a href="noticeboard.html">Community Noticeboard</a></li>
+        <li><a href="whats-on.html" aria-current="page">What's On</a></li>
+      </ul>
+    </nav>
+
+    <div class="lib-banner">
+      <p class="lib-kicker">North Daleshire Library Service &middot; Branch No. 14</p>
+      <h2>Dregthorpe Library</h2>
+      <p class="lib-banner-sub">Lending books, local studies microfiche, public computer terminals, and quiet reading on Market Street since 1967.</p>
+    </div>
+
+    <nav class="lib-subnav" aria-label="Dregthorpe Library sections">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#facilities">Rooms &amp; Services</a></li>
+        <li><a href="#opening-hours">Opening Hours</a></li>
+        <li><a href="#sessions">Regular Sessions</a></li>
+      </ul>
+      <a class="lib-reviews-link" href="whats-on.html?place=dregthorpe-library">Read Visitor Reviews</a>
+    </nav>
+
+    <main class="main-content">
+
+      <div class="branch-notice" role="status">
+        <p class="branch-notice-title">Branch Notice &mdash; Exterior Book Drop &amp; Printing</p>
+        <p>The metal out-of-hours book return chute beside the front entrance remains <strong>taped shut</strong> following an incident involving a takeaway carton. Please return items to the issue desk during staffed hours.</p>
+        <p>Public printing is available at <strong>15p per black-and-white sheet</strong> (40p colour). Exact change is appreciated; the desk float is limited on Tuesday mornings.</p>
+      </div>
+
+      <h3 id="overview">About the Library</h3>
+      <div class="overview-grid">
+        <div>
+          <p>Opened in 1967 in a single-storey brick and pebbledash annex off Market Street, <strong>Dregthorpe Library</strong> serves the parish with adult fiction, large-print books, children's picture stock, daily newspapers, and a small Local Studies reference corner.</p>
+          <p>Membership is free to anyone living or working in North Daleshire upon presentation of one recent utility bill or council tax statement. Up to eight books may be borrowed for three weeks; overdue charges are 15p per item per open day.</p>
+          <p>A permanent 1,000-piece jigsaw table is maintained near the south window for visitors who wish to sit quietly out of the weather. Telephone enquiries are answered during open hours on <strong>01632 960412</strong>.</p>
+        </div>
+
+        <aside class="info-box">
+          <h4>Branch Details</h4>
+          <dl class="info-dl">
+            <dt>Address</dt>
+            <dd>Market Street, Dregthorpe (opposite the old bus bay)</dd>
+            <dt>Opening Hours</dt>
+            <dd>Tuesday: 10:00&ndash;13:00<br>Thursday: 13:30&ndash;16:30<br>Saturday: 09:30&ndash;12:00<br>Mon, Wed, Fri &amp; Sun: Closed</dd>
+            <dt>Printing &amp; Photocopying</dt>
+            <dd>15p A4 B&amp;W &middot; 40p A4 colour (cash only)</dd>
+            <dt>Enquiries</dt>
+            <dd>01632 960412 (during staffed hours)</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <figure class="hero-photo">
+        <img src="images/reviews/library-exterior.jpg" alt="Exterior of Dregthorpe Library on Market Street under an overcast grey sky">
+        <figcaption>Dregthorpe Library, Market Street, photographed shortly before Tuesday morning opening.</figcaption>
+      </figure>
+
+      <h3 id="facilities">Rooms &amp; Services</h3>
+      <p>The branch operates from a single open-plan reading room with two public desktop terminals, a newspaper rack, and a dedicated Local Studies table.</p>
+
+      <div class="facilities-grid">
+        <article class="facility-card">
+          <img src="images/library/reading-room.jpg" alt="Main reading room inside Dregthorpe Library with grey carpet tiles, oak bookshelves, jigsaw table, and two desktop computers">
+          <div class="facility-card-body">
+            <span class="facility-tag">Main Hall</span>
+            <h4>Reading Room, PCs &amp; Jigsaw Table</h4>
+            <p>Fiction, large print, and crime paperbacks alongside two public desktop computers (45-minute sessions; USB sticks must be checked at the desk on PC 2). The <em>Yorkshire Post</em> and <em>Dregthorpe Chronicle</em> are kept on wooden sticks beside the south radiator.</p>
+            <p class="facility-tariff">Free Wi-Fi (code on desk) &middot; PC sessions 45 mins</p>
+          </div>
+        </article>
+
+        <article class="facility-card">
+          <img src="images/library/local-studies.jpg" alt="Local Studies corner in Dregthorpe Library with beige microfiche reader, grey steel filing cabinet, and maroon ring binders">
+          <div class="facility-card-body">
+            <span class="facility-tag">Reference Bay</span>
+            <h4>Local Studies &amp; Microfiche Archive</h4>
+            <p>Holds parish electoral rolls, 1960s Ordnance Survey sheets, and back issues of the <em>Dregthorpe &amp; District Advertiser</em> (1953&ndash;1989) on microfiche. Please allow five minutes for the reader bulb to reach full brightness.</p>
+            <p class="facility-tariff">Note: Box 14 (North Ward Colliery Surveys, 1966&ndash;70) remains at Wakefield Archives for conservation since 2019.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 id="opening-hours">Weekly Opening Hours</h3>
+      <p>Under North Daleshire Council's 2024 branch rota, Dregthorpe Library opens three half-days per week. The branch also closes for quarterly regional stock audits (notices posted on the front door).</p>
+
+      <div class="timetable-wrap">
+        <table class="hours-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Hours</th>
+              <th>Status / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day-cell">Monday</td>
+              <td class="time-cell">&mdash;</td>
+              <td class="closed-cell">Closed</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Tuesday</td>
+              <td class="time-cell">10:00&ndash;13:00</td>
+              <td>Open &middot; Under-5s Rhyme Time at 10:30 (term time)</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Wednesday</td>
+              <td class="time-cell">&mdash;</td>
+              <td class="closed-cell">Closed (mobile van covers outlying hamlets)</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Thursday</td>
+              <td class="time-cell">13:30&ndash;16:30</td>
+              <td>Open &middot; Digital Help Desk 14:00&ndash;15:00</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Friday</td>
+              <td class="time-cell">&mdash;</td>
+              <td class="closed-cell">Closed</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Saturday</td>
+              <td class="time-cell">09:30&ndash;12:00</td>
+              <td>Open &middot; Last printing requests at 11:45</td>
+            </tr>
+            <tr>
+              <td class="day-cell">Sunday</td>
+              <td class="time-cell">&mdash;</td>
+              <td class="closed-cell">Closed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="timetable-note">Hearing-aid batteries (size 13 and 312) and brown council recycling sacks can be collected from the issue desk while stocks last.</p>
+
+      <h3 id="sessions">Regular Sessions</h3>
+      <p>Both weekly sessions are free to attend and require no advance booking.</p>
+
+      <div class="clubs-grid">
+        <article class="club-panel">
+          <span class="club-schedule">Thursdays &middot; 14:00&ndash;15:00</span>
+          <h4>Digital Help Desk</h4>
+          <p>Practical one-to-one assistance with bus-pass renewals, printing return labels, setting up email accounts, and submitting photographs to the Council's Report-It portal.</p>
+          <p>Please bring your own reference numbers and spectacles. Staff are unable to reset online banking passwords or diagnose cracked tablet screens.</p>
+          <div class="club-details">
+            <strong>Location:</strong> Public PCs (rear wall)<br>
+            <strong>Cost:</strong> Free (standard 15p printing fee applies)
+          </div>
+        </article>
+
+        <article class="club-panel club-panel--accent">
+          <span class="club-schedule">Tuesdays &middot; 10:30&ndash;10:50 (Term Time)</span>
+          <h4>Under-5s Rhyme Time</h4>
+          <p>Twenty minutes of traditional nursery rhymes and board books in the children's corner, led briskly by branch staff. Buggy parking is available beside the umbrella stand.</p>
+          <p>Finished promptly before the 11:00 quiet reading period; mats are rolled away at 10:52.</p>
+          <div class="club-details">
+            <strong>Location:</strong> Children's Corner<br>
+            <strong>Cost:</strong> Free &middot; Parents and carers must remain seated on the mat
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <section class="sponsor-section" aria-label="Local Parish Sponsor"></section>
+
+    <footer class="council-footer">
+      <p>&copy; Dregthorpe Town Council &middot; Dregthorpe Library, Market Street, Dregthorpe</p>
+    </footer>
+
+  </div>
+
+  <script src="data/nav.js"></script>
+  <script src="data/sponsor.js"></script>
+</body>
+</html>
