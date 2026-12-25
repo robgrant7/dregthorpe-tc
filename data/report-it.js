@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-24",
-  "openCount": 23,
+  "updatedDate": "2026-12-25",
+  "openCount": 24,
   "closedCount": 7,
-  "totalCount": 30,
+  "totalCount": 31,
   "faults": [
+    {
+      "ref": "261225-004370",
+      "loggedDate": "2026-12-25",
+      "updatedDate": "2026-12-25",
+      "ward": "Pithead & Central",
+      "location": "Market Place (bench outside Post Office)",
+      "category": "Street Furniture & Cleansing",
+      "summary": "Wooden footpath stile step rotted through; barbed wire sagging across narrow gap.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "Parish Lengthsman",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "A. Hirst"
+    },
     {
       "ref": "261223-004357",
       "loggedDate": "2026-12-23",

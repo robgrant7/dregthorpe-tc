@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-25-market-place-shutter-frost-jam",
+        "section": "local",
+        "headline": "Market Place Traders Face Boxing Day Shutter Seizures as Hard Frost Grips Town Centre Verges",
+        "standfirst": "Morning frost and sub-zero overnight temperatures leave several Market Place shopfronts temporarily stuck on arrival.",
+        "body": [
+          "Traders arriving for early Wednesday openings along Market Place found themselves contending with frozen guide channels and seized roller mechanisms, as overnight temperatures dropped to a bitter -2°C under raw overcast skies. Delivery van driver Ryan Lee, 54, of 3 Church Street, reported spending upwards of twenty minutes freeing the galvanised drop-bolt on his rear bay before beginning his morning milk-and-paper circuit.",
+          "The sharp morning freeze, compounded by a steady 13 mph WSW breeze that kept apparent temperatures hovering around -1°C, also affected the entrance wicket at the old Post Office arcade where damp flags had glazed over by dawn. Local resident Gareth Whitehead, 43, of 3 Market Street, noted that the heavy accumulation of moisture from earlier in the week had frozen solid inside the lower aluminium track of the former draper's shopfront now used for parish notice storage.",
+          "While no structural damage was reported, municipal authorities reminded retailers along Market Street and Colliery Road to apply light paraffin or graphite spray rather than boiling water to stubborn guides, noting that the Mince Museum at Old Weighbridge Annexe remained securely locked under mandatory seasonal frost closure until further notice."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "25 December 2026",
+        "isoDate": "2026-12-25",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-24-mire-road-drainage-dip",
         "section": "local",
         "headline": "Mire Road Motorists Navigating 33mph Gusts Face Persistent Standing Water at Southern Dip Following Silted Gully Reports",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-24",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-23-threshing-way-gate-dispute",

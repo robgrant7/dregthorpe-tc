@@ -49,15 +49,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Lifted from rear yard on Crag Court after drain work. Heavy—bring a barrow and someone with a good back. £25 the lot or £2 each if you only want a few.",
         postedBy: "E. Horner",
         expires: "31 Dec 2026"
-      },
-      {
-        ref: "NB/26/069",
-        format: "typed",
-        kicker: "FOR SALE",
-        title: "Dimplex Oil-Filled Radiator (2kW, On Castors)",
-        body: "Clicks loudly when heating up but warms a front room well enough. Plug recently checked. £14 cash, collect from Elderberry Walk.",
-        postedBy: "S. Gledhill",
-        expires: "24 Dec 2026"
       }
     ]
   },

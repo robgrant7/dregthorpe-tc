@@ -110,6 +110,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Gareth Whitehead (unemployed, 3 Market Street, Dregthorpe, DG2 9HF)
+- **Thread:** Age 43 (`id=2594` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Market Place Traders Face Boxing Day Shutter Seizures as Hard Frost Grips Town Centre Verges".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.
