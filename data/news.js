@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-26-foxglove-road-allotment-drainage",
+        "section": "local",
+        "headline": "Foxglove Road Allotment Holders Tackle Boxing Day Standing Water Following Overnight Freeze",
+        "standfirst": "St. Jude's plot holders spent Friday morning clearing blocked drainage channels after 7.5 mm of Pennine rain and frost left paths at the northern boundary impassable.",
+        "body": [
+          "A Boxing Day inspection of the Foxglove Road allotments proved less than festive for plot holders, as steady Pennine rain and a second day of overnight frost left lower plots sitting under three inches of sluggish surface water. Barbara Armitage (70), of 24 Foxglove Road, discovered her winter brassica beds ringed by standing water after a blocked timber culvert near the western hedge line backed up overnight.",
+          "Joined by fellow plot holder Joanne O'Connor (51), of 5 Gorse Street, the pair spent two hours clearing silt and rotted sycamore leaves from the drainage ditch using a garden fork and an old galvanised bucket. \"It's the same every December when the ground hardens up and the heavy rain comes down off the ridge,\" Mrs Armitage noted while stamping her boots on the hard-packed gravel track. \"You clear the silt out on Tuesday, and by Boxing Day some fool has dropped a plastic fertiliser sack right across the outflow pipe.\"",
+          "The allotment committee confirmed that no formal maintenance grant would be available until the new financial committee sits in February, leaving plot holders to manage seasonal runoff independently. Meanwhile, neighbouring residents along the terrace reported that the standing water had begun to creep toward the rear garden gates, though local drainage contractors have indicated they cannot visit the site until the ground thaws sufficiently to prevent machinery bogging down in the clay."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "26 December 2026",
+        "isoDate": "2026-12-26",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-25-market-place-shutter-frost-jam",
         "section": "local",
         "headline": "Market Place Traders Face Boxing Day Shutter Seizures as Hard Frost Grips Town Centre Verges",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-25",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-24-mire-road-drainage-dip",

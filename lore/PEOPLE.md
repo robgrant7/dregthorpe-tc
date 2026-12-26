@@ -115,6 +115,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Joanne O'Connor (Council Admin Officer, 5 Gorse Street, Dregthorpe, DG1 8BE)
+- **Thread:** Age 51 (`id=133` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Foxglove Road Allotment Holders Tackle Boxing Day Standing Water Following Overnight Freeze".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

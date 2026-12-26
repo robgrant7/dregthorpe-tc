@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_ALBION = {
-  "updatedDate": "2026-12-25",
+  "updatedDate": "2026-12-26",
   "season": "2026-27",
   "club": {
     "name": "Dregthorpe Albion F.C.",
@@ -83,18 +83,18 @@ window.DREGTHORPE_ALBION = {
     "matchPhotoCaption": "Colliery Road Ground, 28 November 2026: Albion (black & yellow hoops) defending the canal-end goalmouth against Kettlewick Athletic on heavy mud with little remaining turf."
   },
   "summary": {
-    "position": 10,
+    "position": 9,
     "totalTeams": 16,
-    "played": 18,
-    "won": 7,
+    "played": 19,
+    "won": 8,
     "drawn": 3,
     "lost": 8,
-    "points": 24,
-    "gd": -6,
+    "points": 27,
+    "gd": -4,
     "form": [
-      "L",
       "D",
       "L",
+      "W",
       "W",
       "W"
     ]
@@ -106,68 +106,22 @@ window.DREGTHORPE_ALBION = {
       "name": "Mexborough Town",
       "ground": "Hampden Road",
       "isAlbion": false,
-      "played": 18,
-      "won": 9,
+      "played": 19,
+      "won": 10,
       "drawn": 5,
       "lost": 4,
-      "gf": 24,
-      "ga": 15,
-      "gd": 9,
-      "points": 32,
+      "gf": 26,
+      "ga": 16,
+      "gd": 10,
+      "points": 35,
       "form": [
-        "D",
         "D",
         "W",
         "L",
+        "W",
         "W"
       ],
       "pos": 1
-    },
-    {
-      "id": 6,
-      "slug": "staincross-miners",
-      "name": "Staincross Miners",
-      "ground": "Blacker Road",
-      "isAlbion": false,
-      "played": 18,
-      "won": 10,
-      "drawn": 2,
-      "lost": 6,
-      "gf": 22,
-      "ga": 16,
-      "gd": 6,
-      "points": 32,
-      "form": [
-        "W",
-        "W",
-        "D",
-        "W",
-        "W"
-      ],
-      "pos": 2
-    },
-    {
-      "id": 3,
-      "slug": "kettlewick-athletic",
-      "name": "Kettlewick Athletic",
-      "ground": "Station Meadow",
-      "isAlbion": false,
-      "played": 18,
-      "won": 8,
-      "drawn": 7,
-      "lost": 3,
-      "gf": 28,
-      "ga": 17,
-      "gd": 11,
-      "points": 31,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "D",
-        "W"
-      ],
-      "pos": 3
     },
     {
       "id": 11,
@@ -175,22 +129,45 @@ window.DREGTHORPE_ALBION = {
       "name": "Monk Bretton United",
       "ground": "Rotherham Road",
       "isAlbion": false,
-      "played": 18,
-      "won": 8,
+      "played": 19,
+      "won": 9,
       "drawn": 5,
       "lost": 5,
-      "gf": 19,
+      "gf": 22,
       "ga": 15,
-      "gd": 4,
-      "points": 29,
+      "gd": 7,
+      "points": 32,
       "form": [
-        "L",
         "W",
         "D",
         "W",
+        "W",
         "W"
       ],
-      "pos": 4
+      "pos": 2
+    },
+    {
+      "id": 6,
+      "slug": "staincross-miners",
+      "name": "Staincross Miners",
+      "ground": "Blacker Road",
+      "isAlbion": false,
+      "played": 19,
+      "won": 10,
+      "drawn": 2,
+      "lost": 7,
+      "gf": 23,
+      "ga": 18,
+      "gd": 5,
+      "points": 32,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "pos": 3
     },
     {
       "id": 10,
@@ -198,18 +175,41 @@ window.DREGTHORPE_ALBION = {
       "name": "Hemsworth Athletic",
       "ground": "Fitzwilliam Park",
       "isAlbion": false,
-      "played": 18,
-      "won": 8,
+      "played": 19,
+      "won": 9,
       "drawn": 4,
       "lost": 6,
-      "gf": 27,
+      "gf": 29,
       "ga": 19,
-      "gd": 8,
-      "points": 28,
+      "gd": 10,
+      "points": 31,
       "form": [
         "W",
         "W",
         "W",
+        "L",
+        "W"
+      ],
+      "pos": 4
+    },
+    {
+      "id": 3,
+      "slug": "kettlewick-athletic",
+      "name": "Kettlewick Athletic",
+      "ground": "Station Meadow",
+      "isAlbion": false,
+      "played": 19,
+      "won": 8,
+      "drawn": 7,
+      "lost": 4,
+      "gf": 28,
+      "ga": 18,
+      "gd": 10,
+      "points": 31,
+      "form": [
+        "D",
+        "L",
+        "D",
         "W",
         "L"
       ],
@@ -221,45 +221,22 @@ window.DREGTHORPE_ALBION = {
       "name": "Brierley Welfare",
       "ground": "Church Street Ground",
       "isAlbion": false,
-      "played": 18,
-      "won": 7,
+      "played": 19,
+      "won": 8,
       "drawn": 5,
       "lost": 6,
-      "gf": 16,
+      "gf": 17,
       "ga": 15,
-      "gd": 1,
-      "points": 26,
+      "gd": 2,
+      "points": 29,
       "form": [
-        "W",
         "L",
         "D",
         "W",
-        "L"
+        "L",
+        "W"
       ],
       "pos": 6
-    },
-    {
-      "id": 12,
-      "slug": "shafton-rovers",
-      "name": "Shafton Rovers",
-      "ground": "Two Gates Field",
-      "isAlbion": false,
-      "played": 18,
-      "won": 7,
-      "drawn": 5,
-      "lost": 6,
-      "gf": 21,
-      "ga": 21,
-      "gd": 0,
-      "points": 26,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "D",
-        "L"
-      ],
-      "pos": 7
     },
     {
       "id": 4,
@@ -267,22 +244,22 @@ window.DREGTHORPE_ALBION = {
       "name": "Grimston Rovers",
       "ground": "Grimston Miners Welfare",
       "isAlbion": false,
-      "played": 18,
-      "won": 7,
+      "played": 19,
+      "won": 8,
       "drawn": 4,
       "lost": 7,
-      "gf": 18,
-      "ga": 17,
-      "gd": 1,
-      "points": 25,
+      "gf": 21,
+      "ga": 18,
+      "gd": 3,
+      "points": 28,
       "form": [
-        "L",
         "L",
         "W",
         "L",
-        "L"
+        "L",
+        "W"
       ],
-      "pos": 8
+      "pos": 7
     },
     {
       "id": 14,
@@ -290,22 +267,22 @@ window.DREGTHORPE_ALBION = {
       "name": "Athersley Recreation Res",
       "ground": "Sheerien Park",
       "isAlbion": false,
-      "played": 18,
-      "won": 6,
+      "played": 19,
+      "won": 7,
       "drawn": 7,
       "lost": 5,
-      "gf": 19,
+      "gf": 20,
       "ga": 19,
-      "gd": 0,
-      "points": 25,
+      "gd": 1,
+      "points": 28,
       "form": [
-        "W",
         "D",
         "W",
         "D",
-        "L"
+        "L",
+        "W"
       ],
-      "pos": 9
+      "pos": 8
     },
     {
       "id": 1,
@@ -313,20 +290,43 @@ window.DREGTHORPE_ALBION = {
       "name": "Dregthorpe Albion",
       "ground": "Colliery Road Ground",
       "isAlbion": true,
-      "played": 18,
-      "won": 7,
+      "played": 19,
+      "won": 8,
       "drawn": 3,
       "lost": 8,
-      "gf": 17,
+      "gf": 19,
       "ga": 23,
-      "gd": -6,
-      "points": 24,
+      "gd": -4,
+      "points": 27,
       "form": [
-        "L",
         "D",
         "L",
         "W",
+        "W",
         "W"
+      ],
+      "pos": 9
+    },
+    {
+      "id": 12,
+      "slug": "shafton-rovers",
+      "name": "Shafton Rovers",
+      "ground": "Two Gates Field",
+      "isAlbion": false,
+      "played": 19,
+      "won": 7,
+      "drawn": 5,
+      "lost": 7,
+      "gf": 21,
+      "ga": 22,
+      "gd": -1,
+      "points": 26,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
       ],
       "pos": 10
     },
@@ -336,45 +336,22 @@ window.DREGTHORPE_ALBION = {
       "name": "Wold Lane Athletic",
       "ground": "Wold Lane Recreation Ground",
       "isAlbion": false,
-      "played": 18,
+      "played": 19,
       "won": 6,
       "drawn": 5,
-      "lost": 7,
+      "lost": 8,
       "gf": 17,
-      "ga": 22,
-      "gd": -5,
+      "ga": 24,
+      "gd": -7,
       "points": 23,
       "form": [
-        "W",
         "D",
         "L",
         "D",
+        "L",
         "L"
       ],
       "pos": 11
-    },
-    {
-      "id": 16,
-      "slug": "worsbrough-villa",
-      "name": "Worsbrough Villa",
-      "ground": "Park Road",
-      "isAlbion": false,
-      "played": 18,
-      "won": 4,
-      "drawn": 8,
-      "lost": 6,
-      "gf": 17,
-      "ga": 22,
-      "gd": -5,
-      "points": 20,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "D",
-        "W"
-      ],
-      "pos": 12
     },
     {
       "id": 13,
@@ -382,45 +359,45 @@ window.DREGTHORPE_ALBION = {
       "name": "Grimethorpe Town",
       "ground": "Acorn Way",
       "isAlbion": false,
-      "played": 18,
+      "played": 19,
       "won": 4,
-      "drawn": 7,
+      "drawn": 8,
       "lost": 7,
-      "gf": 17,
-      "ga": 23,
+      "gf": 19,
+      "ga": 25,
       "gd": -6,
-      "points": 19,
+      "points": 20,
       "form": [
         "L",
-        "L",
+        "D",
         "D",
         "D",
         "D"
       ],
-      "pos": 13
+      "pos": 12
     },
     {
-      "id": 15,
-      "slug": "darfield-albion",
-      "name": "Darfield Albion",
-      "ground": "School Street",
+      "id": 16,
+      "slug": "worsbrough-villa",
+      "name": "Worsbrough Villa",
+      "ground": "Park Road",
       "isAlbion": false,
-      "played": 18,
-      "won": 5,
-      "drawn": 4,
-      "lost": 9,
-      "gf": 12,
-      "ga": 20,
-      "gd": -8,
-      "points": 19,
+      "played": 19,
+      "won": 4,
+      "drawn": 8,
+      "lost": 7,
+      "gf": 17,
+      "ga": 24,
+      "gd": -7,
+      "points": 20,
       "form": [
-        "L",
+        "D",
+        "D",
+        "D",
         "W",
-        "W",
-        "L",
-        "D"
+        "L"
       ],
-      "pos": 14
+      "pos": 13
     },
     {
       "id": 9,
@@ -428,20 +405,43 @@ window.DREGTHORPE_ALBION = {
       "name": "Royston Rangers",
       "ground": "Midland Road",
       "isAlbion": false,
-      "played": 18,
+      "played": 19,
       "won": 5,
-      "drawn": 3,
+      "drawn": 4,
       "lost": 10,
-      "gf": 19,
-      "ga": 23,
+      "gf": 21,
+      "ga": 25,
       "gd": -4,
-      "points": 18,
+      "points": 19,
       "form": [
-        "L",
         "L",
         "D",
         "L",
-        "W"
+        "W",
+        "D"
+      ],
+      "pos": 14
+    },
+    {
+      "id": 15,
+      "slug": "darfield-albion",
+      "name": "Darfield Albion",
+      "ground": "School Street",
+      "isAlbion": false,
+      "played": 19,
+      "won": 5,
+      "drawn": 4,
+      "lost": 10,
+      "gf": 12,
+      "ga": 23,
+      "gd": -11,
+      "points": 19,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "L"
       ],
       "pos": 15
     },
@@ -451,17 +451,17 @@ window.DREGTHORPE_ALBION = {
       "name": "Cudworth Colliery",
       "ground": "Snydale Road",
       "isAlbion": false,
-      "played": 18,
+      "played": 19,
       "won": 5,
       "drawn": 2,
-      "lost": 11,
-      "gf": 17,
-      "ga": 23,
-      "gd": -6,
+      "lost": 12,
+      "gf": 18,
+      "ga": 26,
+      "gd": -8,
       "points": 17,
       "form": [
-        "L",
         "D",
+        "L",
         "L",
         "L",
         "L"
@@ -470,6 +470,32 @@ window.DREGTHORPE_ALBION = {
     }
   ],
   "recentResults": [
+    {
+      "matchweek": 19,
+      "isoDate": "2026-12-26",
+      "dateLabel": "Sat 26 Dec 2026",
+      "kickoff": "14:00",
+      "homeTeam": "Dregthorpe Albion",
+      "awayTeam": "Wold Lane Athletic",
+      "venue": "Colliery Road Ground",
+      "isHome": true,
+      "note": "Annual Boxing Day Derby. 09:00 referee inspection following nine tonnes of limestone grit to canal-end sump.",
+      "status": "played",
+      "homeGoals": 2,
+      "awayGoals": 0,
+      "attendance": 71,
+      "scorers": [
+        {
+          "name": "J. Armitage",
+          "minute": 34
+        },
+        {
+          "name": "L. Birkett",
+          "minute": 89
+        }
+      ],
+      "outcome": "W"
+    },
     {
       "matchweek": 18,
       "isoDate": "2026-12-19",
@@ -612,37 +638,9 @@ window.DREGTHORPE_ALBION = {
       "attendance": 50,
       "scorers": [],
       "outcome": "L"
-    },
-    {
-      "matchweek": 11,
-      "isoDate": "2026-10-31",
-      "dateLabel": "Sat 31 Oct 2026",
-      "kickoff": "14:00",
-      "homeTeam": "Dregthorpe Albion",
-      "awayTeam": "Staincross Miners",
-      "venue": "Colliery Road Ground",
-      "isHome": true,
-      "note": "Played beneath low hill mist; touchline visibility down to 60 yards by full-time.",
-      "status": "played",
-      "homeGoals": 0,
-      "awayGoals": 1,
-      "attendance": 81,
-      "scorers": [],
-      "outcome": "L"
     }
   ],
   "upcomingFixtures": [
-    {
-      "matchweek": 19,
-      "isoDate": "2026-12-26",
-      "dateLabel": "Sat 26 Dec 2026",
-      "kickoff": "14:00",
-      "homeTeam": "Dregthorpe Albion",
-      "awayTeam": "Wold Lane Athletic",
-      "venue": "Colliery Road Ground",
-      "isHome": true,
-      "note": "Annual Boxing Day Derby. 09:00 referee inspection following nine tonnes of limestone grit to canal-end sump."
-    },
     {
       "matchweek": 20,
       "isoDate": "2027-01-02",
@@ -697,6 +695,17 @@ window.DREGTHORPE_ALBION = {
       "venue": "Church Street Ground",
       "isHome": false,
       "note": ""
+    },
+    {
+      "matchweek": 25,
+      "isoDate": "2027-02-06",
+      "dateLabel": "Sat 6 Feb 2027",
+      "kickoff": "14:00",
+      "homeTeam": "Dregthorpe Albion",
+      "awayTeam": "Cudworth Colliery",
+      "venue": "Colliery Road Ground",
+      "isHome": true,
+      "note": ""
     }
   ],
   "squad": [
@@ -705,7 +714,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Gary Riley",
       "position": "GK",
       "dayJob": "Warehouse Operative",
-      "apps": 15,
+      "apps": 16,
       "goals": 0,
       "notes": "Signed 2019 from Cudworth Colliery. Experienced shot-stopper and vocal organiser at set pieces.",
       "photo": "images/albion/players/01-gary-riley.jpg"
@@ -715,7 +724,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Sam Naylor",
       "position": "DEF",
       "dayJob": "Plumber",
-      "apps": 16,
+      "apps": 17,
       "goals": 0,
       "notes": "Joined 2021. Steady right-back comfortable stepping into midfield when required.",
       "photo": "images/albion/players/02-sam-naylor.jpg"
@@ -725,7 +734,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Daniel Hirst",
       "position": "DEF",
       "dayJob": "Plumber",
-      "apps": 13,
+      "apps": 14,
       "goals": 1,
       "notes": "Longest-serving player in the squad (debut 2013). Left-back who featured in the 2014 District Cup semi-final.",
       "photo": "images/albion/players/03-daniel-hirst.jpg"
@@ -735,8 +744,8 @@ window.DREGTHORPE_ALBION = {
       "name": "James Armitage",
       "position": "DEF",
       "dayJob": "Refuse Collector",
-      "apps": 15,
-      "goals": 1,
+      "apps": 16,
+      "goals": 2,
       "notes": "Club captain since 2022. Came through Albion Reserves and rarely misses a Saturday fixture.",
       "photo": "images/albion/players/04-james-armitage.jpg"
     },
@@ -745,7 +754,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Callum Briggs",
       "position": "DEF",
       "dayJob": "Worsbrough",
-      "apps": 16,
+      "apps": 17,
       "goals": 1,
       "notes": "Strong aerial centre-half signed from Worsbrough Villa in 2024. Scored the late equaliser against Kettlewick Athletic.",
       "photo": "images/albion/players/05-callum-briggs.jpg"
@@ -755,7 +764,7 @@ window.DREGTHORPE_ALBION = {
       "name": "James Shaw",
       "position": "DEF",
       "dayJob": "Skip Lorry Driver",
-      "apps": 14,
+      "apps": 15,
       "goals": 0,
       "notes": "Versatile veteran defender able to cover centre-half or holding midfield.",
       "photo": "images/albion/players/06-james-shaw.jpg"
@@ -765,8 +774,8 @@ window.DREGTHORPE_ALBION = {
       "name": "Luke Birkett",
       "position": "MID",
       "dayJob": "Civil Service Admin Officer",
-      "apps": 17,
-      "goals": 3,
+      "apps": 18,
+      "goals": 4,
       "notes": "Right-sided midfielder with good delivery from wide areas. Joined from Grimston Rovers in 2023.",
       "photo": "images/albion/players/07-luke-birkett.jpg"
     },
@@ -775,7 +784,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Faisal Raza",
       "position": "MID",
       "dayJob": "Primary School Teacher",
-      "apps": 14,
+      "apps": 15,
       "goals": 2,
       "notes": "Composed central midfielder and regular taker of corners and free kicks. Signed 2022.",
       "photo": "images/albion/players/08-faisal-raza.jpg"
@@ -785,7 +794,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Shaun Newsome",
       "position": "FWD",
       "dayJob": "Taxi Driver",
-      "apps": 16,
+      "apps": 17,
       "goals": 3,
       "notes": "First-choice centre-forward and top scorer in 2025–26 with 14 league goals.",
       "photo": "images/albion/players/09-shaun-newsome.jpg"
@@ -795,7 +804,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Thomas Osei",
       "position": "MID",
       "dayJob": "Bar & Kitchen Staff",
-      "apps": 15,
+      "apps": 16,
       "goals": 0,
       "notes": "Hard-working attacking midfielder signed from Barnsley Sunday League in 2024.",
       "photo": "images/albion/players/10-thomas-osei.jpg"
@@ -815,7 +824,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Thomas Craddock",
       "position": "DEF",
       "dayJob": "Leisure Centre Attendant",
-      "apps": 14,
+      "apps": 15,
       "goals": 0,
       "notes": "Young full-back who can operate on either flank. Promoted from the Reserves in 2024.",
       "photo": "images/albion/players/12-thomas-craddock.jpg"
@@ -835,7 +844,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Michal Mazur",
       "position": "MID",
       "dayJob": "Bus Driver",
-      "apps": 14,
+      "apps": 15,
       "goals": 1,
       "notes": "Disciplined holding midfielder signed in 2025. Strong in the tackle on heavy winter pitches.",
       "photo": "images/albion/players/14-michal-mazur.jpg"
@@ -865,7 +874,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Craig Pilling",
       "position": "FWD",
       "dayJob": "Factory Machine Operator",
-      "apps": 16,
+      "apps": 17,
       "goals": 1,
       "notes": "Quick wide forward who came up through Dregthorpe youth football.",
       "photo": null
@@ -875,7 +884,7 @@ window.DREGTHORPE_ALBION = {
       "name": "Finley Mellor",
       "position": "MID",
       "dayJob": "Council Admin Officer",
-      "apps": 14,
+      "apps": 15,
       "goals": 1,
       "notes": "20-year-old academy and Reserves graduate promoted to the senior squad in September 2026.",
       "photo": "images/albion/players/18-finley-mellor.jpg"
