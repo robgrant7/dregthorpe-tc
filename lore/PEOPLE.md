@@ -120,6 +120,16 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Valerie Dixon (Retired Shop Assistant, 29 Mire Avenue, Dregthorpe, DG2 3EA)
+- **Thread:** Age 74 (`id=2450` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Post Office Queue Snaking Onto Market Place as Tuesday Sub-Committee Review Awaits 12-Digit Slip Protocol".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Graham Wilson (Retired Coal Miner, 62 Reaper Crescent, Dregthorpe, DG2 6WZ)
+- **Thread:** Age 82 (`id=1231` in `db/dregthorpe.db`). Featured in *Letters to the Editor*: "On the Mire Road Dip".
+- **First mentioned:** 2026-12 (Letters to the Editor)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

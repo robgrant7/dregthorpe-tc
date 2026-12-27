@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-27-post-office-report-it-queues",
+        "section": "local",
+        "headline": "Post Office Queue Snaking Onto Market Place as Tuesday Sub-Committee Review Awaits 12-Digit Slip Protocol",
+        "standfirst": "Sub-Postmaster Pamela Sutcliffe reported steady demand for counter cash access as residents arrived with printed Report-It reference sheets following the Christmas shutdown.",
+        "body": [
+          "With Dregthorpe experiencing its third successive morning of hard frost and temperatures hovering around zero, the queue outside the High Street Post Office stretched past the shuttered iron slot of the Town Hall Annexe by 08:50 on Sunday. Regulars seeking pension withdrawals and cash-access provisions found themselves navigating both the bitter WSW breeze and a growing stack of folded 12-digit reference slips that Sub-Postmaster Pamela Sutcliffe has begun logging in a dedicated red exercise book behind the Perspex screen.",
+          "The petition supporting parish cash facilities, which crossed the 400-signature milestone earlier in December, continues to prompt vigorous debate among queue members regarding whether digital cloud tracking can be reconciled with traditional counter receipts. Valerie Dixon, 74, of Mire Avenue, noted while waiting in the low overcast that her application regarding local drainage queries had generated a reference number ending in 4370 that stubbornly refused to register on the library kiosk terminal. 'You can put the twelve digits in as many times as you like before the screen goes grey,' Mrs Dixon observed, pulling her fleece tighter against the raw damp, 'but it tells you the server is resting until the new financial committee sits in February.'",
+          "Council officials confirmed that while the digital agenda transition remains on schedule for early 2027, paper copies of outstanding parish infrastructure faults will continue to be received via the letterbox behind the iron slot. Meanwhile, local traders advised customers checking their balance printouts to keep them clear of the freezing flagstones near the entrance, where overnight moisture from the shaded gully has formed a thin, stubborn sheet of black ice."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "27 December 2026",
+        "isoDate": "2026-12-27",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-26-foxglove-road-allotment-drainage",
         "section": "local",
         "headline": "Foxglove Road Allotment Holders Tackle Boxing Day Standing Water Following Overnight Freeze",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-26",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-25-market-place-shutter-frost-jam",
@@ -454,6 +471,12 @@ window.DREGTHORPE_NEWS = [
       }
     ],
     "briefs": [
+      {
+        "category": "letters",
+        "title": "On the Mire Road Dip",
+        "body": "It took three weeks of standing water freezing over the flags near the A6903 junction before anyone from the council bothered looking at the silted gully. If motorists are expected to negotiate thirty-three-mile-an-hour gusts and four inches of standing ice without ending up in the ditch, perhaps someone could clear the sycamore leaves before New Year rather than issuing more twelve-digit reference sheets.",
+        "source": "G. Wilson, Reaper Crescent (27 Dec 2026)"
+      },
       {
         "category": "letters",
         "title": "On the Foxglove Lane Shed Eaves",
