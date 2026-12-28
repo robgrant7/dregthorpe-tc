@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-25",
-  "openCount": 24,
+  "updatedDate": "2026-12-28",
+  "openCount": 25,
   "closedCount": 7,
-  "totalCount": 31,
+  "totalCount": 32,
   "faults": [
+    {
+      "ref": "261228-004390",
+      "loggedDate": "2026-12-28",
+      "updatedDate": "2026-12-28",
+      "ward": "Bank End & Canal Side",
+      "location": "Bank End Lock (towpath litter bin)",
+      "category": "Street Furniture & Cleansing",
+      "summary": "Litter bin door latch bent; gulls scattering chip papers across towpath in gusts.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "Parish Lengthsman",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "A. Roberts"
+    },
     {
       "ref": "261225-004370",
       "loggedDate": "2026-12-25",

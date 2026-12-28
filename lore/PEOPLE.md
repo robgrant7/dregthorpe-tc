@@ -130,6 +130,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Letters to the Editor)
 - **Status:** Active
 
+### Simon Broadbent (unemployed, 7 Colliery Road, Dregthorpe, DG1 3RL)
+- **Thread:** Age 52 (`id=2970` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Dregthorpe Albion Groundstaff Battle Hard Frost Ahead of Mid-Week Fixture Inspection".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-28-albion-pitch-inspection-frost",
+        "section": "sport",
+        "headline": "Dregthorpe Albion Groundstaff Battle Hard Frost Ahead of Mid-Week Fixture Inspection",
+        "standfirst": "With overnight temperatures plunging to minus three and the canal-end goalmouth locked solid, club volunteers deployed four borrowed thermal quilts and half a dozen gas heaters.",
+        "body": [
+          "Freezing conditions across the parish have cast immediate doubt over Dregthorpe Albion's upcoming home fixture, following a fourth consecutive morning of hard ground and persistent low cloud along Colliery Road. Groundsman Robert Firth and club volunteer Simon Broadbent (52), of 7 Colliery Road, spent Monday morning inspecting the pitch surface, where a three-foot slope toward the canal end remains coated in a brittle layer of frost that defied early salt applications.",
+          "Referee Arthur Pilling has scheduled a formal pitch inspection for Tuesday at 10:00, noting that studs failed to penetrate more than a quarter-inch during an informal prod with a drainage iron. \"The topsoil is holding firm enough under the centre circle, but the goalmouths are like reclaimed flagstones,\" Mr. Broadbent remarked while adjusting a kerosene space heater borrowed from the nearby depot. \"You could bounce a bowling wood off the penalty spot without leaving a dent.\"",
+          "The committee remains hopeful that a milder shift in the wind from the NNE might soften the turf before kick-off, though regular supporters gathered outside the Pithead Arms on Monday afternoon noted that similar late-December freezes in 2018 resulted in three successive postponements. Retired steelworker Geoffrey Marshall (84), of 37 Coke Road, suggested the club should have laid straw down following Saturday's thaw instead of relying on the municipal grit spreaders."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "28 December 2026",
+        "isoDate": "2026-12-28",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-27-post-office-report-it-queues",
         "section": "local",
         "headline": "Post Office Queue Snaking Onto Market Place as Tuesday Sub-Committee Review Awaits 12-Digit Slip Protocol",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-27",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-26-foxglove-road-allotment-drainage",
