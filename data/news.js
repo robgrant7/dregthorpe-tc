@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-29-rush-road-grit-bin-lid",
+        "section": "local",
+        "headline": "Rush Road Resident Left Waiting After Heavy Frost Seals Municipal Grit Box Lid Shut",
+        "standfirst": "A retired coal miner on Rush Road has logged a third Report-It query after sub-zero temperatures fused a yellow salt container shut.",
+        "body": [
+          "A five-day streak of hard overnight frost across the parish has claimed another minor municipal casualty, with residents along Rush Road reporting that yellow grit bin No. 12 has become entirely immovable ahead of Tuesday morning's commuter traffic. Jean Dickinson (74), a retired coal miner living at No. 3, attempted to access the salt store at 07:15 as raw overcast conditions held temperatures at a stubborn 1°C, only to find the heavy plastic lid wedged fast by frozen condensation along the hinge line.",
+          "\"You can jump on the corner till your shins rattle, but it won't budge an inch once the moisture gets into the ridge,\" Mrs Dickinson observed from her garden path, noting that three previous winter seasons had required a gentle tap with a lump hammer to break the seal. Council officers confirmed that routine winter servicing schedules do not cover manual hinge-thawing by parish operatives unless accompanied by an authorised 12-digit reference slip lodged through the online portal.",
+          "Neighbouring households along the upper terrace have been advised to make use of alternative supplies located near the B6680 Slack Hill bend, though motorists have been cautioned against black ice risks as low cloud and a 15 mph WSW wind continue to sweep across the verges. No timescale has been provided for the deployment of a parish maintenance team to clear the frozen latch."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "29 December 2026",
+        "isoDate": "2026-12-29",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-28-albion-pitch-inspection-frost",
         "section": "sport",
         "headline": "Dregthorpe Albion Groundstaff Battle Hard Frost Ahead of Mid-Week Fixture Inspection",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-28",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-27-post-office-report-it-queues",

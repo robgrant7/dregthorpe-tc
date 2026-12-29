@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-28",
-  "openCount": 25,
+  "updatedDate": "2026-12-29",
+  "openCount": 26,
   "closedCount": 7,
-  "totalCount": 32,
+  "totalCount": 33,
   "faults": [
+    {
+      "ref": "261229-004398",
+      "loggedDate": "2026-12-29",
+      "updatedDate": "2026-12-29",
+      "ward": "St. Jude's (North Ward)",
+      "location": "B6680 Slack Hill (yellow grit bin No. 4)",
+      "category": "Street Furniture & Cleansing",
+      "summary": "Litter bin door latch bent; gulls scattering chip papers across towpath in gusts.",
+      "status": "Submitted",
+      "priority": "Priority B",
+      "assignedTo": "Parish Lengthsman",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "R. Rhodes"
+    },
     {
       "ref": "261228-004390",
       "loggedDate": "2026-12-28",
@@ -404,15 +418,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261006-003892",
       "loggedDate": "2026-10-06",
-      "updatedDate": "2026-12-17",
+      "updatedDate": "2026-12-29",
       "ward": "Lower Gasworks",
       "location": "Slag Close (rear ginnel)",
       "category": "Fly-Tipping & Waste",
       "summary": "Black bin liners containing plasterboard offcuts stacked neatly against padlocked field gate.",
-      "status": "Referred to Wakefield Contractor",
+      "status": "Under Review",
       "priority": "Priority B",
       "assignedTo": "Environmental Enforcement",
-      "clerkNote": "Replacement unit still on supplier back-order; chased by Clerk.",
+      "clerkNote": "Contractor requested clarification of parish boundary responsibility.",
       "reportedBy": "D. Coates"
     },
     {

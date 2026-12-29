@@ -135,6 +135,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Jean Dickinson (Retired Coal Miner, 3 Rush Road, Dregthorpe, DG2 6FX)
+- **Thread:** Age 74 (`id=1386` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Rush Road Resident Left Waiting After Heavy Frost Seals Municipal Grit Box Lid Shut".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.
