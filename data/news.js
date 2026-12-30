@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-30-no-47-bus-slack-hill-delay",
+        "section": "local",
+        "headline": "No. 47 Bus Route Faces 25-Minute Dregthorpe Delay After Black Ice Halts Service on B6680 Slack Hill Upper Bend",
+        "standfirst": "Morning commuters caught in raw overcast frost as temporary lights and gritting delays bottleneck the upper incline.",
+        "body": [
+          "Passengers waiting at the Station Approach No. 47 bus stop endured a 25-minute delay on Tuesday morning after an early-shift service was temporarily held at the foot of B6680 Slack Hill due to treacherous black ice across the upper bend. The 07:42 southbound bus, carrying twelve regular workers towards Barnsley, came to a halt when the vehicle's rear nearside tyres lost traction on the un-gritted tarmac ridge near the unmarked municipal steel hatch.",
+          "Highways maintenance worker Hannah Pendlebury, 53, of Threshing Way, who was travelling as a passenger ahead of her shift at the depot, noted that salt spreaders had been dispatched but were delayed by parked delivery vans near the Engine Lane junction. \"You expect a bit of rime on the tarmac when the mercury drops below zero, but the upper bend always catches the draft off the old spoil tip before the wagons get round with the grit,\" she remarked while waiting for the vehicle to resume its crawl.",
+          "Meanwhile, secondary school teacher Charlotte Haigh, 53, of Rivelin Drive, who boarded at the mid-route stop, reported that the driver handled the gradient with commendable caution before safely reversing ten yards into a wider verge to allow a salt-spreader priority. County transport officials confirmed that services returned to a delayed timetable by mid-morning, though local motorists have been advised to exercise caution until the afternoon thaw relieves the persistent parish frost."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "30 December 2026",
+        "isoDate": "2026-12-30",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-29-rush-road-grit-bin-lid",
         "section": "local",
         "headline": "Rush Road Resident Left Waiting After Heavy Frost Seals Municipal Grit Box Lid Shut",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-29",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-28-albion-pitch-inspection-frost",
@@ -505,6 +522,12 @@ window.DREGTHORPE_NEWS = [
       }
     ],
     "briefs": [
+      {
+        "category": "letters",
+        "title": "On the Slack Hill Bus Delays",
+        "body": "It should surprise nobody that a twenty-five-minute bottleneck occurred on the B6680 upper bend when the gritters finally arrived six hours after the overnight freeze. If the council spent half as much time keeping the tarmac clear as they do debating twenty-minute darts extensions, morning commuters might actually reach the bus stop without sliding backward into the verge.",
+        "source": "M. Gledhill, Drift Avenue (30 Dec 2026)"
+      },
       {
         "category": "letters",
         "title": "On the Mire Road Dip",

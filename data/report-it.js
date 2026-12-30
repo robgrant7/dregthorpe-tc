@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-29",
-  "openCount": 26,
+  "updatedDate": "2026-12-30",
+  "openCount": 27,
   "closedCount": 7,
-  "totalCount": 33,
+  "totalCount": 34,
   "faults": [
+    {
+      "ref": "261230-004408",
+      "loggedDate": "2026-12-30",
+      "updatedDate": "2026-12-30",
+      "ward": "Low Moor & Cut Side",
+      "location": "Quarry Hill (top bend column)",
+      "category": "Street Lighting & Festive Power",
+      "summary": "Inspection door at base of lamp-post held shut only with faded blue insulation tape.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "Wakefield Electrical Services Ltd.",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "M. Ibbotson"
+    },
     {
       "ref": "261229-004398",
       "loggedDate": "2026-12-29",

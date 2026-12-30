@@ -66,15 +66,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "Until recovered"
       },
       {
-        ref: "NB/26/060",
-        format: "official",
-        kicker: "FOUND PROPERTY",
-        title: "Found: Tin of Assorted 20p Pieces & One Yellow Lifeguard Mac",
-        body: "Recovered from behind Locker 14 at Dregthorpe Leisure Centre following the November drain inspection. Mac smells faintly of chlorine and Bovril. Claimants must state the exact number of coins and sign Form LC-9 at the Town Hall Annexe.",
-        postedBy: "Town Clerk",
-        expires: "28 days"
-      },
-      {
         ref: "NB/26/061",
         format: "typed",
         title: "Sighting: Damp Woodpigeon Answering to \"Norman\"",

@@ -140,6 +140,16 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Hannah Pendlebury (Highways Maintenance Worker, 23 Threshing Way, Dregthorpe, DG2 5ST)
+- **Thread:** Age 53 (`id=2670` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "No. 47 Bus Route Faces 25-Minute Dregthorpe Delay After Black Ice Halts Service on B6680 Slack Hill Upper Bend".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
+### Marie Gledhill (Security Guard, 4 Drift Avenue, Dregthorpe, DG1 6WZ)
+- **Thread:** Age 38 (`id=1052` in `db/dregthorpe.db`). Featured in *Letters to the Editor*: "On the Slack Hill Bus Delays".
+- **First mentioned:** 2026-12 (Letters to the Editor)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.
