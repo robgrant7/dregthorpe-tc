@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "December 2026",
     "articles": [
       {
+        "slug": "2026-12-31-miners-welfare-paperback-trolley-tension",
+        "section": "local",
+        "headline": "Miners' Welfare Thursday Warm Bank Rejects Paperback Trolley Annexation as Heating Bill Deficit Lingers",
+        "standfirst": "Committee members at the Colliery Road hall decline an unsolicited delivery of large-print detective fiction amid an ongoing debate over spatial priorities.",
+        "body": [
+          "A quiet administrative friction has developed at the Miners' Welfare hall on Colliery Road, where committee volunteers Diane Halliwell and Terry Armitage politely declined the temporary housing of Cllr. Valarie Butterfield's mobile paperback trolley inside the main seating bay. The mobile unit—stocked predominantly with dog-eared hardback editions of Agatha Christie and vintage parish council proceedings—was wheeled into the foyer on Tuesday morning under the assumption that patrons of the Thursday Warm Bank might welcome a literary diversion while monitoring the 12:00 siren test.",
+          "However, delivery van driver Ryan Lee (54), dropping off a consignment of supplementary coal sacks, noted that the trolley's footprint encroached by some fourteen inches upon the designated queueing zone for the tea urn, prompting a swift internal review by the committee. \"We've six weeks of winter heating bills sitting in abeyance pending the April 2027 grant determination from the parish subcommittee,\" Mr. Armitage observed while adjusting the pressure valve on the immersion heater. \"A revolving collection of Hercule Poirot investigations does little to keep the paraffin heaters cycling below simmer, though we appreciate the sentiment.\" Cllr. Butterfield, whose zero-cost reading initiative has operated out of the Leisure Centre foyer since late autumn, maintained that the titles were entirely non-denominational and added minimal thermal mass to the room.",
+          "Meanwhile, care worker Carl Nixon (42), visiting the hall to check on elderly neighbours from Cress Avenue, suggested that patrons were more concerned with ambient temperatures than supplementary prose as the parish entered its seventh consecutive day of hard frost, with daytime temperatures hovering stubbornly at -0°C. Committee members confirmed that the trolley was wheeled back toward the porch by Tuesday afternoon, where it currently sits beside an uncollected cardboard carton of damp parish newsletters and a sign advising visitors to keep the outer vestibule door firmly bolted against the east-northeast draft."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "31 December 2026",
+        "isoDate": "2026-12-31",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2026-12-30-no-47-bus-slack-hill-delay",
         "section": "local",
         "headline": "No. 47 Bus Route Faces 25-Minute Dregthorpe Delay After Black Ice Halts Service on B6680 Slack Hill Upper Bend",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2026-12-30",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2026-12-29-rush-road-grit-bin-lid",

@@ -33,6 +33,15 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "While stocks last"
       },
       {
+        ref: "NB/26/072",
+        format: "postcard",
+        kicker: "FOR SALE",
+        title: "Pair of Heavy Velvet Curtains (Burgundy, Lined)",
+        body: "66in x 72in drop. Keep out most of the draught off the front bay. Faint smell of cedarwood from the loft. £15 the pair, Silt Close.",
+        postedBy: "B. Walker",
+        expires: "14 Jan 2027"
+      },
+      {
         ref: "NB/26/071",
         format: "postcard",
         kicker: "FOR SALE",
@@ -128,40 +137,40 @@ window.DREGTHORPE_NOTICEBOARD = [
     title: "Birthdays This Week",
     notices: [
       {
-        ref: "BD/26/521",
+        ref: "BD/26/531",
         format: "postcard",
-        kicker: "80TH BIRTHDAY",
-        title: "Beryl Lomax — 80 on 24 December",
-        body: "Of Hemlock Grove, celebrating her 80th birthday on 24 December. Warmest wishes from all the neighbours on Hemlock Grove.",
+        kicker: "85TH BIRTHDAY",
+        title: "Eric Waterhouse — 85 on 1 January",
+        body: "Of Church Street, celebrating his 85th birthday on 1 January. Cards welcome; no surprise parties by strict request.",
         postedBy: "Family & Friends",
-        expires: "30 Dec 2026"
+        expires: "6 Jan 2027"
       },
       {
-        ref: "BD/26/522",
+        ref: "BD/26/532",
         format: "postcard",
-        kicker: "80TH BIRTHDAY",
-        title: "Derek Knowles — 80 on 26 December",
-        body: "Of Hopper Drive, celebrating his 80th birthday on 26 December. Still insists on walking down to Market Place for the paper.",
+        kicker: "85TH BIRTHDAY",
+        title: "Barbara Wroe — 85 on 3 January",
+        body: "Of Millrace Avenue, celebrating her 85th birthday on 3 January. Warmest wishes from all the neighbours on Millrace Avenue.",
         postedBy: "Family & Friends",
-        expires: "30 Dec 2026"
+        expires: "6 Jan 2027"
       },
       {
-        ref: "BD/26/523",
+        ref: "BD/26/533",
         format: "postcard",
-        kicker: "80TH BIRTHDAY",
-        title: "Graham Chadwick — 80 on 28 December",
-        body: "Of Sough Crescent, celebrating his 80th birthday on 28 December. Cards welcome; no surprise parties by strict request.",
+        kicker: "75TH BIRTHDAY",
+        title: "Sandra Kenyon — 75 on 5 January",
+        body: "Of Engine Grove, celebrating her 75th birthday on 5 January. Still insists on walking down to Market Place for the paper.",
         postedBy: "Family & Friends",
-        expires: "30 Dec 2026"
+        expires: "6 Jan 2027"
       },
       {
-        ref: "BD/26/524",
+        ref: "BD/26/534",
         format: "postcard",
-        kicker: "89TH BIRTHDAY",
-        title: "Rita Noble — 89 on 28 December",
-        body: "Of Stock Street, celebrating her 89th birthday on 28 December. Refreshments at the Miners' Welfare on Saturday afternoon.",
+        kicker: "PARISH BIRTHDAY",
+        title: "Beverley Peacock — 30 on 6 January",
+        body: "Of Ling Drive, celebrating her 30th birthday on 6 January. Many happy returns from everyone at Ling Drive.",
         postedBy: "Family & Friends",
-        expires: "30 Dec 2026"
+        expires: "6 Jan 2027"
       }
     ]
   },

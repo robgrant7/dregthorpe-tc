@@ -150,6 +150,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Letters to the Editor)
 - **Status:** Active
 
+### Carl Nixon (Care Worker, 4 Cress Avenue, Dregthorpe, DG1 6EE)
+- **Thread:** Age 42 (`id=489` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Miners' Welfare Thursday Warm Bank Rejects Paperback Trolley Annexation as Heating Bill Deficit Lingers".
+- **First mentioned:** 2026-12 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-30",
+  "updatedDate": "2026-12-31",
   "openCount": 27,
   "closedCount": 7,
   "totalCount": 34,
@@ -236,15 +236,15 @@ window.DREGTHORPE_REPORT_IT = {
     {
       "ref": "261201-004053",
       "loggedDate": "2026-12-01",
-      "updatedDate": "2026-12-10",
+      "updatedDate": "2026-12-31",
       "ward": "Pithead & Central",
       "location": "Colliery Road (lower entrance near Albion pitch)",
       "category": "Drainage & Flooding",
       "summary": "Blocked storm grate backing up across pedestrian crossing point.",
-      "status": "Awaiting Parts",
+      "status": "Referred to Wakefield Contractor",
       "priority": "Priority C",
       "assignedTo": "North Daleshire Drainage Team",
-      "clerkNote": "Temporary cold-lay tarmac patch applied in drizzle; monitoring for further sinkage.",
+      "clerkNote": "Replacement unit still on supplier back-order; chased by Clerk.",
       "reportedBy": "A. Dabrowski"
     },
     {
