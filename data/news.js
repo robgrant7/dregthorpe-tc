@@ -8,6 +8,83 @@
 
 window.DREGTHORPE_NEWS = [
   {
+    "monthKey": "2027-01",
+    "monthLabel": "January 2027",
+    "articles": [
+      {
+        "slug": "2027-01-slack-hill-patch-and-frost",
+        "section": "local",
+        "headline": "Highways Places Cone on Slack Hill Vergeline as Eighth Frost Tests District Gritting Schedule",
+        "standfirst": "Sub-zero temperatures and hard ground leave North Ward grit boxes half-frozen while a small rectangular patch of earth near the spoil tip remains stubbornly free of ice.",
+        "body": [
+          "Dregthorpe residents waking to eight consecutive days of sub-zero overnight temperatures encountered widespread transport delays on Tuesday morning after black ice settled across the upper bend of B6680 Slack Hill. Local electrician Andrew Hodgson (42, Crag Avenue) reported sliding two feet toward the verge before engaging winter tyres on his Ford transit, noting that local gritting teams had salted the lower junction but missed the brow.",
+          "Meanwhile, Highways maintenance officers confirmed that a neat, rectangular patch of earth measuring approximately four feet by six on the Slack Hill verge near the old spoil tip had refused to collect frost or sleet throughout the cold snap. Town Council officials inspected the anomaly on Wednesday morning, logged the occurrence as a Natural Drainage Anomaly, and placed a single red hazard cone on the corner to satisfy liability guidelines.",
+          "Further down the hill, residents along Winding House Row reported that the low, steady cellar hum noted throughout the previous two winters had once again synchronized with the 02:15 drop in ambient temperature. Northern Powergrid and Yorkshire Water reiterated that no active municipal services run beneath the northern slope, leaving householders to log their observations via the online portal with limited expectation of response."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "1 January 2027",
+        "isoDate": "2027-01-01",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
+        "slug": "2027-01-mince-museum-shutter-closure",
+        "section": "community",
+        "headline": "Mince Museum Remains Shut as Heavy Frost Seals Old Weighbridge Shutter",
+        "standfirst": "Unblinking curator Eunice Wainwright confirms alternate-Thursday openings are suspended until temperatures rise above freezing.",
+        "body": [
+          "Visitors arriving at the Old Weighbridge Annexe on Abattoir Lane for the scheduled alternate-Thursday opening of the Dregthorpe Mince Museum found the main steel shutter firmly frozen into its bottom concrete channel. Curator Eunice Wainwright, observing arrivals from the ground-floor window at six paces without blinking, placed a hand-printed cardboard sign on the sill indicating that the Tallow Room and the 1934 Wax Butcher in Room 2 would remain closed until the thaw.",
+          "Across the yard at Unit 4 Old Foundry Yard, Keith Brisps reported similar cold-weather resistance as his workshop roller shutter jammed two inches short of the lintel. Mr. Brisps spent forty minutes with a kettle of warm water and a heavy mallet before resuming single-handed crisp production for the weekend round."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "1 January 2027",
+        "isoDate": "2027-01-01",
+        "image": null,
+        "imageCaption": null,
+        "isLead": false
+      }
+    ],
+    "weather": {
+      "issuedDate": "1 January 2027",
+      "isoIssuedDate": "2027-01-01",
+      "summary": "Raw overcast skies with a persistent hard frost, zero rainfall, and an east-northeasterly breeze keeping temperatures pegged below zero.",
+      "outlook": [
+        {
+          "day": "Early Month",
+          "cond": "Hard frost & low grey cloud",
+          "temp": "1°C / -3°C"
+        },
+        {
+          "day": "Mid Month",
+          "cond": "Overcast with persistent hill mist",
+          "temp": "3°C / -1°C"
+        },
+        {
+          "day": "Late Month",
+          "cond": "Damp sleet and raw wind",
+          "temp": "4°C / 0°C"
+        }
+      ],
+      "notes": "Eighth consecutive day of overnight frost; municipal grit boxes on Station Approach and Pitman Road require crowbars to open."
+    },
+    "sportResults": [],
+    "briefs": [
+      {
+        "category": "community",
+        "title": "Leisure Centre Shallow-End Pail Rotation",
+        "body": "Duty Manager Stuart Peacock has confirmed that the third galvanised pail purchased from Wadsworth Ironmongery is now in position beneath the main pool hall ceiling tile. Water temperature remains stable at 26.5°C.",
+        "source": "Dregthorpe Leisure Centre Management"
+      },
+      {
+        "category": "travel",
+        "title": "B6680 Slack Hill Cone and Gritting Update",
+        "body": "Motorists are advised that the single red cone marking the natural drainage anomaly on the Slack Hill verge must not be removed or used as a turning marker. Winter salt stocks at the Town Hall Annexe yard are currently at 14 per cent capacity.",
+        "source": "Dregthorpe Highways Sub-Committee"
+      }
+    ]
+  },
+  {
     "monthKey": "2026-12",
     "monthLabel": "December 2026",
     "articles": [

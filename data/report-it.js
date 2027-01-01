@@ -4,11 +4,25 @@
  */
 
 window.DREGTHORPE_REPORT_IT = {
-  "updatedDate": "2026-12-31",
-  "openCount": 27,
+  "updatedDate": "2027-01-01",
+  "openCount": 28,
   "closedCount": 7,
-  "totalCount": 34,
+  "totalCount": 35,
   "faults": [
+    {
+      "ref": "270101-004420",
+      "loggedDate": "2027-01-01",
+      "updatedDate": "2027-01-01",
+      "ward": "St. Jude's (North Ward)",
+      "location": "B6680 Engine Lane (near quarry bend)",
+      "category": "Highways & Footways",
+      "summary": "Sunken tarmac trench approx. 18 inches wide holding muddy standing water; splashes pedestrians when No. 47 bus passes.",
+      "status": "Submitted",
+      "priority": "Priority C",
+      "assignedTo": "North Daleshire Highways",
+      "clerkNote": "12-digit reference slip issued; queued for initial triage.",
+      "reportedBy": "C. Shaw"
+    },
     {
       "ref": "261230-004408",
       "loggedDate": "2026-12-30",

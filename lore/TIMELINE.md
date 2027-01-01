@@ -33,3 +33,4 @@ Key canonical dates so news, minutes, notices, and adverts stay consistent.
 - **Winter 2024** — First winter of the 02:15 North Ward cellar hum.
 - **November 2026** — Full Council defers Leisure Centre roof (Stage IV survey), adopts digital agendas from Feb 2027, rejects Bandstand Motion for the 17th year.
 - **December 2026** — Current baseline month. North Ward hum enters its 3rd winter; Post Office cash-access petition passes 400 signatures.
+- **January 2027** — January 2027 opened with a persistent eight-day hard frost that shuttered the Dregthorpe Mince Museum and triggered overnight black ice alerts across Slack Hill.

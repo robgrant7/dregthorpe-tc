@@ -17,6 +17,14 @@ window.DREGTHORPE_NOTICEBOARD = [
         expires: "Until shifted"
       },
       {
+        ref: "ED-202701-03",
+        format: "official",
+        title: "1978 AA Book of the Road",
+        body: "Hardback edition, moderate damp staining to page 47 following storage in an unheated coal cellar. Buyer to collect from Harrow View after 18:00. Exact money only. Contact: 01632 960199",
+        postedBy: "Sandra Kershaw",
+        expires: "29 Jan 2027"
+      },
+      {
         ref: "NB/26/056",
         format: "typed",
         title: "Six Stained-Oak Bistro Benches (Unused, Indoor Storage Only)",
@@ -49,15 +57,6 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Washed and boxed, mostly 1lb size. Free to a good home or £3 donation to St. Jude's Belfry Repair Fund. Leave a note through the door on Barrow Road.",
         postedBy: "L. Jowett",
         expires: "7 Jan 2027"
-      },
-      {
-        ref: "NB/26/070",
-        format: "typed",
-        kicker: "FOR SALE",
-        title: "Sixteen Concrete Paving Flags (2ft x 2ft, Weathered)",
-        body: "Lifted from rear yard on Crag Court after drain work. Heavy—bring a barrow and someone with a good back. £25 the lot or £2 each if you only want a few.",
-        postedBy: "E. Horner",
-        expires: "31 Dec 2026"
       }
     ]
   },
@@ -73,6 +72,14 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Detached from the 1934 Wax Butcher in Room 2 during last Thursday's sleet. Last seen rolling toward the Evolution of Suet corridor. Finder is asked to leave it in the brass honesty box on Abattoir Lane; exact change not required on this occasion.",
         postedBy: "E. Wainwright, Curator",
         expires: "Until recovered"
+      },
+      {
+        ref: "ED-202701-01",
+        format: "typed",
+        title: "Missing Blue Chequer Cock (Norman)",
+        body: "Still no sign of our blue chequer cock NEHU-24-8819. If anyone has found an exhausted pigeon sitting on the Station Approach bus shelter that refuses to fly when nudged with an umbrella, please leave it be—that is a local woodpigeon and nothing to do with us. Contact: 01632 960412",
+        postedBy: "B. Sutcliffe, Pit Row",
+        expires: "29 Jan 2027"
       },
       {
         ref: "NB/26/061",
@@ -111,6 +118,14 @@ window.DREGTHORPE_NOTICEBOARD = [
         body: "Exhausts, clutches, seized cricket rollers, and ageing hatchbacks coaxed through another twelve months. Pensioners never charged for a headlight bulb swap. Ask for Darren; kettle usually on.",
         postedBy: "Paid Trade Slip",
         expires: "Annual"
+      },
+      {
+        ref: "ED-202701-02",
+        format: "postcard",
+        title: "A. J. Crump — Chimney Sweep & Pest Removal",
+        body: "All domestic flues swept, wasp nests cleared, and dead pigeons removed from loft spaces. Note: £50 surcharge applies to any property requiring work involving priest holes or bricked-up voids. Strictly no visits to No. 14 Slag Heap Lane under any circumstances. Contact: 01632 960883",
+        postedBy: "Albert Crump",
+        expires: "29 Jan 2027"
       },
       {
         ref: "NB/26/067",

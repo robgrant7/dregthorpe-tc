@@ -155,6 +155,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2026-12 (Dregthorpe Chronicle)
 - **Status:** Active
 
+### Andrew Hodgson (Electrician, 12 Crag Avenue, Dregthorpe, DG2 8FE)
+- **Thread:** Age 44 (`id=2063` in `db/dregthorpe.db`). Featured in *January 2027 Chronicle*: "Highways Places Cone on Slack Hill Vergeline as Eighth Frost Tests District Gritting Schedule".
+- **First mentioned:** 2027-01 (January 2027 Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.

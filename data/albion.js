@@ -4,7 +4,7 @@
  */
 
 window.DREGTHORPE_ALBION = {
-  "updatedDate": "2026-12-31",
+  "updatedDate": "2027-01-01",
   "season": "2026-27",
   "club": {
     "name": "Dregthorpe Albion F.C.",

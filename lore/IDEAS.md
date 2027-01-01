@@ -9,7 +9,7 @@ This file is split into two zones:
 ## Approved Queue (Hands-Off Monthly Runner)
 
 ### Quietly Uncanny (Never Explained)
-- [ ] **The Unfrozen Patch on B6680 Slack Hill:** During a cold snap, a neat rectangular strip of verge near the old spoil tip refuses to hold frost or sleet. Highways logs it as *Natural Drainage Anomaly* and puts one cone on it.
+- [x] **The Unfrozen Patch on B6680 Slack Hill:** During a cold snap, a neat rectangular strip of verge near the old spoil tip refuses to hold frost or sleet. Highways logs it as *Natural Drainage Anomaly* and puts one cone on it.
 - [ ] **The North Ward Radiators:** Households on Mire Avenue and Winding House Row call R. Halliwell Plumbing because downstairs radiators stay cold all day—except between 02:15 and 04:00, when they tick and go warm with the boiler switched off at the wall. Halliwell quietly stops taking North Ward call-outs after dark.
 - [ ] **The Annexe Slot Letters:** For three consecutive Tuesdays, a neatly typed complaint is posted through the Town Hall iron slot about a streetlight on a terrace demolished in 1972. Clerk Philip Bramhall opens a manila folder marked *Legacy Correspondence*.
 - [ ] **Behind the Cabinet at the Mince Museum:** Searching Room 2 for the Wax Butcher's missing glass eye, Eunice Wainwright finds a damp box of 1968 NCB shift chits for the *No. 3 Shaft Sealing Crew* with two unrecognised names. She laminates the top sheet and displays it in the Tallow Room.
