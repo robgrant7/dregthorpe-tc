@@ -12,6 +12,23 @@ window.DREGTHORPE_NEWS = [
     "monthLabel": "January 2027",
     "articles": [
       {
+        "slug": "2027-01-02-miners-welfare-tea-urn-lockout",
+        "section": "community",
+        "headline": "Miners' Welfare Committee Baffled as Thursday Tea Urn Refuses to Cycle Below Simmer Amid Hard Frost",
+        "standfirst": "Regulars at the Colliery Road social room found themselves restricted to cold water and dry biscuits after a stubborn scale blockage seized the committee's six-gallon boiler.",
+        "body": [
+          "A ninth consecutive morning of -4°C overnight frost claimed another casualty on Thursday, as the four-gallon Jackson tea urn at the Miners' Welfare social room on Colliery Road locked solid on its high-simmer setting. Care worker Arthur Pendlebury (59), who arrived at 08:30 to prime the kettle ahead of the morning dominoes handicap, discovered the brass tap whistling dry while the outer jacket remained too hot to touch.",
+          "\"You can get a bit of lime scale build-up after thirty-odd years of hard water off the gritstone, but this one's welded itself shut proper,\" Mr. Pendlebury noted while attempting to wedge the copper housing with a flat-head screwdriver borrowed from the caretaker's stores. Committee members confirmed that efforts to bleed the internal valve failed to dislodge the plug, leaving Thursday morning visitors reliant on thermos flasks brought from home or dry digestive biscuits from the rear pantry.",
+          "Teaching assistant Anthony Barker (45), dropping in after dropping off committee papers, suggested that the drop in ambient temperature across the uninsulated scullery wall may have accelerated mineral binding within the feed pipe. With the municipal warmth bank committee currently locked in a funding impasse with the council over winter heating contributions, regulars have been advised that hot water will remain off until a replacement brass washer can be sourced from Wadsworth Ironmongery on Market Place."
+        ],
+        "byline": "Dregthorpe Chronicle Staff",
+        "date": "2 January 2027",
+        "isoDate": "2027-01-02",
+        "image": null,
+        "imageCaption": null,
+        "isLead": true
+      },
+      {
         "slug": "2027-01-slack-hill-patch-and-frost",
         "section": "local",
         "headline": "Highways Places Cone on Slack Hill Vergeline as Eighth Frost Tests District Gritting Schedule",
@@ -26,7 +43,7 @@ window.DREGTHORPE_NEWS = [
         "isoDate": "2027-01-01",
         "image": null,
         "imageCaption": null,
-        "isLead": true
+        "isLead": false
       },
       {
         "slug": "2027-01-mince-museum-shutter-closure",

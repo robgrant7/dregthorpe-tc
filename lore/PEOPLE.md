@@ -160,6 +160,11 @@ Use this file for **personal storylines, ongoing rivalries, unspoken history, an
 - **First mentioned:** 2027-01 (January 2027 Chronicle)
 - **Status:** Active
 
+### Arthur Pendlebury (Care Worker, 2 Shire Close, Dregthorpe, DG1 6NP)
+- **Thread:** Age 59 (`id=514` in `db/dregthorpe.db`). Featured in *Dregthorpe Chronicle*: "Miners' Welfare Committee Baffled as Thursday Tea Urn Refuses to Cycle Below Simmer Amid Hard Frost".
+- **First mentioned:** 2027-01 (Dregthorpe Chronicle)
+- **Status:** Active
+
 <!--
 ### [Full Name] ([Occupation / Street, DG1/DG2])
 - **Thread:** Short summary of what's happening to them.
